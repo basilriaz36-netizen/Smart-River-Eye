@@ -14,7 +14,9 @@ import { MotionConfig } from "framer-motion";
 import {
   type DataConnectionMode,
   getConnectionMode,
+  isForceStaticMode,
   probeApiConnection,
+  setForceStaticOverride,
   subscribeConnectionMode,
 } from "@/lib/sre-api";
 
@@ -23,6 +25,10 @@ interface AppShellContextValue {
   presenterOpen: boolean;
   setPresenterOpen: (open: boolean) => void;
   togglePresenter: () => void;
+  hasCustomPresenterDrawer: boolean;
+  setHasCustomPresenterDrawer: (v: boolean) => void;
+  forceStatic: boolean;
+  setForceStatic: (enabled: boolean) => void;
 }
 
 const AppShellContext = createContext<AppShellContextValue>({
@@ -30,6 +36,10 @@ const AppShellContext = createContext<AppShellContextValue>({
   presenterOpen: false,
   setPresenterOpen: () => undefined,
   togglePresenter: () => undefined,
+  hasCustomPresenterDrawer: false,
+  setHasCustomPresenterDrawer: () => undefined,
+  forceStatic: false,
+  setForceStatic: () => undefined,
 });
 
 export function useAppShell(): AppShellContextValue {
@@ -39,9 +49,16 @@ export function useAppShell(): AppShellContextValue {
 export function AppProviders({ children }: { children: ReactNode }) {
   const [connectionMode, setConnectionMode] = useState<DataConnectionMode>("checking");
   const [presenterOpen, setPresenterOpen] = useState(false);
+  const [hasCustomPresenterDrawer, setHasCustomPresenterDrawer] = useState(false);
+  const [forceStatic, setForceStaticState] = useState<boolean>(() => isForceStaticMode());
 
   const togglePresenter = useCallback(() => {
     setPresenterOpen((prev) => !prev);
+  }, []);
+
+  const setForceStatic = useCallback((enabled: boolean) => {
+    setForceStaticState(enabled);
+    setForceStaticOverride(enabled);
   }, []);
 
   useEffect(() => {
@@ -71,15 +88,24 @@ export function AppProviders({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ connectionMode, presenterOpen, setPresenterOpen, togglePresenter }),
-    [connectionMode, presenterOpen, togglePresenter],
+    () => ({
+      connectionMode,
+      presenterOpen,
+      setPresenterOpen,
+      togglePresenter,
+      hasCustomPresenterDrawer,
+      setHasCustomPresenterDrawer,
+      forceStatic,
+      setForceStatic,
+    }),
+    [connectionMode, presenterOpen, togglePresenter, hasCustomPresenterDrawer, forceStatic, setForceStatic],
   );
 
   return (
     <MotionConfig reducedMotion="user">
       <AppShellContext.Provider value={value}>
         {children}
-        {presenterOpen && (
+        {presenterOpen && !hasCustomPresenterDrawer && (
           <div
             role="dialog"
             aria-modal="false"
@@ -105,7 +131,10 @@ export function AppProviders({ children }: { children: ReactNode }) {
               </button>
             </div>
             <p className="mt-2.5 text-xs leading-relaxed text-ink-muted">
-              Honesty check: Sentinel-1 passes are historical <strong className="text-ink-primary">REPLAY</strong> (2017–2019). Storm steps carry <strong className="text-risk-warning">SIMULATED</strong>. Water is measured as <strong className="text-water">% of valid land area</strong>, never river stage in metres.
+              Honesty check: Sentinel-1 passes are historical{" "}
+              <strong className="text-ink-primary">REPLAY</strong> (2017–2019). Storm steps carry{" "}
+              <strong className="text-risk-warning">SIMULATED</strong>. Water is measured as{" "}
+              <strong className="text-water">% of valid land area</strong>, never river stage in metres.
             </p>
             <div className="mt-3 grid grid-cols-2 gap-2 font-mono text-xs">
               <Link

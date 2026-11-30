@@ -144,12 +144,68 @@ export interface LandingDataBundle {
   metrics: MetricsData;
 }
 
+export type HonestDeliveryStatus = "queued" | "accepted" | "failed";
+
+export interface AlertDeliveryRecord {
+  id: number;
+  alert_id: number;
+  subscriber_id: number;
+  channel: "meta_whatsapp" | "callmebot" | "log_preview" | string;
+  status: HonestDeliveryStatus;
+  provider_message_id: string | null;
+  error_text: string | null;
+  created_at: string | null;
+  updated_at: string | null;
+}
+
+export interface AlertPreviewItem {
+  subscriber_id: number;
+  recipient_name: string;
+  phone: string;
+  language: "en" | "ur";
+  channel: string;
+  reason: string;
+  message: string;
+}
+
+export interface SiteAlertRecord {
+  id: number;
+  site_id: string;
+  scene_id: string | null;
+  level: RiskLevel | string;
+  risk_score: number;
+  simulated: boolean;
+  badge: "REPLAY" | "SIMULATED";
+  dry_run: boolean;
+  message: string;
+  created_at: string | null;
+  deliveries: AlertDeliveryRecord[];
+  previews?: AlertPreviewItem[];
+  cooldown_skipped?: boolean;
+  cooldown_remaining_seconds?: number;
+  normalized_phone?: string;
+}
+
 // ---------------------------------------------------------------------------
-// Connection status listeners (drives the footer status pill)
+// Connection status & runtime static override listeners
 // ---------------------------------------------------------------------------
 
+let runtimeForceStatic = false;
 let currentMode: DataConnectionMode = FORCE_STATIC_MODE ? "static" : "checking";
 const listeners = new Set<(mode: DataConnectionMode) => void>();
+
+export function isForceStaticMode(): boolean {
+  return FORCE_STATIC_MODE || runtimeForceStatic;
+}
+
+export function setForceStaticOverride(enabled: boolean): void {
+  runtimeForceStatic = enabled;
+  if (enabled) {
+    setConnectionMode("static");
+  } else if (!FORCE_STATIC_MODE) {
+    probeApiConnection().catch(() => undefined);
+  }
+}
 
 export function getConnectionMode(): DataConnectionMode {
   return currentMode;
@@ -375,8 +431,8 @@ async function loadStaticExport(): Promise<ReturnType<typeof buildFromRawExport>
 // ---------------------------------------------------------------------------
 
 async function apiFetch<T>(path: string, init?: RequestInit, timeoutMs = 2400): Promise<T> {
-  if (FORCE_STATIC_MODE) {
-    throw new Error("Static mode forced by NEXT_PUBLIC_STATIC_MODE=true");
+  if (isForceStaticMode()) {
+    throw new Error("Static mode active");
   }
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -401,7 +457,7 @@ async function apiFetch<T>(path: string, init?: RequestInit, timeoutMs = 2400): 
 }
 
 export async function probeApiConnection(): Promise<DataConnectionMode> {
-  if (FORCE_STATIC_MODE) {
+  if (isForceStaticMode()) {
     setConnectionMode("static");
     return "static";
   }
@@ -532,14 +588,247 @@ export async function fetchLandingBundle(): Promise<LandingDataBundle> {
 }
 
 // ---------------------------------------------------------------------------
-// Preload next-pass radar + mask images for smooth 60fps replay
+// Alerts API + Static Fallback Log
+// ---------------------------------------------------------------------------
+
+let staticAlertSeq = 9000;
+const staticAlertsStore: SiteAlertRecord[] = [];
+
+export async function fetchSiteAlerts(siteId?: string, limit = 25): Promise<SiteAlertRecord[]> {
+  try {
+    const qs = new URLSearchParams({ limit: String(limit) });
+    if (siteId) qs.set("site_id", siteId);
+    const data = await apiFetch<{ count: number; alerts: SiteAlertRecord[] }>(
+      `/api/alerts?${qs.toString()}`,
+    );
+    return data.alerts;
+  } catch {
+    setConnectionMode("static");
+    return siteId
+      ? staticAlertsStore.filter((a) => a.site_id === siteId).slice(0, limit)
+      : staticAlertsStore.slice(0, limit);
+  }
+}
+
+export async function dispatchSiteAlert(input: {
+  site_id: string;
+  scene_id?: string | null;
+  simulated: boolean;
+  dry_run?: boolean;
+  force?: boolean;
+  override_risk_score?: number;
+  override_extent_pct?: number;
+  site_name?: string;
+}): Promise<SiteAlertRecord> {
+  try {
+    return await apiFetch<SiteAlertRecord>(
+      "/api/alerts/dispatch",
+      {
+        method: "POST",
+        body: JSON.stringify({
+          site_id: input.site_id,
+          scene_id: input.scene_id || null,
+          simulated: input.simulated,
+          dry_run: Boolean(input.dry_run),
+          force: Boolean(input.force),
+          override_risk_score: input.override_risk_score,
+          override_extent_pct: input.override_extent_pct,
+        }),
+      },
+      6000,
+    );
+  } catch {
+    setConnectionMode("static");
+    const st = await loadStaticExport();
+    const tl = st.timelines[input.site_id];
+    const score = Number.isFinite(input.override_risk_score)
+      ? (input.override_risk_score as number)
+      : tl?.site.latest_scene?.risk_score ?? 60;
+    const ext = Number.isFinite(input.override_extent_pct)
+      ? (input.override_extent_pct as number)
+      : tl?.site.latest_scene?.water_pct ?? 10;
+    const lv = riskLevel(score, tl?.site.thresholds || st.riskConfig.levels);
+    const nowIso = new Date().toISOString();
+    const id = ++staticAlertSeq;
+    const tag = input.simulated ? "SIMULATED" : "REPLAY";
+    const siteLabel = input.site_name || tl?.site.name || input.site_id;
+    const msg = `[${tag}] Smart River Eye — ${siteLabel}\nRisk level: ${lv.toUpperCase()} (score ${score.toFixed(1)}/100)\nWater extent: ${ext.toFixed(1)}% of valid land area\nNote: Static demo fallback preview (not a real-time river gauge). Follow NDMA / local authority guidance.`;
+    const fallbackAlert: SiteAlertRecord = {
+      id,
+      site_id: input.site_id,
+      scene_id: input.scene_id || null,
+      level: lv,
+      risk_score: score,
+      simulated: input.simulated,
+      badge: input.simulated ? "SIMULATED" : "REPLAY",
+      dry_run: true,
+      message: msg,
+      created_at: nowIso,
+      deliveries: [
+        {
+          id: id * 10 + 1,
+          alert_id: id,
+          subscriber_id: 0,
+          channel: "meta_whatsapp",
+          status: "failed",
+          provider_message_id: null,
+          error_text: "Static demo mode: external provider skipped",
+          created_at: nowIso,
+          updated_at: nowIso,
+        },
+        {
+          id: id * 10 + 2,
+          alert_id: id,
+          subscriber_id: 0,
+          channel: "callmebot",
+          status: "failed",
+          provider_message_id: null,
+          error_text: "Static demo mode: external provider skipped",
+          created_at: nowIso,
+          updated_at: nowIso,
+        },
+        {
+          id: id * 10 + 3,
+          alert_id: id,
+          subscriber_id: 0,
+          channel: "log_preview",
+          status: "accepted",
+          provider_message_id: "static-log-preview",
+          error_text: "On-screen preview recorded in static demo mode",
+          created_at: nowIso,
+          updated_at: nowIso,
+        },
+      ],
+      previews: [
+        {
+          subscriber_id: 0,
+          recipient_name: "Static Demo Preview",
+          phone: "+923001234567",
+          language: "en",
+          channel: "log_preview",
+          reason: "static_mode",
+          message: msg,
+        },
+      ],
+      cooldown_skipped: false,
+      cooldown_remaining_seconds: 0,
+    };
+    staticAlertsStore.unshift(fallbackAlert);
+    return fallbackAlert;
+  }
+}
+
+export async function sendTestWhatsApp(input: {
+  phone: string;
+  name?: string;
+  language?: "en" | "ur";
+  site_id?: string;
+}): Promise<SiteAlertRecord> {
+  try {
+    return await apiFetch<SiteAlertRecord>(
+      "/api/alerts/test",
+      {
+        method: "POST",
+        body: JSON.stringify({
+          phone: input.phone,
+          name: input.name || "Presenter",
+          language: input.language || "en",
+          site_id: input.site_id || "redrivernorth",
+        }),
+      },
+      6000,
+    );
+  } catch {
+    setConnectionMode("static");
+    const nowIso = new Date().toISOString();
+    const id = ++staticAlertSeq;
+    const msg = `[TEST ALERT] Smart River Eye WhatsApp channel check for ${input.name || "Presenter"} (${input.phone}). Static demo mode on-screen preview.`;
+    const rec: SiteAlertRecord = {
+      id,
+      site_id: input.site_id || "redrivernorth",
+      scene_id: null,
+      level: "watch",
+      risk_score: 0,
+      simulated: true,
+      badge: "SIMULATED",
+      dry_run: true,
+      message: msg,
+      created_at: nowIso,
+      normalized_phone: input.phone,
+      deliveries: [
+        {
+          id: id * 10 + 1,
+          alert_id: id,
+          subscriber_id: 0,
+          channel: "meta_whatsapp",
+          status: "failed",
+          provider_message_id: null,
+          error_text: "Static demo mode: external provider skipped",
+          created_at: nowIso,
+          updated_at: nowIso,
+        },
+        {
+          id: id * 10 + 2,
+          alert_id: id,
+          subscriber_id: 0,
+          channel: "callmebot",
+          status: "failed",
+          provider_message_id: null,
+          error_text: "Static demo mode: external provider skipped",
+          created_at: nowIso,
+          updated_at: nowIso,
+        },
+        {
+          id: id * 10 + 3,
+          alert_id: id,
+          subscriber_id: 0,
+          channel: "log_preview",
+          status: "accepted",
+          provider_message_id: "static-test-preview",
+          error_text: "On-screen test preview recorded in static demo mode",
+          created_at: nowIso,
+          updated_at: nowIso,
+        },
+      ],
+      previews: [
+        {
+          subscriber_id: 0,
+          recipient_name: input.name || "Presenter",
+          phone: input.phone,
+          language: input.language || "en",
+          channel: "log_preview",
+          reason: "static_mode",
+          message: msg,
+        },
+      ],
+    };
+    staticAlertsStore.unshift(rec);
+    return rec;
+  }
+}
+
+export function resolveSceneAssetUrl(url: string, relFallback: string, forceStatic = false): string {
+  if (forceStatic || isForceStaticMode() || !url) {
+    return `/export/${relFallback.replace(/^\/+/, "")}`;
+  }
+  return url;
+}
+
+// ---------------------------------------------------------------------------
+// Preload next-pass radar + mask + label images for smooth 60fps replay
 // ---------------------------------------------------------------------------
 
 const preloadedUrls = new Set<string>();
 
 export function preloadSceneImages(scene: SceneItem | undefined | null): void {
   if (typeof window === "undefined" || !scene) return;
-  for (const url of [scene.preview_url, scene.mask_url]) {
+  const staticNow = isForceStaticMode();
+  const urls = [
+    resolveSceneAssetUrl(scene.preview_url, scene.preview, staticNow),
+    resolveSceneAssetUrl(scene.mask_url, scene.mask, staticNow),
+    resolveSceneAssetUrl(scene.label_url, scene.label, staticNow),
+  ];
+  for (const url of urls) {
     if (!url || preloadedUrls.has(url)) continue;
     preloadedUrls.add(url);
     const img = new window.Image();

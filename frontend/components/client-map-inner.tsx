@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MapContainer, Rectangle, TileLayer } from "react-leaflet";
 
 export interface ClientMapProps {
@@ -13,8 +13,27 @@ export default function ClientMapInner({ bounds, centroid }: ClientMapProps) {
   const [tilesFailed, setTilesFailed] = useState(false);
   const [west, south, east, north] = bounds;
 
+  useEffect(() => {
+    let active = true;
+    Promise.all([
+      fetch("https://a.basemaps.cartocdn.com/dark_all/0/0/0.png").then((r) => r.arrayBuffer()),
+      fetch("https://a.basemaps.cartocdn.com/dark_all/1/0/0.png").then((r) => r.arrayBuffer()),
+    ])
+      .then(([b0, b1]) => {
+        if (active && b0.byteLength > 0 && b0.byteLength === b1.byteLength) {
+          setTilesFailed(true);
+        }
+      })
+      .catch(() => {
+        if (active) setTilesFailed(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
-    <div className="relative h-full w-full overflow-hidden rounded-xl bg-void">
+    <div className="relative isolate z-10 h-full w-full overflow-hidden rounded-xl bg-void">
       {/* Offline fallback grid backdrop visible behind or instead of network tiles */}
       <div
         aria-hidden="true"
@@ -33,8 +52,8 @@ export default function ClientMapInner({ bounds, centroid }: ClientMapProps) {
       >
         {!tilesFailed && (
           <TileLayer
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-            url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+            url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png"
             eventHandlers={{
               tileerror: () => setTilesFailed(true),
             }}

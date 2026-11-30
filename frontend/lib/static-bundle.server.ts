@@ -5,6 +5,8 @@ import {
   type LandingDataBundle,
   type MetricsData,
   type ReadLogData,
+  type SiteItem,
+  type TimelineResponse,
   buildFromRawExport,
 } from "@/lib/sre-api";
 
@@ -13,7 +15,7 @@ function readExportJson<T>(filename: string): T {
   return JSON.parse(fs.readFileSync(filePath, "utf-8")) as T;
 }
 
-export function loadInitialLandingBundle(): LandingDataBundle {
+function loadBuiltStaticExport() {
   const readLog = readExportJson<ReadLogData>("read_log.json");
   const sites = readExportJson<Parameters<typeof buildFromRawExport>[0]["sites"]>("sites.json");
   const scenes = readExportJson<Parameters<typeof buildFromRawExport>[0]["scenes"]>("scenes.json");
@@ -21,7 +23,7 @@ export function loadInitialLandingBundle(): LandingDataBundle {
   const riskConfig = readExportJson<RiskConfig>("risk_config.json");
   const metrics = readExportJson<MetricsData>("metrics.json");
 
-  const built = buildFromRawExport({
+  return buildFromRawExport({
     readLog,
     sites,
     scenes,
@@ -29,12 +31,32 @@ export function loadInitialLandingBundle(): LandingDataBundle {
     riskConfig,
     metrics,
   });
+}
 
+export function loadInitialLandingBundle(): LandingDataBundle {
+  const built = loadBuiltStaticExport();
   return {
     mock: built.mock,
     sites: built.sites,
     redRiverTimeline: built.timelines["redrivernorth"] || Object.values(built.timelines)[0],
     riskConfig: built.riskConfig,
     metrics: built.metrics,
+  };
+}
+
+export interface InitialLiveBundle {
+  mock: boolean;
+  sites: SiteItem[];
+  timelines: Record<string, TimelineResponse>;
+  riskConfig: RiskConfig;
+}
+
+export function loadInitialLiveBundle(): InitialLiveBundle {
+  const built = loadBuiltStaticExport();
+  return {
+    mock: built.mock,
+    sites: built.sites,
+    timelines: built.timelines,
+    riskConfig: built.riskConfig,
   };
 }
