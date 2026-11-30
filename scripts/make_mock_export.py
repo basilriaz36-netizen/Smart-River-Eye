@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # site_id, name, country, bounds (W,S,E,N), first pass (UTC), n_scenes, split, peak index
 SITES = [
-    ("bangladesh", "Bangladesh (Sylhet basin)", "Bangladesh", [90.54, 23.54, 93.74, 27.01], "2017-03-14T11:56:09", 3, "train", 1),
+    ("bangladesh", "Bangladesh (Sylhet basin)", "Bangladesh", [90.54, 23.54, 93.74, 27.01], "2017-03-14T11:56:09", 3, "test", 1),
     ("florence", "Hurricane Florence, North Carolina", "United States", [-79.50, 33.80, -77.00, 35.60], "2018-08-20T23:10:05", 10, "val", 3),
     ("nebraska", "Nebraska / Missouri River", "United States", [-98.50, 40.60, -95.30, 42.50], "2019-02-03T00:21:12", 11, "train", 4),
     ("northal", "North Alabama", "United States", [-88.31, 33.73, -85.19, 35.67], "2019-01-07T23:46:51", 15, "train", 6),
@@ -176,12 +176,69 @@ def main() -> None:
         "sites": site_risk,
         "storm": {"gain_pct_per_mm": 0.06, "cap_pct": 95.0, "base_rain_mm": 0.0},
     }
+    def _scores(iou: float, prec: float, rec: float) -> dict:
+        f1 = 2 * prec * rec / (prec + rec) if prec + rec > 0 else 0.0
+        return {"iou": round(iou, 4), "f1": round(f1, 4), "precision": round(prec, 4), "recall": round(rec, 4)}
+
+    n_by_site = {s["site_id"]: s["n_scenes"] for s in sites_json}
+    # contract v0.2: metrics.protocols / metrics.limitations (MOCK values)
+    protocols = {
+        "same_river_later_dates": {
+            "label": "Same river, later dates (deployed model)",
+            "question": "Trained on early passes of a river; how well does it read later passes of the same river?",
+            "sites": ["northal", "nebraska"],
+            "n_scenes": n_by_site["northal"] + n_by_site["nebraska"],
+            "model": _scores(0.7412, 0.8630, 0.8395),
+            "baselines": {"always_dry": _scores(0.0, 0.0, 0.0) | {"precision": None},
+                          "dark_pixel_rule": _scores(0.4630, 0.5512, 0.7425)},
+        },
+        "unseen_us_river": {
+            "label": "Unseen US river",
+            "question": "A river the model never saw in training (Red River of the North).",
+            "sites": ["redrivernorth"],
+            "n_scenes": n_by_site["redrivernorth"],
+            "model": _scores(0.6824, 0.8105, 0.8122),
+            "baselines": {"always_dry": _scores(0.0, 0.0, 0.0) | {"precision": None},
+                          "dark_pixel_rule": _scores(0.4108, 0.4980, 0.7012)},
+        },
+        "south_asia_transfer": {
+            "label": "South Asia transfer",
+            "question": "Trained on US rivers only; how well does it transfer to Bangladesh?",
+            "sites": ["bangladesh"],
+            "n_scenes": n_by_site["bangladesh"],
+            "model": _scores(0.5931, 0.7420, 0.7473),
+            "baselines": {"always_dry": _scores(0.0, 0.0, 0.0) | {"precision": None},
+                          "dark_pixel_rule": _scores(0.3815, 0.4433, 0.7321)},
+        },
+    }
+    limitations = [
+        "Only five flood regions (2017-2019) were available; results may not hold for other rivers or seasons.",
+        "There is no live satellite feed. 'Live' is a time-compressed replay of archived passes.",
+        "We measure water extent (% of valid land area), not river depth or level in metres.",
+        "Radar misses water under dense trees and in built-up areas, and wind-roughened water can look like land.",
+        "The next-pass forecast uses only a few past passes, so its interval is wide.",
+        "Rainfall is a 7-day archive total for context, not a weather forecast.",
+        "Storm scenarios are illustrative what-if calculations, not hydrological simulations.",
+    ]
     metrics = {"model": "flood_unet (MOCK METRICS)", "threshold": 0.5,
                "overall": {"iou": 0.7012, "f1": 0.8243, "precision": 0.8411, "recall": 0.8082},
-               "per_site": per_site_metrics}
-    read_log = {"contract_version": "0.1", "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+               "per_site": per_site_metrics,
+               "protocols": protocols,
+               "limitations": limitations}
+    # contract v0.2: read_log.per_site (expected passes vs passes read successfully)
+    per_site_read = {}
+    for s in sites_json:
+        expected = s["n_scenes"] + (1 if s["site_id"] == "florence" else 0)
+        per_site_read[s["site_id"]] = {
+            "expected": expected,
+            "read": s["n_scenes"],
+            "failed": expected - s["n_scenes"],
+            "notes": ["1 pass skipped: corrupted tile archive (mock)"] if expected > s["n_scenes"] else [],
+        }
+    read_log = {"contract_version": "0.2", "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "generator": "scripts/make_mock_export.py", "mock": True,
                 "source": "SYNTHETIC — procedural images, not Sentinel-1",
+                "per_site": per_site_read,
                 "notes": ["All values are fake and exist only to build the app before the Colab export arrives.",
                           f"seed={args.seed} size={args.size}"]}
 

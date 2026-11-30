@@ -126,11 +126,24 @@ def main() -> int:
         ok = r.status_code == 200 and r.json().get("scene_id") == sample_scene
         record("api_scene_detail", ok, f"status={r.status_code} scene={sample_scene}")
 
-        # 4f. GET /api/risk/config & /api/metrics
+        # 4f. GET /api/risk/config, /api/metrics, /api/evidence, /api/alerts/preview
         r1 = client.get("/api/risk/config")
         r2 = client.get("/api/metrics")
-        ok = r1.status_code == 200 and "weights" in r1.json() and r2.status_code == 200 and "overall" in r2.json()
-        record("api_config_metrics", ok, f"config={r1.status_code} metrics={r2.status_code}")
+        r3 = client.get("/api/evidence")
+        r4 = client.get("/api/alerts/preview")
+        ev = r3.json() if r3.status_code == 200 else {}
+        ok = (
+            r1.status_code == 200
+            and "weights" in r1.json()
+            and r2.status_code == 200
+            and "overall" in r2.json()
+            and r3.status_code == 200
+            and len(ev.get("protocols", [])) == 3
+            and len(ev.get("scatter", [])) == len(exp.scenes)
+            and r4.status_code == 200
+            and len(r4.json().get("items", [])) == 4
+        )
+        record("api_config_metrics_evidence", ok, f"config={r1.status_code} metrics={r2.status_code} evidence={r3.status_code} preview={r4.status_code}")
 
         # 5. POST /api/simulate/storm (non-decreasing + simulated:true)
         r = client.post(

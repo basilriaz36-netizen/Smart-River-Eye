@@ -44,6 +44,8 @@ export function loadInitialLandingBundle(): LandingDataBundle {
   };
 }
 
+import { type EvidenceBundle, buildStaticEvidence } from "@/lib/evidence";
+
 export interface InitialLiveBundle {
   mock: boolean;
   sites: SiteItem[];
@@ -59,4 +61,15 @@ export function loadInitialLiveBundle(): InitialLiveBundle {
     timelines: built.timelines,
     riskConfig: built.riskConfig,
   };
+}
+
+export function loadInitialEvidenceBundle(): EvidenceBundle {
+  const readLog = readExportJson<ReadLogData>("read_log.json");
+  const sites = readExportJson<Parameters<typeof buildFromRawExport>[0]["sites"]>("sites.json");
+  const scenes = readExportJson<Parameters<typeof buildFromRawExport>[0]["scenes"]>("scenes.json");
+  const forecasts = readExportJson<Parameters<typeof buildFromRawExport>[0]["forecasts"]>("forecasts.json");
+  const riskConfig = readExportJson<RiskConfig>("risk_config.json");
+  const metrics = readExportJson<MetricsData>("metrics.json");
+  const built = buildFromRawExport({ readLog, sites, scenes, forecasts, riskConfig, metrics });
+  return buildStaticEvidence(readLog, metrics, built.sites, built.timelines);
 }

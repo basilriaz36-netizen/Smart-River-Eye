@@ -21,6 +21,7 @@ from config import settings
 from database import get_db
 from models.tables import AlertDelivery, DBRegion, Scene, SiteAlert, SiteForecast, Subscriber
 from services import alert_dispatch
+from services.evidence import build_evidence
 from services.risk import risk_level, simulate_storm, validate_storm
 from services.seeding import get_meta, recompute_site_risk, region_risk_cfg
 
@@ -295,7 +296,7 @@ def patch_thresholds(
     x_admin_key: str | None = Header(default=None),
     db: Session = Depends(get_db),
 ) -> dict:
-    if x_admin_key != settings.admin_key:
+    if settings.thresholds_require_admin and x_admin_key != settings.admin_key:
         raise HTTPException(status_code=401, detail="Invalid or missing X-Admin-Key header")
     if not (body.watch < body.warning < body.danger):
         raise HTTPException(
@@ -596,7 +597,52 @@ def list_alerts(site_id: str | None = None, limit: int = 50, db: Session = Depen
     by_alert: dict[int, list[AlertDelivery]] = {i: [] for i in ids}
     for d in all_deliv:
         by_alert[d.alert_id].append(d)
+    sub_ids = {d.subscriber_id for d in all_deliv if d.subscriber_id}
+    subs = {s.id: s for s in db.scalars(select(Subscriber).where(Subscriber.id.in_(sub_ids))).all()} if sub_ids else {}
+    out = []
+    for a in alerts:
+        item = _serialize_alert(a, by_alert[a.id])
+        for d in item["deliveries"]:
+            s = subs.get(d["subscriber_id"])
+            d["recipient_name"] = s.name if s else ("On-screen preview" if d["subscriber_id"] == 0 else "Removed subscriber")
+            d["recipient_phone"] = s.phone if s else None
+        out.append(item)
     return {
         "count": len(alerts),
-        "alerts": [_serialize_alert(a, by_alert[a.id]) for a in alerts],
+        "alerts": out,
     }
+
+
+@router.get("/alerts/preview")
+def get_alert_preview(site_id: str | None = None, db: Session = Depends(get_db)) -> dict:
+    """English and Urdu message text for every risk level, using real templates."""
+    q = select(DBRegion)
+    region = db.scalar(q.where(DBRegion.site_id == site_id)) if site_id else None
+    if region is None:
+        region = db.scalar(q.where(DBRegion.site_id == "redrivernorth")) or db.scalar(q.order_by(DBRegion.site_id))
+    if region is None:
+        raise HTTPException(status_code=404, detail="No sites seeded yet; run scripts/seed_db.py")
+    scene = db.scalar(select(Scene).where(Scene.site_id == region.site_id).order_by(desc(Scene.acquired_at)).limit(1))
+    examples = {
+        "normal": region.watch / 2,
+        "watch": (region.watch + region.warning) / 2,
+        "warning": (region.warning + region.danger) / 2,
+        "danger": (region.danger + 100) / 2,
+    }
+    items = []
+    for lv, score in examples.items():
+        args = (region, lv, score, scene.water_pct if scene else None, scene.acquired_at if scene else None, False)
+        rain = scene.rain_mm_7d if scene else None
+        items.append({
+            "level": lv,
+            "example_score": score,
+            "en": alert_dispatch.build_message(*args, language="en", rain_mm=rain),
+            "ur": alert_dispatch.build_message(*args, language="ur", rain_mm=rain),
+        })
+    return {"site_id": region.site_id, "site_name": region.name,
+            "scene_id": scene.scene_id if scene else None, "items": items}
+
+
+@router.get("/evidence")
+def get_evidence(db: Session = Depends(get_db)) -> dict:
+    return build_evidence(db)

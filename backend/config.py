@@ -38,6 +38,9 @@ class Settings(BaseSettings):
     callmebot_api_key: str = ""
     alert_http_timeout_s: float = 10.0
     admin_key: str = "dev-admin"
+    # Demo convenience: threshold edits on /regions work without a password.
+    # Set THRESHOLDS_REQUIRE_ADMIN=true to require the X-Admin-Key header again.
+    thresholds_require_admin: bool = False
     enable_scheduler: bool = False
     model_path: str = str(ROOT / "ml" / "models" / "flood_unet.onnx")
     lstm_path: str = str(ROOT / "ml" / "models" / "extent_lstm.onnx")

@@ -156,6 +156,46 @@ export interface AlertDeliveryRecord {
   error_text: string | null;
   created_at: string | null;
   updated_at: string | null;
+  recipient_name?: string;
+  recipient_phone?: string | null;
+}
+
+export interface SubscriberRecord {
+  id: number;
+  name: string;
+  phone: string;
+  language: "en" | "ur";
+  preferred_channel: string;
+  has_callmebot_apikey: boolean;
+  site_id: string | null;
+  consent_at: string | null;
+  active: boolean;
+  created_at: string | null;
+}
+
+export interface AlertTemplateItem {
+  level: RiskLevel | string;
+  example_score: number;
+  en: string;
+  ur: string;
+}
+
+export interface AlertPreviewResponse {
+  site_id: string;
+  site_name: string;
+  scene_id: string | null;
+  items: AlertTemplateItem[];
+}
+
+export interface AlertsConfigResponse {
+  provider_chain: string[];
+  meta_configured: boolean;
+  callmebot_configured: boolean;
+  allowlist_active: boolean;
+  allowlist_count: number;
+  cooldown_minutes: number;
+  dry_run_default: boolean;
+  valid_statuses: string[];
 }
 
 export interface AlertPreviewItem {
@@ -834,5 +874,253 @@ export function preloadSceneImages(scene: SceneItem | undefined | null): void {
     const img = new window.Image();
     img.decoding = "async";
     img.src = url;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Stage 6: Regions thresholds, Subscribers, Bilingual Previews, and Evidence
+// ---------------------------------------------------------------------------
+
+import { type EvidenceBundle, buildStaticEvidence } from "@/lib/evidence";
+import { normalizePkPhone } from "@/lib/phone";
+
+const staticThresholdOverrides = new Map<string, Levels>();
+let staticSubSeq = 500;
+const staticSubscribersStore: SubscriberRecord[] = [];
+
+function applyStaticThresholdOverride(site: SiteItem, scenes?: SceneItem[]): SiteItem {
+  const ov = staticThresholdOverrides.get(site.site_id);
+  if (!ov) return site;
+  const latest = site.latest_scene
+    ? { ...site.latest_scene, risk_level: riskLevel(site.latest_scene.risk_score, ov) }
+    : null;
+  if (scenes) {
+    scenes.forEach((sc) => {
+      sc.risk_level = riskLevel(sc.risk_score, ov);
+    });
+  }
+  return {
+    ...site,
+    thresholds: { ...ov, edited: true },
+    latest_scene: latest,
+  };
+}
+
+export async function fetchAllSitesAndTimelines(): Promise<{
+  mock: boolean;
+  sites: SiteItem[];
+  timelines: Record<string, TimelineResponse>;
+}> {
+  try {
+    const sitesRes = await apiFetch<{ mock: boolean; sites: SiteItem[] }>("/api/sites");
+    const tlList = await Promise.all(
+      sitesRes.sites.map((s) =>
+        apiFetch<TimelineResponse>(`/api/sites/${encodeURIComponent(s.site_id)}/timeline`),
+      ),
+    );
+    const timelines: Record<string, TimelineResponse> = {};
+    for (const tl of tlList) {
+      timelines[tl.site.site_id] = tl;
+    }
+    return { mock: sitesRes.mock, sites: sitesRes.sites, timelines };
+  } catch {
+    setConnectionMode("static");
+    const st = await loadStaticExport();
+    const sites = st.sites.map((s) =>
+      applyStaticThresholdOverride(s, st.timelines[s.site_id]?.scenes),
+    );
+    return { mock: st.mock, sites, timelines: st.timelines };
+  }
+}
+
+export async function patchSiteThresholds(
+  siteId: string,
+  thresholds: Levels,
+): Promise<SiteItem> {
+  if (!(thresholds.watch < thresholds.warning && thresholds.warning < thresholds.danger)) {
+    throw new Error("Thresholds must strictly increase: watch < warning < danger");
+  }
+  try {
+    return await apiFetch<SiteItem>(`/api/sites/${encodeURIComponent(siteId)}/thresholds`, {
+      method: "PATCH",
+      body: JSON.stringify(thresholds),
+    });
+  } catch {
+    setConnectionMode("static");
+    staticThresholdOverrides.set(siteId, thresholds);
+    const st = await loadStaticExport();
+    const found = st.sites.find((s) => s.site_id === siteId);
+    if (!found) throw new Error(`Site '${siteId}' not found`);
+    return applyStaticThresholdOverride(found, st.timelines[siteId]?.scenes);
+  }
+}
+
+export async function fetchSubscribers(): Promise<SubscriberRecord[]> {
+  try {
+    const res = await apiFetch<{ count: number; subscribers: SubscriberRecord[] }>(
+      "/api/subscribers",
+    );
+    return res.subscribers;
+  } catch {
+    setConnectionMode("static");
+    return staticSubscribersStore.filter((s) => s.active);
+  }
+}
+
+export async function createSubscriber(input: {
+  name: string;
+  phone: string;
+  language: "en" | "ur";
+  preferred_channel: "meta_whatsapp" | "callmebot" | "whatsapp" | "preview";
+  callmebot_apikey?: string;
+  site_id?: string | null;
+  consent: boolean;
+}): Promise<SubscriberRecord> {
+  try {
+    return await apiFetch<SubscriberRecord>("/api/subscribers", {
+      method: "POST",
+      body: JSON.stringify({
+        name: input.name,
+        phone: input.phone,
+        language: input.language,
+        preferred_channel: input.preferred_channel,
+        callmebot_apikey: input.callmebot_apikey || null,
+        site_id: input.site_id || null,
+        consent: input.consent,
+      }),
+    });
+  } catch (err) {
+    // Surface 422 validation errors directly if we are connected to the API
+    if (!isForceStaticMode() && getConnectionMode() === "api") {
+      throw err;
+    }
+    setConnectionMode("static");
+    if (!input.consent) {
+      throw new Error("Explicit opt-in consent is required");
+    }
+    const norm = normalizePkPhone(input.phone);
+    if (!norm.ok) {
+      throw new Error(norm.error);
+    }
+    const nowIso = new Date().toISOString();
+    const rec: SubscriberRecord = {
+      id: ++staticSubSeq,
+      name: input.name.trim(),
+      phone: norm.e164,
+      language: input.language,
+      preferred_channel: input.preferred_channel,
+      has_callmebot_apikey: Boolean(input.callmebot_apikey?.trim()),
+      site_id: input.site_id || null,
+      consent_at: nowIso,
+      active: true,
+      created_at: nowIso,
+    };
+    staticSubscribersStore.unshift(rec);
+    return rec;
+  }
+}
+
+export async function deleteSubscriber(subscriberId: number): Promise<void> {
+  try {
+    await apiFetch(`/api/subscribers/${subscriberId}`, { method: "DELETE" });
+  } catch {
+    setConnectionMode("static");
+    const target = staticSubscribersStore.find((s) => s.id === subscriberId);
+    if (target) target.active = false;
+  }
+}
+
+const LEVEL_UR_MAP: Record<string, string> = {
+  normal: "معمول",
+  watch: "نگرانی",
+  warning: "انتباہ",
+  danger: "شدید خطرہ",
+};
+
+function staticAlertTemplate(
+  siteName: string,
+  lv: string,
+  score: number,
+  extPct: number,
+  rainMm: number,
+  dateStr: string,
+): AlertTemplateItem {
+  const en = `[REPLAY] Smart River Eye — ${siteName}\nRisk level: ${lv.toUpperCase()} (score ${score.toFixed(1)}/100)\nWater extent: ${extPct.toFixed(1)}% of valid land area, 7d rain ${rainMm.toFixed(1)} mm (satellite pass ${dateStr})\nNote: Historical radar replay / what-if output, NOT a real-time river gauge. Follow NDMA / PDMA / local authority guidance.`;
+  const ur = `[REPLAY | سیٹلائٹ ری پلے] اسمارٹ ریور آئی — ${siteName}\nخطرے کی سطح: ${LEVEL_UR_MAP[lv] || lv} (اسکور ${score.toFixed(1)}/100)\nپانی کا پھیلاؤ: قابلِ پیمائش رقبے کا ${extPct.toFixed(1)}%， 7 روزہ بارش ${rainMm.toFixed(1)} ملی میٹر (پاس تاریخ ${dateStr})\nنوٹ: یہ سیٹلائٹ ری پلے/فرضی ماڈل آؤٹ پٹ ہے، دریا کی براہِ راست پیمائش نہیں۔ این ڈی ایم اے / مقامی انتظامیہ کی ہدایات پر عمل کریں۔`;
+  return { level: lv, example_score: score, en, ur };
+}
+
+export async function fetchAlertPreviews(siteId?: string): Promise<AlertPreviewResponse> {
+  try {
+    const qs = siteId ? `?site_id=${encodeURIComponent(siteId)}` : "";
+    return await apiFetch<AlertPreviewResponse>(`/api/alerts/preview${qs}`);
+  } catch {
+    setConnectionMode("static");
+    const st = await loadStaticExport();
+    const target =
+      (siteId && st.sites.find((s) => s.site_id === siteId)) ||
+      st.sites.find((s) => s.site_id === "redrivernorth") ||
+      st.sites[0];
+    const latest = target?.latest_scene;
+    const th = target?.thresholds || { watch: 30, warning: 55, danger: 75 };
+    const ext = latest?.water_pct ?? 12.4;
+    const rain = latest?.rain_mm_7d ?? 85.0;
+    const dt = latest?.acquired_at ? latest.acquired_at.slice(0, 10) : "2019-04-23";
+    const sName = target?.name || "Red River of the North";
+    return {
+      site_id: target?.site_id || "redrivernorth",
+      site_name: sName,
+      scene_id: latest?.scene_id || null,
+      items: [
+        staticAlertTemplate(sName, "normal", th.watch / 2, ext, rain, dt),
+        staticAlertTemplate(sName, "watch", (th.watch + th.warning) / 2, ext, rain, dt),
+        staticAlertTemplate(sName, "warning", (th.warning + th.danger) / 2, ext, rain, dt),
+        staticAlertTemplate(sName, "danger", (th.danger + 100) / 2, ext, rain, dt),
+      ],
+    };
+  }
+}
+
+export async function fetchAlertsConfig(): Promise<AlertsConfigResponse> {
+  try {
+    return await apiFetch<AlertsConfigResponse>("/api/alerts/config");
+  } catch {
+    setConnectionMode("static");
+    return {
+      provider_chain: ["meta_whatsapp", "callmebot", "log_preview"],
+      meta_configured: false,
+      callmebot_configured: false,
+      allowlist_active: false,
+      allowlist_count: 0,
+      cooldown_minutes: 30,
+      dry_run_default: true,
+      valid_statuses: ["queued", "accepted", "failed"],
+    };
+  }
+}
+
+export async function fetchEvidence(): Promise<EvidenceBundle> {
+  try {
+    return await apiFetch<EvidenceBundle>("/api/evidence");
+  } catch {
+    setConnectionMode("static");
+    const raw = await (staticCachePromise ||
+      Promise.all([
+        fetchStaticJson<ReadLogData>("read_log.json"),
+        fetchStaticJson<RawExportBundle["sites"]>("sites.json"),
+        fetchStaticJson<RawExportBundle["scenes"]>("scenes.json"),
+        fetchStaticJson<RawExportBundle["forecasts"]>("forecasts.json"),
+        fetchStaticJson<RiskConfig>("risk_config.json"),
+        fetchStaticJson<MetricsData>("metrics.json"),
+      ]).then(([readLog, sites, scenes, forecasts, riskConfig, metrics]) => ({
+        readLog,
+        sites,
+        scenes,
+        forecasts,
+        riskConfig,
+        metrics,
+      })));
+    const built = buildFromRawExport(raw);
+    return buildStaticEvidence(raw.readLog, raw.metrics, built.sites, built.timelines);
   }
 }

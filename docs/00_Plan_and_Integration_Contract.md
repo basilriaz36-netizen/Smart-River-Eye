@@ -76,7 +76,8 @@ All three images of a scene have **identical width × height**.
 ```
 
 ### 4.6 `metrics.json`
-`{ "model": str, "threshold": float, "overall": {"iou","f1","precision","recall"}, "per_site": { "<site_id>": {"iou","f1"} } }`
+`{ "model": str, "threshold": float, "overall": {"iou","f1","precision","recall"}, "per_site": { "<site_id>": {"iou","f1"} }, "protocols"?: { "same_river_later_dates": {...}, "unseen_us_river": {...}, "south_asia_transfer": {...} }, "limitations"?: [str] }`
+*(Note: `protocols`, `limitations`, and `read_log.per_site` are contract v0.2 optional evidence extensions; `backend/services/evidence.py` reports any absent fields in `missing_fields` rather than inventing numbers.)*
 
 ## 5. Formulas and API
 
@@ -126,6 +127,9 @@ Validation: `0 <= rain_mm_per_hour <= 200`, `1 <= hours <= 72`, `1 <= step_hours
 | GET/POST | `/api/subscribers` | list / create (E.164 phone, consent required) |
 | DELETE | `/api/subscribers/{id}` | deactivate |
 | POST | `/api/alerts/dispatch` | `{site_id, scene_id?, simulated, dry_run}` → creates alert + deliveries |
-| GET | `/api/alerts` | alert log with deliveries |
+| POST | `/api/alerts/test` | `{subscriber_id? | phone?, name?, language?, preferred_channel?}` → test alert |
+| GET | `/api/alerts/preview` | English & Urdu rendered messages for all 4 risk levels |
+| GET | `/api/alerts` | alert log with deliveries + recipient metadata |
+| GET | `/api/evidence` | protocols, baselines, pred-vs-label scatter, forecast vs persistence, read-success, limitations |
 
 Images are served from `EXPORT_DIR` at `/static/...`.
