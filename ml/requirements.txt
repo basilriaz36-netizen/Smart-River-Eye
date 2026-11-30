@@ -1,0 +1,11 @@
+torch
+torchvision
+pillow
+numpy
+matplotlib
+onnx
+onnxruntime
+onnxscript
+requests
+tqdm
+gdown

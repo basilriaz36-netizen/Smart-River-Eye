@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: smart-river-eye-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_KEY
+        sync: false
+      - key: ENABLE_SCHEDULER
+        value: "true"
+      - key: DEFAULT_LAT
+        value: "25.275"
+      - key: DEFAULT_LON
+        value: "92.14"
+      - key: SMS_GATEWAY_URL
+        sync: false
+      - key: SMS_GATEWAY_API_KEY
+        sync: false
+      - key: SMS_SENDER_ID
+        value: SRiverEye
+      - key: RESEND_API_KEY
+        sync: false
+      - key: ALERT_FROM_EMAIL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_API_URL
+        value: https://api.groq.com/openai/v1/chat/completions
+      - key: LLM_MODEL
+        value: llama-3.1-8b-instant
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: VAPID_SUBJECT
+        sync: false

@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Node
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/test-results/
+frontend/playwright-report/
+
+# Dataset and heavy artifacts
+ml/data/train/
+ml/data/test/
+ml/data/test_internal/
+ml/data/val/
+ml/data/*.zip
+ml/models/*.pt
+ml/models/*.onnx
+ml/models/eval_plots/
+ml/models/lstm_plots/
+backend/data/
+backend/sre.db
+*.db
+*.sqlite
+*.sqlite3
+sre_export/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log

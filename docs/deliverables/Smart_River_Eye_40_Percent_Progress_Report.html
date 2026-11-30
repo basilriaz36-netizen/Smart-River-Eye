@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'/>
+<title>Smart River Eye — 40% Progress Report</title>
+<style>
+body{font-family:Georgia,'Times New Roman',serif;max-width:820px;margin:40px auto;
+padding:0 24px;color:#122;line-height:1.45}
+h1,h2,h3{font-family:'Segoe UI',system-ui,sans-serif;color:#0b3d4a}
+h1{font-size:1.8rem;border-bottom:2px solid #0b3d4a;padding-bottom:8px}
+h2{font-size:1.25rem;margin-top:1.6em}
+table{border-collapse:collapse;width:100%;margin:12px 0 20px;font-size:0.95rem}
+th,td{border:1px solid #9ab;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#e7f2f5}
+code{background:#eef4f6;padding:1px 5px;border-radius:3px}
+.meta{color:#456}
+@media print{body{margin:16px}}
+</style></head><body>
+<h1>Smart River Eye — 40% Progress Report</h1>
+<p class='meta'><strong>Document type:</strong> Mid-project progress deliverable (≈40% completion milestone)</p>
+<p class='meta'><strong>Project:</strong> Smart River Eye — Flood Early Warning from Satellite Radar</p>
+<p><strong>Team:</strong> Two-member final-year capstone (Member A = ML, Member B = systems)</p>
+<p><strong>Date:</strong> 27 September 2026</p>
+<h2>1. Executive summary</h2>
+<p>At the <strong>40% milestone</strong>, the team has locked the problem statement, architecture, data plan, and division of labor, and has a working repository skeleton with the critical research gate (dataset audit / data contract) defined. End-to-end product polish, competitive model scores, and cloud deployment remain for the remaining work toward the final demonstration.</p>
+<p>This report is the academic progress package for supervisor review. It freezes the <strong>40% narrative</strong>. The live repository may already contain additional implementation beyond this checkpoint.</p>
+<h2>2. Objectives (from proposal)</h2>
+<table>
+<tr><th>Objective</th><th>40% status</th></tr>
+<tr><td>Segment flood extent from Sentinel-1 VV/VH</td><td>Architecture + data contract defined; training pipeline scaffolding in place</td></tr>
+<tr><td>Forecast near-term flood extent % with confidence</td><td>LSTM design chosen; branch gated on temporal audit (<code>HAS_REAL_TEMPORAL_SEQUENCES</code>)</td></tr>
+<tr><td>Source-agnostic ingestion (no hardware purchase)</td><td>API contract designed (<code>POST /ingest/scene</code>; <code>replay</code> / <code>upload</code> / future <code>camera</code>)</td></tr>
+<tr><td>Dashboard, alerts, bilingual chat</td><td>Route plan complete; implementation continues in later sprint</td></tr>
+<tr><td>Complementary to FFC / FFD / NDMA — not a replacement</td><td>Stated in scope document</td></tr>
+</table>
+<h2>3. Work completed (≈40%)</h2>
+<h3>3.1 Documentation and planning (done)</h3>
+<ul>
+<li>Scope and division of labor (Member A <code>/ml</code>, Member B <code>/backend</code> <code>/frontend</code> <code>/simulator</code>)</li>
+<li>Architecture and API field naming (<code>flood_extent_percentage</code>, never <code>water_level</code> in meters)</li>
+<li>Simulation strategy: adapters replace field hardware for the capstone</li>
+<li>Data-contract process for the NASA / ETCI flood-extent dataset audit</li>
+</ul>
+<h3>3.2 Repository scaffolding (done)</h3>
+<ul>
+<li>Monorepo folders: <code>ml/</code>, <code>backend/</code>, <code>frontend/</code>, <code>simulator/</code>, <code>docs/</code>, <code>supabase/</code></li>
+<li>CI stub (lint + type-check), <code>.env.example</code>, root README</li>
+<li>FastAPI and Next.js project shells</li>
+</ul>
+<h3>3.3 Research gate</h3>
+<ul>
+<li>Dataset path: ETCI tiled release of DOI <code>10.34911/rdnt.ebk43x</code> (TorchGeo / Google Drive mirror; Radiant MLHub GeoTIFF bundle no longer anonymously available)</li>
+<li>Event-level split rule: never leak one basin across train and test</li>
+<li>DEMO_HOLDOUT reserved for panel replay only (prefer Bangladesh for rainfall context)</li>
+</ul>
+<h2>4. X-factor (novelty claim at 40%)</h2>
+<ol>
+<li>1. <strong>SAR-first sensing</strong> — radar works under cloud and at night.</li>
+<li>2. <strong>Source-agnostic backend</strong> — replay, upload, or future camera share one ingest route.</li>
+<li>3. <strong>Extent %, not stage in meters</strong> — honest scalar for alerts and chat.</li>
+<li>4. <strong>Probabilistic alerting</strong> — uses forecast confidence upper bound, not a single hard threshold alone.</li>
+<li>5. <strong>Hardware-free demo path</strong> — supervisor can see a live system without riverside devices.</li>
+</ol>
+<h2>5. System optimization plan (after 40%)</h2>
+<table>
+<tr><th>Area</th><th>Planned optimization</th></tr>
+<tr><td>Inference</td><td>Load ONNX once at API startup</td></tr>
+<tr><td>Weather API</td><td>Short TTL cache for Open-Meteo</td></tr>
+<tr><td>Training</td><td>Event-level split + imbalance-aware Dice/BCE loss</td></tr>
+<tr><td>Demo reliability</td><td>Offline buffer + scenario injector</td></tr>
+<tr><td>Ops</td><td><code>GET /health</code> for uptime monitors</td></tr>
+</table>
+<h2>6. Remaining work toward final demo</h2>
+<ol>
+<li>1. Prefer a clean MD5-valid full dataset extract; re-audit if chip counts change</li>
+<li>2. Longer / GPU training for competitive IoU; refresh ONNX and results</li>
+<li>3. Cloud accounts (Supabase, Render/Railway, Vercel, local Pakistani SMS gateway)</li>
+<li>4. Supervisor walkthrough on dashboard + demo control panel</li>
+<li>5. Optional: camera adapter on the same <code>/ingest/scene</code> contract (future work)</li>
+</ol>
+<h2>7. Risks and mitigations</h2>
+<table>
+<tr><th>Risk</th><th>Mitigation</th></tr>
+<tr><td>Large dataset download fails / corrupts</td><td>TorchGeo ETCI mirror + recovery scripts; train on recovered chips</td></tr>
+<tr><td>Weak IoU on short CPU train</td><td>Report honestly; longer train before final viva</td></tr>
+<tr><td>No SMS credentials yet</td><td>Dry-run delivery until local gateway keys are issued</td></tr>
+</table>
+<h2>8. Supervisor checkpoint ask</h2>
+<p>Please confirm:</p>
+<ol>
+<li>1. SAR + extent-percentage framing is accepted (vs camera water-level regression).</li>
+<li>2. Hardware-free simulation strategy is accepted for the demonstration.</li>
+<li>3. Local demo (not mandatory cloud hosting) is sufficient for the next review.</li>
+</ol>
+<h2>Appendices (in this ZIP)</h2>
+<ul>
+<li><code>supporting/scope-and-division-of-labor.md</code></li>
+<li><code>supporting/architecture.md</code></li>
+<li><code>supporting/simulation-strategy.md</code></li>
+<li><code>supporting/gap-and-xfactor.md</code></li>
+<li><code>supporting/PROGRESS.md</code> — live build checkpoint (may be ahead of this 40% freeze)</li>
+</ul>
+<p class='meta'>Generated for supervisor submission — open HTML and print to PDF if needed.</p>
+</body></html>

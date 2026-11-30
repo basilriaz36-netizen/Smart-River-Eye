@@ -1,0 +1,114 @@
+{
+  "pair_count": 15883,
+  "has_real_temporal_sequences": true,
+  "flood_values": [
+    255
+  ],
+  "nodata_values": [],
+  "dry_value": 0,
+  "flood_pixel_percent": 1.6871110742851536,
+  "severe_imbalance": true,
+  "date_min": "2017-01-08T00:21:12Z",
+  "date_max": "2019-11-21T23:47:00Z",
+  "bangladesh_region": "bangladesh",
+  "bangladesh_bbox": [
+    90.54,
+    23.54,
+    93.74,
+    27.01
+  ],
+  "events": [
+    {
+      "region": "bangladesh",
+      "chips": 2068,
+      "acquisitions": 1,
+      "flood_pixel_percent": 2.755,
+      "country": "Bangladesh",
+      "bbox": [
+        90.54,
+        23.54,
+        93.74,
+        27.01
+      ],
+      "place": "Bangladesh"
+    },
+    {
+      "region": "nebraska",
+      "chips": 5016,
+      "acquisitions": 5,
+      "flood_pixel_percent": 0.9984,
+      "country": "United States",
+      "bbox": [
+        -100.03,
+        47.04,
+        -96.08,
+        49.01
+      ],
+      "place": "Red River North, USA"
+    },
+    {
+      "region": "northal",
+      "chips": 8799,
+      "acquisitions": 10,
+      "flood_pixel_percent": 1.8288,
+      "country": "United States",
+      "bbox": [
+        -88.31,
+        33.73,
+        -85.19,
+        35.67
+      ],
+      "place": "North Alabama, USA"
+    }
+  ],
+  "temporal_evidence": [
+    {
+      "region": "nebraska",
+      "timestamps": [
+        "2017-01-08T00:21:12Z",
+        "2017-04-02T00:21:11Z",
+        "2017-07-31T00:21:18Z",
+        "2017-12-10T00:21:19Z",
+        "2017-12-22T00:21:18Z"
+      ],
+      "chips_with_repeat_views": 1008,
+      "example_chip": "x-0_y-0",
+      "example_timestamps": [
+        "2017-01-08T00:21:12Z",
+        "2017-04-02T00:21:11Z",
+        "2017-07-31T00:21:18Z",
+        "2017-12-10T00:21:19Z",
+        "2017-12-22T00:21:18Z"
+      ]
+    },
+    {
+      "region": "northal",
+      "timestamps": [
+        "2019-03-02T23:46:51Z",
+        "2019-04-19T23:46:52Z",
+        "2019-05-13T23:46:53Z",
+        "2019-05-25T23:46:53Z",
+        "2019-06-06T23:46:54Z",
+        "2019-06-18T23:46:54Z",
+        "2019-06-30T23:46:55Z",
+        "2019-07-12T23:46:56Z",
+        "2019-09-10T23:46:59Z",
+        "2019-11-21T23:47:00Z"
+      ],
+      "chips_with_repeat_views": 936,
+      "example_chip": "x-0_y-0",
+      "example_timestamps": [
+        "2019-03-02T23:46:51Z",
+        "2019-04-19T23:46:52Z",
+        "2019-05-13T23:46:53Z",
+        "2019-05-25T23:46:53Z",
+        "2019-06-06T23:46:54Z",
+        "2019-06-18T23:46:54Z",
+        "2019-06-30T23:46:55Z",
+        "2019-09-10T23:46:59Z",
+        "2019-11-21T23:47:00Z"
+      ]
+    }
+  ],
+  "label_kind": "binary"
+}

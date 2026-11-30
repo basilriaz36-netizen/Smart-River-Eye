@@ -1,0 +1,8 @@
+{
+  "branch": "real_temporal",
+  "reason": "HAS_REAL_TEMPORAL_SEQUENCES = true in docs/data-contract.md, so each event keeps its own dated sequence.",
+  "rmse_horizon_1": 7.000843178715027,
+  "rmse_horizon_2": 6.813078582234558,
+  "n_horizon_1": 14,
+  "n_horizon_2": 12
+}

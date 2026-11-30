@@ -1,0 +1,502 @@
+{
+  "provisional": true,
+  "source": "scripts/make_risk_golden.py (Python reference)",
+  "tolerance": 1e-09,
+  "config": {
+    "version": "0.1",
+    "weights": {
+      "extent": 0.6,
+      "trend": 0.25,
+      "rain": 0.15
+    },
+    "trend_scale_pct": 6.0,
+    "rain_scale_mm": 150.0,
+    "levels": {
+      "watch": 30.0,
+      "warning": 55.0,
+      "danger": 75.0
+    },
+    "storm": {
+      "gain_pct_per_mm": 0.06,
+      "cap_pct": 95.0,
+      "base_rain_mm": 0.0
+    }
+  },
+  "site": {
+    "baseline_pct": 3.25,
+    "scale_pct": 18.5
+  },
+  "risk_cases": [
+    {
+      "input": {
+        "extent": 3.25,
+        "previous_extent": null,
+        "rain_mm": 0.0
+      },
+      "expected_score": 0.0,
+      "expected_level": "normal"
+    },
+    {
+      "input": {
+        "extent": 0.0,
+        "previous_extent": null,
+        "rain_mm": 0.0
+      },
+      "expected_score": 0.0,
+      "expected_level": "normal"
+    },
+    {
+      "input": {
+        "extent": 5.0,
+        "previous_extent": 4.0,
+        "rain_mm": 20.0
+      },
+      "expected_score": 11.842342342342342,
+      "expected_level": "normal"
+    },
+    {
+      "input": {
+        "extent": 12.7,
+        "previous_extent": 6.1,
+        "rain_mm": 88.3
+      },
+      "expected_score": 64.47864864864866,
+      "expected_level": "warning"
+    },
+    {
+      "input": {
+        "extent": 21.75,
+        "previous_extent": 21.75,
+        "rain_mm": 150.0
+      },
+      "expected_score": 75.0,
+      "expected_level": "danger"
+    },
+    {
+      "input": {
+        "extent": 30.0,
+        "previous_extent": 10.0,
+        "rain_mm": 400.0
+      },
+      "expected_score": 100.0,
+      "expected_level": "danger"
+    },
+    {
+      "input": {
+        "extent": 8.8,
+        "previous_extent": 12.3,
+        "rain_mm": 35.5
+      },
+      "expected_score": 21.550000000000004,
+      "expected_level": "normal"
+    },
+    {
+      "input": {
+        "extent": 14.1,
+        "previous_extent": 9.05,
+        "rain_mm": 61.2
+      },
+      "expected_score": 62.350855855855855,
+      "expected_level": "warning"
+    },
+    {
+      "input": {
+        "extent": 17.3333,
+        "previous_extent": 15.0,
+        "rain_mm": 140.0
+      },
+      "expected_score": 69.39765090090091,
+      "expected_level": "warning"
+    },
+    {
+      "input": {
+        "extent": 99.9,
+        "previous_extent": 0.1,
+        "rain_mm": 1.0
+      },
+      "expected_score": 85.1,
+      "expected_level": "danger"
+    },
+    {
+      "input": {
+        "extent": 6.0,
+        "previous_extent": null,
+        "rain_mm": 149.99
+      },
+      "expected_score": 23.917918918918918,
+      "expected_level": "normal"
+    },
+    {
+      "input": {
+        "extent": 10.0,
+        "previous_extent": 4.0,
+        "rain_mm": 75.0
+      },
+      "expected_score": 54.39189189189189,
+      "expected_level": "watch"
+    }
+  ],
+  "storm_cases": [
+    {
+      "input": {
+        "start_extent": 4.0,
+        "start_rain_mm": 10.0,
+        "rain_mm_per_hour": 25.0,
+        "hours": 24,
+        "step_hours": 3
+      },
+      "expected_steps": [
+        {
+          "step": 1,
+          "hour": 3,
+          "rain_cum_mm": 75.0,
+          "extent_pct": 8.32,
+          "risk_score": 42.943243243243245,
+          "risk_level": "watch",
+          "simulated": true
+        },
+        {
+          "step": 2,
+          "hour": 6,
+          "rain_cum_mm": 150.0,
+          "extent_pct": 12.4456,
+          "risk_score": 69.82356756756757,
+          "risk_level": "warning",
+          "simulated": true
+        },
+        {
+          "step": 3,
+          "hour": 9,
+          "rain_cum_mm": 225.0,
+          "extent_pct": 16.385548,
+          "risk_score": 82.6017772972973,
+          "risk_level": "danger",
+          "simulated": true
+        },
+        {
+          "step": 4,
+          "hour": 12,
+          "rain_cum_mm": 300.0,
+          "extent_pct": 20.14819834,
+          "risk_score": 94.80496758918919,
+          "risk_level": "danger",
+          "simulated": true
+        },
+        {
+          "step": 5,
+          "hour": 15,
+          "rain_cum_mm": 375.0,
+          "extent_pct": 23.7415294147,
+          "risk_score": 100.0,
+          "risk_level": "danger",
+          "simulated": true
+        },
+        {
+          "step": 6,
+          "hour": 18,
+          "rain_cum_mm": 450.0,
+          "extent_pct": 27.1731605910385,
+          "risk_score": 100.0,
+          "risk_level": "danger",
+          "simulated": true
+        },
+        {
+          "step": 7,
+          "hour": 21,
+          "rain_cum_mm": 525.0,
+          "extent_pct": 30.45036836444177,
+          "risk_score": 100.0,
+          "risk_level": "danger",
+          "simulated": true
+        },
+        {
+          "step": 8,
+          "hour": 24,
+          "rain_cum_mm": 600.0,
+          "extent_pct": 33.58010178804189,
+          "risk_score": 100.0,
+          "risk_level": "danger",
+          "simulated": true
+        }
+      ]
+    },
+    {
+      "input": {
+        "start_extent": 12.5,
+        "start_rain_mm": 60.0,
+        "rain_mm_per_hour": 50.0,
+        "hours": 12,
+        "step_hours": 2
+      },
+      "expected_steps": [
+        {
+          "step": 1,
+          "hour": 2,
+          "rain_cum_mm": 100.0,
+          "extent_pct": 17.75,
+          "risk_score": 83.90202702702703,
+          "risk_level": "danger",
+          "simulated": true
+        },
+        {
+          "step": 2,
+          "hour": 4,
+          "rain_cum_mm": 200.0,
+          "extent_pct": 22.685000000000002,
+          "risk_score": 100.0,
+          "risk_level": "danger",
+          "simulated": true
+        },
+        {
+          "step": 3,
+          "hour": 6,
+          "rain_cum_mm": 300.0,
+          "extent_pct": 27.323900000000002,
+          "risk_score": 100.0,
+          "risk_level": "danger",
+          "simulated": true
+        },
+        {
+          "step": 4,
+          "hour": 8,
+          "rain_cum_mm": 400.0,
+          "extent_pct": 31.684466,
+          "risk_score": 100.0,
+          "risk_level": "danger",
+          "simulated": true
+        },
+        {
+          "step": 5,
+          "hour": 10,
+          "rain_cum_mm": 500.0,
+          "extent_pct": 35.78339804,
+          "risk_score": 100.0,
+          "risk_level": "danger",
+          "simulated": true
+        },
+        {
+          "step": 6,
+          "hour": 12,
+          "rain_cum_mm": 600.0,
+          "extent_pct": 39.6363941576,
+          "risk_score": 100.0,
+          "risk_level": "danger",
+          "simulated": true
+        }
+      ]
+    },
+    {
+      "input": {
+        "start_extent": 0.0,
+        "start_rain_mm": 0.0,
+        "rain_mm_per_hour": 0.0,
+        "hours": 6,
+        "step_hours": 1
+      },
+      "expected_steps": [
+        {
+          "step": 1,
+          "hour": 1,
+          "rain_cum_mm": 0.0,
+          "extent_pct": 0.0,
+          "risk_score": 0.0,
+          "risk_level": "normal",
+          "simulated": true
+        },
+        {
+          "step": 2,
+          "hour": 2,
+          "rain_cum_mm": 0.0,
+          "extent_pct": 0.0,
+          "risk_score": 0.0,
+          "risk_level": "normal",
+          "simulated": true
+        },
+        {
+          "step": 3,
+          "hour": 3,
+          "rain_cum_mm": 0.0,
+          "extent_pct": 0.0,
+          "risk_score": 0.0,
+          "risk_level": "normal",
+          "simulated": true
+        },
+        {
+          "step": 4,
+          "hour": 4,
+          "rain_cum_mm": 0.0,
+          "extent_pct": 0.0,
+          "risk_score": 0.0,
+          "risk_level": "normal",
+          "simulated": true
+        },
+        {
+          "step": 5,
+          "hour": 5,
+          "rain_cum_mm": 0.0,
+          "extent_pct": 0.0,
+          "risk_score": 0.0,
+          "risk_level": "normal",
+          "simulated": true
+        },
+        {
+          "step": 6,
+          "hour": 6,
+          "rain_cum_mm": 0.0,
+          "extent_pct": 0.0,
+          "risk_score": 0.0,
+          "risk_level": "normal",
+          "simulated": true
+        }
+      ]
+    },
+    {
+      "input": {
+        "start_extent": 40.0,
+        "start_rain_mm": 120.0,
+        "rain_mm_per_hour": 200.0,
+        "hours": 72,
+        "step_hours": 6
+      },
+      "expected_steps": [
+        {
+          "step": 1,
+          "hour": 6,
+          "rain_cum_mm": 1200.0,
+          "extent_pct": 83.19999999999999,
+          "risk_score": 100.0,
+          "risk_level": "danger",
+          "simulated": true
+        },
+        {
+          "step": 2,
+          "hour": 12,
+          "rain_cum_mm": 2400.0,
+          "extent_pct": 95.0,
+          "risk_score": 100.0,
+          "risk_level": "danger",
+          "simulated": true
+        },
+        {
+          "step": 3,
+          "hour": 18,
+          "rain_cum_mm": 3600.0,
+          "extent_pct": 95.0,
+          "risk_score": 100.0,
+          "risk_level": "danger",
+          "simulated": true
+        },
+        {
+          "step": 4,
+          "hour": 24,
+          "rain_cum_mm": 4800.0,
+          "extent_pct": 95.0,
+          "risk_score": 100.0,
+          "risk_level": "danger",
+          "simulated": true
+        },
+        {
+          "step": 5,
+          "hour": 30,
+          "rain_cum_mm": 6000.0,
+          "extent_pct": 95.0,
+          "risk_score": 100.0,
+          "risk_level": "danger",
+          "simulated": true
+        },
+        {
+          "step": 6,
+          "hour": 36,
+          "rain_cum_mm": 7200.0,
+          "extent_pct": 95.0,
+          "risk_score": 100.0,
+          "risk_level": "danger",
+          "simulated": true
+        },
+        {
+          "step": 7,
+          "hour": 42,
+          "rain_cum_mm": 8400.0,
+          "extent_pct": 95.0,
+          "risk_score": 100.0,
+          "risk_level": "danger",
+          "simulated": true
+        },
+        {
+          "step": 8,
+          "hour": 48,
+          "rain_cum_mm": 9600.0,
+          "extent_pct": 95.0,
+          "risk_score": 100.0,
+          "risk_level": "danger",
+          "simulated": true
+        },
+        {
+          "step": 9,
+          "hour": 54,
+          "rain_cum_mm": 10800.0,
+          "extent_pct": 95.0,
+          "risk_score": 100.0,
+          "risk_level": "danger",
+          "simulated": true
+        },
+        {
+          "step": 10,
+          "hour": 60,
+          "rain_cum_mm": 12000.0,
+          "extent_pct": 95.0,
+          "risk_score": 100.0,
+          "risk_level": "danger",
+          "simulated": true
+        },
+        {
+          "step": 11,
+          "hour": 66,
+          "rain_cum_mm": 13200.0,
+          "extent_pct": 95.0,
+          "risk_score": 100.0,
+          "risk_level": "danger",
+          "simulated": true
+        },
+        {
+          "step": 12,
+          "hour": 72,
+          "rain_cum_mm": 14400.0,
+          "extent_pct": 95.0,
+          "risk_score": 100.0,
+          "risk_level": "danger",
+          "simulated": true
+        }
+      ]
+    },
+    {
+      "input": {
+        "start_extent": 7.3,
+        "start_rain_mm": 33.0,
+        "rain_mm_per_hour": 12.5,
+        "hours": 10,
+        "step_hours": 4
+      },
+      "expected_steps": [
+        {
+          "step": 1,
+          "hour": 4,
+          "rain_cum_mm": 50.0,
+          "extent_pct": 10.081,
+          "risk_score": 42.042094594594595,
+          "risk_level": "watch",
+          "simulated": true
+        },
+        {
+          "step": 2,
+          "hour": 8,
+          "rain_cum_mm": 100.0,
+          "extent_pct": 12.77857,
+          "risk_score": 67.03084527027028,
+          "risk_level": "warning",
+          "simulated": true
+        }
+      ]
+    }
+  ]
+}

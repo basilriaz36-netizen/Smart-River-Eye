@@ -1,0 +1,348 @@
+{
+  "branch": "real_temporal",
+  "reason": "HAS_REAL_TEMPORAL_SEQUENCES = true in docs/data-contract.md, so each event keeps its own dated sequence.",
+  "sequences": [
+    {
+      "event": "northal",
+      "real_temporal": true,
+      "points": [
+        {
+          "acquisition": "northal_20190302t234651",
+          "timestamp": "2019-03-02T23:46:51Z",
+          "extent_predicted": 2.008056640625,
+          "extent_label": 0.0,
+          "bbox": [
+            -88.31,
+            33.73,
+            -85.19,
+            35.67
+          ],
+          "precip_mm": 0.2,
+          "lat": 34.7,
+          "lon": -86.75
+        },
+        {
+          "acquisition": "northal_20190419t234652",
+          "timestamp": "2019-04-19T23:46:52Z",
+          "extent_predicted": 2.00042724609375,
+          "extent_label": 0.0,
+          "bbox": [
+            -88.31,
+            33.73,
+            -85.19,
+            35.67
+          ],
+          "precip_mm": 54.9,
+          "lat": 34.7,
+          "lon": -86.75
+        },
+        {
+          "acquisition": "northal_20190513t234653",
+          "timestamp": "2019-05-13T23:46:53Z",
+          "extent_predicted": 1.9999186197916667,
+          "extent_label": 0.0,
+          "bbox": [
+            -88.31,
+            33.73,
+            -85.19,
+            35.67
+          ],
+          "precip_mm": 0.1,
+          "lat": 34.7,
+          "lon": -86.75
+        },
+        {
+          "acquisition": "northal_20190525t234653",
+          "timestamp": "2019-05-25T23:46:53Z",
+          "extent_predicted": 2.0024617513020835,
+          "extent_label": 0.0,
+          "bbox": [
+            -88.31,
+            33.73,
+            -85.19,
+            35.67
+          ],
+          "precip_mm": 0.1,
+          "lat": 34.7,
+          "lon": -86.75
+        },
+        {
+          "acquisition": "northal_20190606t234654",
+          "timestamp": "2019-06-06T23:46:54Z",
+          "extent_predicted": 1.9968668619791667,
+          "extent_label": 0.0,
+          "bbox": [
+            -88.31,
+            33.73,
+            -85.19,
+            35.67
+          ],
+          "precip_mm": 4.9,
+          "lat": 34.7,
+          "lon": -86.75
+        },
+        {
+          "acquisition": "northal_20190618t234654",
+          "timestamp": "2019-06-18T23:46:54Z",
+          "extent_predicted": 1.9933064778645833,
+          "extent_label": 0.0,
+          "bbox": [
+            -88.31,
+            33.73,
+            -85.19,
+            35.67
+          ],
+          "precip_mm": 14.6,
+          "lat": 34.7,
+          "lon": -86.75
+        },
+        {
+          "acquisition": "northal_20190630t234655",
+          "timestamp": "2019-06-30T23:46:55Z",
+          "extent_predicted": 1.9953409830729167,
+          "extent_label": 0.0,
+          "bbox": [
+            -88.31,
+            33.73,
+            -85.19,
+            35.67
+          ],
+          "precip_mm": 0.2,
+          "lat": 34.7,
+          "lon": -86.75
+        },
+        {
+          "acquisition": "northal_20190712t234656",
+          "timestamp": "2019-07-12T23:46:56Z",
+          "extent_predicted": 1.9953409830729167,
+          "extent_label": 0.0,
+          "bbox": [
+            -88.31,
+            33.73,
+            -85.19,
+            35.67
+          ],
+          "precip_mm": 9.2,
+          "lat": 34.7,
+          "lon": -86.75
+        },
+        {
+          "acquisition": "northal_20190724t234657",
+          "timestamp": "2019-07-24T23:46:57Z",
+          "extent_predicted": 2.0024617513020835,
+          "extent_label": 0.0,
+          "bbox": [
+            -88.31,
+            33.73,
+            -85.19,
+            35.67
+          ],
+          "precip_mm": 0.0,
+          "lat": 34.7,
+          "lon": -86.75
+        },
+        {
+          "acquisition": "northal_20190805t234658",
+          "timestamp": "2019-08-05T23:46:58Z",
+          "extent_predicted": 2.0024617513020835,
+          "extent_label": 0.0,
+          "bbox": [
+            -88.31,
+            33.73,
+            -85.19,
+            35.67
+          ],
+          "precip_mm": 9.1,
+          "lat": 34.7,
+          "lon": -86.75
+        },
+        {
+          "acquisition": "northal_20190829t234659",
+          "timestamp": "2019-08-29T23:46:59Z",
+          "extent_predicted": 1.9907633463541667,
+          "extent_label": 0.0,
+          "bbox": [
+            -88.31,
+            33.73,
+            -85.19,
+            35.67
+          ],
+          "precip_mm": 0.0,
+          "lat": 34.7,
+          "lon": -86.75
+        },
+        {
+          "acquisition": "northal_20190910t234659",
+          "timestamp": "2019-09-10T23:46:59Z",
+          "extent_predicted": 1.9994099934895833,
+          "extent_label": 0.0,
+          "bbox": [
+            -88.31,
+            33.73,
+            -85.19,
+            35.67
+          ],
+          "precip_mm": 0.9,
+          "lat": 34.7,
+          "lon": -86.75
+        },
+        {
+          "acquisition": "northal_20191004t234700",
+          "timestamp": "2019-10-04T23:47:00Z",
+          "extent_predicted": 2.0075480143229165,
+          "extent_label": 0.0,
+          "bbox": [
+            -88.31,
+            33.73,
+            -85.19,
+            35.67
+          ],
+          "precip_mm": 0.0,
+          "lat": 34.7,
+          "lon": -86.75
+        },
+        {
+          "acquisition": "northal_20191121t234700",
+          "timestamp": "2019-11-21T23:47:00Z",
+          "extent_predicted": 2.0039876302083335,
+          "extent_label": 0.0,
+          "bbox": [
+            -88.31,
+            33.73,
+            -85.19,
+            35.67
+          ],
+          "precip_mm": 1.3,
+          "lat": 34.7,
+          "lon": -86.75
+        },
+        {
+          "acquisition": "northal_20191227t234659",
+          "timestamp": "2019-12-27T23:46:59Z",
+          "extent_predicted": 2.0024617513020835,
+          "extent_label": 0.0,
+          "bbox": [
+            -88.31,
+            33.73,
+            -85.19,
+            35.67
+          ],
+          "precip_mm": 1.5,
+          "lat": 34.7,
+          "lon": -86.75
+        }
+      ]
+    },
+    {
+      "event": "nebraska",
+      "real_temporal": true,
+      "points": [
+        {
+          "acquisition": "nebraska_20170108t002112",
+          "timestamp": "2017-01-08T00:21:12Z",
+          "extent_predicted": 21.776835123697918,
+          "extent_label": 0.3042856852213542,
+          "bbox": [
+            -100.03,
+            47.04,
+            -96.08,
+            49.01
+          ],
+          "precip_mm": 0.0,
+          "lat": 48.025,
+          "lon": -98.055
+        },
+        {
+          "acquisition": "nebraska_20170309t002110",
+          "timestamp": "2017-03-09T00:21:10Z",
+          "extent_predicted": 21.637471516927082,
+          "extent_label": 0.2162933349609375,
+          "bbox": [
+            -100.03,
+            47.04,
+            -96.08,
+            49.01
+          ],
+          "precip_mm": 0.0,
+          "lat": 48.025,
+          "lon": -98.055
+        },
+        {
+          "acquisition": "nebraska_20170402t002111",
+          "timestamp": "2017-04-02T00:21:11Z",
+          "extent_predicted": 21.62628173828125,
+          "extent_label": 0.21540323893229166,
+          "bbox": [
+            -100.03,
+            47.04,
+            -96.08,
+            49.01
+          ],
+          "precip_mm": 0.0,
+          "lat": 48.025,
+          "lon": -98.055
+        },
+        {
+          "acquisition": "nebraska_20170601t002114",
+          "timestamp": "2017-06-01T00:21:14Z",
+          "extent_predicted": 21.233622233072918,
+          "extent_label": 0.21998087565104166,
+          "bbox": [
+            -100.03,
+            47.04,
+            -96.08,
+            49.01
+          ],
+          "precip_mm": 0.0,
+          "lat": 48.025,
+          "lon": -98.055
+        },
+        {
+          "acquisition": "nebraska_20170731t002118",
+          "timestamp": "2017-07-31T00:21:18Z",
+          "extent_predicted": 21.631876627604168,
+          "extent_label": 0.21260579427083334,
+          "bbox": [
+            -100.03,
+            47.04,
+            -96.08,
+            49.01
+          ],
+          "precip_mm": 0.1,
+          "lat": 48.025,
+          "lon": -98.055
+        },
+        {
+          "acquisition": "nebraska_20171210t002119",
+          "timestamp": "2017-12-10T00:21:19Z",
+          "extent_predicted": 21.623738606770832,
+          "extent_label": 0.21375020345052084,
+          "bbox": [
+            -100.03,
+            47.04,
+            -96.08,
+            49.01
+          ],
+          "precip_mm": 0.0,
+          "lat": 48.025,
+          "lon": -98.055
+        },
+        {
+          "acquisition": "nebraska_20171222t002118",
+          "timestamp": "2017-12-22T00:21:18Z",
+          "extent_predicted": 21.64154052734375,
+          "extent_label": 0.21260579427083334,
+          "bbox": [
+            -100.03,
+            47.04,
+            -96.08,
+            49.01
+          ],
+          "precip_mm": 0.0,
+          "lat": 48.025,
+          "lon": -98.055
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Smart River Eye",
+  "short_name": "River Eye",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#07141c",
+  "theme_color": "#07141c",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
