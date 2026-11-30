@@ -8,12 +8,11 @@ simulated=True and badge="SIMULATED".
 
 from __future__ import annotations
 
-import re
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
-from fastapi import APIRouter, BackgroundTasks, Depends, Header, HTTPException, Request
+from fastapi import APIRouter, Depends, Header, HTTPException, Request
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import desc, select
 from sqlalchemy.orm import Session
@@ -26,8 +25,6 @@ from services.risk import risk_level, simulate_storm, validate_storm
 from services.seeding import get_meta, recompute_site_risk, region_risk_cfg
 
 router = APIRouter(prefix="/api", tags=["contract-api"])
-
-E164_RE = re.compile(r"^\+[1-9]\d{7,14}$")
 
 
 # ---------------------------------------------------------------------------
@@ -150,8 +147,12 @@ def _serialize_delivery(d: AlertDelivery) -> dict:
     }
 
 
-def _serialize_alert(a: SiteAlert, deliveries: list[AlertDelivery]) -> dict:
-    return {
+def _serialize_alert(
+    a: SiteAlert,
+    deliveries: list[AlertDelivery],
+    extra: dict[str, Any] | None = None,
+) -> dict:
+    out = {
         "id": a.id,
         "site_id": a.site_id,
         "scene_id": a.scene_id,
@@ -164,11 +165,17 @@ def _serialize_alert(a: SiteAlert, deliveries: list[AlertDelivery]) -> dict:
         "created_at": _iso(a.created_at),
         "deliveries": [_serialize_delivery(d) for d in deliveries],
     }
+    if extra:
+        out.update(extra)
+    return out
 
 
 # ---------------------------------------------------------------------------
 # Request schemas
 # ---------------------------------------------------------------------------
+
+
+ChannelPref = Literal["whatsapp", "meta_whatsapp", "callmebot", "whatsapp_callmebot", "preview"]
 
 
 class ThresholdsPatch(BaseModel):
@@ -187,29 +194,46 @@ class StormSimRequest(BaseModel):
 
 class SubscriberCreate(BaseModel):
     name: str = Field(..., min_length=1, max_length=120)
-    phone: str = Field(..., min_length=8, max_length=20)
+    phone: str = Field(..., min_length=7, max_length=28)
     language: Literal["en", "ur"] = "en"
-    preferred_channel: Literal["preview", "whatsapp_callmebot"] = "preview"
+    preferred_channel: ChannelPref = "whatsapp"
     callmebot_apikey: str | None = Field(default=None, max_length=64)
     site_id: str | None = Field(default=None, max_length=64)
     consent: bool = Field(..., description="Explicit opt-in consent is required")
 
     @field_validator("phone")
     @classmethod
-    def check_e164(cls, v: str) -> str:
-        cleaned = v.strip()
-        if not E164_RE.match(cleaned):
-            raise ValueError("phone must be in E.164 format, e.g. +923001234567")
-        return cleaned
+    def normalise_phone(cls, v: str) -> str:
+        return alert_dispatch.normalize_pk_phone(v)
 
 
 class AlertDispatchRequest(BaseModel):
     site_id: str = Field(..., min_length=1, max_length=64)
     scene_id: str | None = None
     simulated: bool = False
-    dry_run: bool = True
+    dry_run: bool = False
+    force: bool = False
+    subscriber_ids: list[int] | None = None
     override_risk_score: float | None = Field(default=None, ge=0.0, le=100.0)
     override_extent_pct: float | None = Field(default=None, ge=0.0, le=100.0)
+
+
+class AlertTestRequest(BaseModel):
+    subscriber_id: int | None = None
+    phone: str | None = Field(default=None, max_length=28)
+    name: str = Field(default="Presenter", min_length=1, max_length=120)
+    language: Literal["en", "ur"] = "en"
+    preferred_channel: ChannelPref = "whatsapp"
+    callmebot_apikey: str | None = Field(default=None, max_length=64)
+    site_id: str | None = Field(default=None, max_length=64)
+    dry_run: bool = False
+
+    @field_validator("phone")
+    @classmethod
+    def normalise_optional_phone(cls, v: str | None) -> str | None:
+        if v is None or not v.strip():
+            return None
+        return alert_dispatch.normalize_pk_phone(v)
 
 
 # ---------------------------------------------------------------------------
@@ -451,10 +475,25 @@ def delete_subscriber(subscriber_id: int, db: Session = Depends(get_db)) -> dict
     return _serialize_subscriber(sub)
 
 
+@router.get("/alerts/config")
+def get_alerts_config() -> dict:
+    """Non-secret provider readiness summary for the UI."""
+    allowed = alert_dispatch.parse_allowed_phones()
+    return {
+        "provider_chain": ["meta_whatsapp", "callmebot", "log_preview"],
+        "meta_configured": bool(settings.whatsapp_token.strip() and settings.whatsapp_phone_number_id.strip()),
+        "callmebot_configured": bool(settings.callmebot_api_key.strip()),
+        "allowlist_active": bool(allowed),
+        "allowlist_count": len(allowed),
+        "cooldown_minutes": settings.alert_cooldown_minutes,
+        "dry_run_default": settings.alert_dry_run,
+        "valid_statuses": list(alert_dispatch.VALID_DELIVERY_STATUSES),
+    }
+
+
 @router.post("/alerts/dispatch")
 def post_dispatch_alert(
     body: AlertDispatchRequest,
-    background_tasks: BackgroundTasks,
     db: Session = Depends(get_db),
 ) -> dict:
     region = db.scalar(select(DBRegion).where(DBRegion.site_id == body.site_id))
@@ -483,7 +522,7 @@ def post_dispatch_alert(
     _, _, levels = region_risk_cfg(region)
     level = risk_level(score, levels)
 
-    alert, deliveries, to_send = alert_dispatch.dispatch(
+    outcome = alert_dispatch.dispatch(
         db=db,
         region=region,
         scene=scene,
@@ -491,11 +530,55 @@ def post_dispatch_alert(
         score=score,
         simulated=body.simulated,
         dry_run=body.dry_run,
+        force=body.force,
         extent=body.override_extent_pct,
+        subscriber_ids=body.subscriber_ids,
     )
-    if to_send:
-        background_tasks.add_task(alert_dispatch.send_pending, to_send)
-    return _serialize_alert(alert, deliveries)
+    return _serialize_alert(
+        outcome["alert"],
+        outcome["deliveries"],
+        extra={
+            "previews": outcome["previews"],
+            "cooldown_skipped": outcome["cooldown_skipped"],
+            "cooldown_remaining_seconds": outcome["cooldown_remaining_seconds"],
+        },
+    )
+
+
+@router.post("/alerts/test")
+def post_test_alert(
+    body: AlertTestRequest,
+    db: Session = Depends(get_db),
+) -> dict:
+    if body.subscriber_id is None and not body.phone:
+        raise HTTPException(status_code=422, detail="Provide either subscriber_id or phone")
+    try:
+        outcome = alert_dispatch.dispatch_test(
+            db=db,
+            subscriber_id=body.subscriber_id,
+            phone=body.phone,
+            name=body.name,
+            language=body.language,
+            preferred_channel=body.preferred_channel,
+            callmebot_apikey=body.callmebot_apikey,
+            site_id=body.site_id,
+            dry_run=body.dry_run,
+        )
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    return _serialize_alert(
+        outcome["alert"],
+        outcome["deliveries"],
+        extra={
+            "previews": outcome["previews"],
+            "normalized_phone": outcome["normalized_phone"],
+            "cooldown_skipped": outcome["cooldown_skipped"],
+            "cooldown_remaining_seconds": outcome["cooldown_remaining_seconds"],
+        },
+    )
 
 
 @router.get("/alerts")

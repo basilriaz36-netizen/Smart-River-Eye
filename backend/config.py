@@ -22,11 +22,20 @@ class Settings(BaseSettings):
     # Used to build absolute image URLs. Empty = derive from the incoming request.
     public_base_url: str = ""
     # Alerts (docs/03_WhatsApp_Alerts_Setup_and_Masterprompt.md).
-    # ALERT_DRY_RUN=true writes alert + delivery rows and shows the message on screen
-    # without contacting any provider. This is the safe default for the demo.
-    alert_dry_run: bool = True
+    # Provider chain: Meta WhatsApp Cloud API -> CallMeBot -> on-screen log_preview.
+    alert_dry_run: bool = False
     alert_min_level: str = "warning"
+    alert_cooldown_minutes: int = 30
+    demo_allowed_phones: str = ""
+    whatsapp_token: str = ""
+    whatsapp_phone_number_id: str = ""
+    whatsapp_api_version: str = "v20.0"
+    whatsapp_base_url: str = "https://graph.facebook.com"
+    whatsapp_use_template: bool = False
+    whatsapp_template_name: str = "hello_world"
+    whatsapp_template_lang: str = "en_US"
     callmebot_url: str = "https://api.callmebot.com/whatsapp.php"
+    callmebot_api_key: str = ""
     alert_http_timeout_s: float = 10.0
     admin_key: str = "dev-admin"
     enable_scheduler: bool = False

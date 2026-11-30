@@ -157,10 +157,9 @@ def main() -> int:
             "/api/subscribers",
             json={
                 "name": "Verify Test User",
-                "phone": "+923001234567",
+                "phone": "0300-1234567",
                 "language": "en",
-                "preferred_channel": "whatsapp_callmebot",
-                "callmebot_apikey": "dummy-key-not-sent",
+                "preferred_channel": "whatsapp",
                 "site_id": sample_site,
                 "consent": True,
             },
@@ -176,11 +175,17 @@ def main() -> int:
         alerts_list = client.get("/api/alerts").json()
         ok = (
             sub_r.status_code == 201
+            and sub_r.json().get("phone") == "+923001234567"
             and disp_r.status_code == 200
             and disp.get("dry_run") is True
             and disp.get("simulated") is True
             and len(deliveries) >= 1
-            and all(d["status"] == "queued" and "dry_run" in (d.get("error_text") or "") for d in deliveries)
+            and all(
+                d["channel"] == "log_preview"
+                and d["status"] == "accepted"
+                and "dry_run" in (d.get("error_text") or "")
+                for d in deliveries
+            )
             and alerts_list.get("count", 0) >= 1
         )
         record("alert_dry_run", ok, f"alert_id={alert_id} deliveries={len(deliveries)} dry_run={disp.get('dry_run')}")
