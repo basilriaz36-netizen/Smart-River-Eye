@@ -4,6 +4,27 @@
 
 :root {
   color-scheme: dark;
+  --bg-void: #05080d;
+  --bg-surface: #0b121b;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --text-primary: #e6edf5;
+  --text-muted: #8a99ad;
+  --water-cyan: #22d3ee;
+  --risk-low: #34d399;
+  --risk-watch: #facc15;
+  --risk-warning: #fb923c;
+  --risk-danger: #ef4444;
+}
+
+html {
+  background-color: #05080d;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 html,
@@ -13,27 +34,142 @@ body {
 
 body {
   margin: 0;
-  background:
-    radial-gradient(1200px 500px at 10% -10%, rgba(126, 224, 198, 0.16), transparent 55%),
-    radial-gradient(900px 400px at 100% 0%, rgba(240, 163, 94, 0.08), transparent 50%),
-    #07141c;
-  color: #e7f3f1;
+  background-color: #05080d;
+  color: #e6edf5;
+  overflow-x: hidden;
 }
 
-body::before {
+/* Subtle static SVG film grain — GPU-friendly, zero JS cost */
+body::after {
   content: "";
   pointer-events: none;
   position: fixed;
   inset: 0;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(circle at 50% 20%, black, transparent 75%);
+  z-index: 60;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
 }
 
 a {
   color: inherit;
   text-decoration: none;
+}
+
+/* Tabular numerals for all telemetry readouts */
+.tabular-nums,
+.font-mono {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+
+/* Mission-control glass surface */
+.mc-panel {
+  background: rgba(11, 18, 27, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+.mc-panel-solid {
+  background: #0b121b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Live glow helpers */
+.glow-water {
+  text-shadow: 0 0 18px rgba(34, 211, 238, 0.45);
+}
+
+.glow-low {
+  text-shadow: 0 0 16px rgba(52, 211, 153, 0.4);
+}
+
+.glow-watch {
+  text-shadow: 0 0 16px rgba(250, 204, 21, 0.4);
+}
+
+.glow-warning {
+  text-shadow: 0 0 16px rgba(251, 146, 60, 0.45);
+}
+
+.glow-danger {
+  text-shadow: 0 0 18px rgba(239, 68, 68, 0.5);
+}
+
+/* Rotating radar sweep (pure GPU transform: rotate) */
+@keyframes radar-sweep-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.radar-sweep-disc {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 160vmax;
+  height: 160vmax;
+  pointer-events: none;
+  will-change: transform;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    rgba(34, 211, 238, 0) 0deg,
+    rgba(34, 211, 238, 0) 295deg,
+    rgba(34, 211, 238, 0.06) 330deg,
+    rgba(34, 211, 238, 0.24) 354deg,
+    rgba(34, 211, 238, 0.72) 359.2deg,
+    rgba(34, 211, 238, 0) 360deg
+  );
+  animation: radar-sweep-spin 9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radar-sweep-disc {
+    animation: none;
+    transform: translate(-50%, -50%) rotate(42deg);
+    opacity: 0.45;
+  }
+}
+
+/* Accessible custom range track */
+input[type="range"].mc-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.1);
+  height: 6px;
+  border-radius: 999px;
+}
+
+input[type="range"].mc-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #22d3ee;
+  border: 2px solid #05080d;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.65);
+  cursor: pointer;
+}
+
+input[type="range"].mc-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #22d3ee;
+  border: 2px solid #05080d;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.65);
+  cursor: pointer;
+}
+
+input[type="range"].mc-slider:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 4px;
 }
 
 .control-room {

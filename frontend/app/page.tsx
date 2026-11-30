@@ -1,5 +1,7 @@
-import { redirect } from "next/navigation";
+import { LandingExperience } from "@/components/landing/landing-experience";
+import { loadInitialLandingBundle } from "@/lib/static-bundle.server";
 
-export default function Home() {
-  redirect("/dashboard");
+export default function HomePage() {
+  const initialBundle = loadInitialLandingBundle();
+  return <LandingExperience initialBundle={initialBundle} />;
 }

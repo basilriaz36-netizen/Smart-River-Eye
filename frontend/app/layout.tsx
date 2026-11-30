@@ -1,21 +1,51 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Fraunces, Outfit } from "next/font/google";
+import {
+  Inter,
+  JetBrains_Mono,
+  Noto_Nastaliq_Urdu,
+  Space_Grotesk,
+} from "next/font/google";
+import "leaflet/dist/leaflet.css";
 import "./globals.css";
 import { ServiceWorker } from "@/components/service-worker";
+import { AppProviders } from "@/components/providers";
 
-const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
-const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces" });
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-heading",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+const notoUrdu = Noto_Nastaliq_Urdu({
+  subsets: ["arabic"],
+  weight: ["400", "600"],
+  variable: "--font-urdu",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "Smart River Eye",
-  description: "Flood extent from Sentinel-1 radar, with a short forecast and local alerts.",
+  title: "Smart River Eye — Radar Flood Detection & Early Warning",
+  description:
+    "Sentinel-1 synthetic aperture radar flood extent detection, risk scoring, storm simulation, and bilingual WhatsApp alerts.",
   manifest: "/manifest.json",
   icons: { icon: "/icon.svg" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07141c",
+  themeColor: "#05080D",
   width: "device-width",
   initialScale: 1,
 };
@@ -23,9 +53,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className="dark">
-      <body className={`${outfit.variable} ${fraunces.variable} font-sans antialiased`}>
+      <body
+        className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} ${notoUrdu.variable} bg-void font-sans text-ink-primary antialiased`}
+      >
         <ServiceWorker />
-        {children}
+        <AppProviders>{children}</AppProviders>
       </body>
     </html>
   );

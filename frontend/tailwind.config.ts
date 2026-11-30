@@ -2,22 +2,48 @@ import type { Config } from "tailwindcss";
 
 const config: Config = {
   darkMode: "class",
-  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
+  content: [
+    "./app/**/*.{ts,tsx}",
+    "./components/**/*.{ts,tsx}",
+    "./lib/**/*.{ts,tsx}",
+  ],
   theme: {
     extend: {
       colors: {
-        ink: "#07141c",
-        panel: "#0e2230",
-        line: "#1d3a4a",
-        mist: "#9eb4c2",
-        foam: "#e7f3f1",
-        tide: "#7ee0c6",
-        amber: "#f0a35e",
-        flare: "#ff6b5a",
+        // Mission-control instrument panel palette
+        void: "#05080D",
+        surface: "#0B121B",
+        hairline: "rgba(255, 255, 255, 0.08)",
+        "ink-primary": "#E6EDF5",
+        "ink-muted": "#8A99AD",
+        water: "#22D3EE",
+        risk: {
+          low: "#34D399",
+          normal: "#34D399",
+          watch: "#FACC15",
+          warning: "#FB923C",
+          danger: "#EF4444",
+        },
+        // Legacy aliases kept so pre-existing routes (/dashboard, /admin/demo) keep working
+        ink: "#05080D",
+        panel: "#0B121B",
+        line: "rgba(255, 255, 255, 0.08)",
+        mist: "#8A99AD",
+        foam: "#E6EDF5",
+        tide: "#22D3EE",
+        amber: "#FB923C",
+        flare: "#EF4444",
       },
       fontFamily: {
-        display: ["var(--font-fraunces)", "serif"],
-        sans: ["var(--font-outfit)", "sans-serif"],
+        heading: ["var(--font-heading)", "sans-serif"],
+        display: ["var(--font-heading)", "sans-serif"],
+        sans: ["var(--font-sans)", "sans-serif"],
+        mono: ["var(--font-mono)", "monospace"],
+        urdu: ["var(--font-urdu)", "serif"],
+      },
+      boxShadow: {
+        "water-glow": "0 0 24px rgba(34, 211, 238, 0.35)",
+        "panel-inset": "inset 0 1px 0 0 rgba(255, 255, 255, 0.06)",
       },
     },
   },
