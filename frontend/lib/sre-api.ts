@@ -144,7 +144,7 @@ export interface LandingDataBundle {
   metrics: MetricsData;
 }
 
-export type HonestDeliveryStatus = "queued" | "accepted" | "failed";
+export type HonestDeliveryStatus = "queued" | "accepted" | "failed" | "skipped" | "ready";
 
 export interface AlertDeliveryRecord {
   id: number;
@@ -779,8 +779,11 @@ export async function sendTestWhatsApp(input: {
   name?: string;
   language?: "en" | "ur";
   site_id?: string;
+  site_name?: string;
+  callmebot_apikey?: string;
 }): Promise<SiteAlertRecord> {
   try {
+    if (skipApi()) throw new Error("static");
     return await apiFetch<SiteAlertRecord>(
       "/api/alerts/test",
       {
@@ -796,9 +799,13 @@ export async function sendTestWhatsApp(input: {
     );
   } catch {
     setConnectionMode("static");
+    const norm = normalizePkPhone(input.phone);
+    if (!norm.ok) throw new Error(norm.error);
+    const lang = input.language || "en";
+    const msg = testAlertText(lang, input.site_name || input.site_id || "your area");
+    const { deliveries } = await sendWhatsApp(norm.e164, msg, input.callmebot_apikey);
     const nowIso = new Date().toISOString();
     const id = ++staticAlertSeq;
-    const msg = `[TEST ALERT] Smart River Eye WhatsApp channel check for ${input.name || "Presenter"} (${input.phone}). Static demo mode on-screen preview.`;
     const rec: SiteAlertRecord = {
       id,
       site_id: input.site_id || "redrivernorth",
@@ -807,60 +814,71 @@ export async function sendTestWhatsApp(input: {
       risk_score: 0,
       simulated: true,
       badge: "SIMULATED",
-      dry_run: true,
+      dry_run: false,
       message: msg,
       created_at: nowIso,
-      normalized_phone: input.phone,
-      deliveries: [
-        {
-          id: id * 10 + 1,
-          alert_id: id,
-          subscriber_id: 0,
-          channel: "meta_whatsapp",
-          status: "failed",
-          provider_message_id: null,
-          error_text: "Static demo mode: external provider skipped",
-          created_at: nowIso,
-          updated_at: nowIso,
-        },
-        {
-          id: id * 10 + 2,
-          alert_id: id,
-          subscriber_id: 0,
-          channel: "callmebot",
-          status: "failed",
-          provider_message_id: null,
-          error_text: "Static demo mode: external provider skipped",
-          created_at: nowIso,
-          updated_at: nowIso,
-        },
-        {
-          id: id * 10 + 3,
-          alert_id: id,
-          subscriber_id: 0,
-          channel: "log_preview",
-          status: "accepted",
-          provider_message_id: "static-test-preview",
-          error_text: "On-screen test preview recorded in static demo mode",
-          created_at: nowIso,
-          updated_at: nowIso,
-        },
-      ],
-      previews: [
-        {
-          subscriber_id: 0,
-          recipient_name: input.name || "Presenter",
-          phone: input.phone,
-          language: input.language || "en",
-          channel: "log_preview",
-          reason: "static_mode",
-          message: msg,
-        },
-      ],
+      normalized_phone: norm.e164,
+      deliveries: deliveries.map((d, i) => ({
+        id: id * 10 + i + 1,
+        alert_id: id,
+        subscriber_id: 0,
+        channel: d.channel,
+        status: d.status as HonestDeliveryStatus,
+        provider_message_id: d.provider_message_id,
+        error_text: d.error_text,
+        created_at: nowIso,
+        updated_at: nowIso,
+        recipient_name: input.name || "Test recipient",
+        recipient_phone: norm.e164,
+      })),
     };
     staticAlertsStore.unshift(rec);
     return rec;
   }
+}
+
+/** Send one alert text to every active subscriber (static/public mode). */
+export async function broadcastToSubscribers(
+  subs: SubscriberRecord[],
+  textFor: (s: SubscriberRecord) => string,
+  meta: { site_id: string; level: string; score: number },
+): Promise<SiteAlertRecord> {
+  const nowIso = new Date().toISOString();
+  const id = ++staticAlertSeq;
+  const rows: AlertDeliveryRecord[] = [];
+  for (const sub of subs) {
+    const { deliveries } = await sendWhatsApp(sub.phone, textFor(sub));
+    deliveries.forEach((d, i) =>
+      rows.push({
+        id: id * 1000 + rows.length + i + 1,
+        alert_id: id,
+        subscriber_id: sub.id,
+        channel: d.channel,
+        status: d.status as HonestDeliveryStatus,
+        provider_message_id: d.provider_message_id,
+        error_text: d.error_text,
+        created_at: nowIso,
+        updated_at: nowIso,
+        recipient_name: sub.name,
+        recipient_phone: sub.phone,
+      }),
+    );
+  }
+  const rec: SiteAlertRecord = {
+    id,
+    site_id: meta.site_id,
+    scene_id: null,
+    level: meta.level,
+    risk_score: meta.score,
+    simulated: true,
+    badge: "SIMULATED",
+    dry_run: false,
+    message: subs.length ? textFor(subs[0]) : "",
+    created_at: nowIso,
+    deliveries: rows,
+  };
+  staticAlertsStore.unshift(rec);
+  return rec;
 }
 
 export function resolveSceneAssetUrl(url: string, relFallback: string, forceStatic = false): string {
@@ -899,10 +917,26 @@ export function preloadSceneImages(scene: SceneItem | undefined | null): void {
 
 import { type EvidenceBundle, buildStaticEvidence } from "@/lib/evidence";
 import { normalizePkPhone } from "@/lib/phone";
+import { fetchWaConfig, sendWhatsApp, setCallMeBotKey, testAlertText } from "@/lib/whatsapp";
 
 const staticThresholdOverrides = new Map<string, Levels>();
 let staticSubSeq = 500;
-const staticSubscribersStore: SubscriberRecord[] = [];
+const SUBS_LS = "sre_static_subscribers";
+const staticSubscribersStore: SubscriberRecord[] = (() => {
+  try {
+    return typeof window === "undefined" ? [] : (JSON.parse(localStorage.getItem(SUBS_LS) || "[]") as SubscriberRecord[]);
+  } catch {
+    return [];
+  }
+})();
+if (staticSubscribersStore.length) staticSubSeq = Math.max(staticSubSeq, ...staticSubscribersStore.map((x) => x.id));
+function persistStaticSubscribers() {
+  try {
+    localStorage.setItem(SUBS_LS, JSON.stringify(staticSubscribersStore));
+  } catch {
+    /* storage unavailable */
+  }
+}
 
 function applyStaticThresholdOverride(site: SiteItem, scenes?: SceneItem[]): SiteItem {
   const ov = staticThresholdOverrides.get(site.site_id);
@@ -1032,6 +1066,8 @@ export async function createSubscriber(input: {
       created_at: nowIso,
     };
     staticSubscribersStore.unshift(rec);
+    if (input.callmebot_apikey?.trim()) setCallMeBotKey(norm.e164, input.callmebot_apikey);
+    persistStaticSubscribers();
     return rec;
   }
 }
@@ -1043,6 +1079,7 @@ export async function deleteSubscriber(subscriberId: number): Promise<void> {
     setConnectionMode("static");
     const target = staticSubscribersStore.find((s) => s.id === subscriberId);
     if (target) target.active = false;
+    persistStaticSubscribers();
   }
 }
 
@@ -1102,10 +1139,11 @@ export async function fetchAlertsConfig(): Promise<AlertsConfigResponse> {
     return await apiFetch<AlertsConfigResponse>("/api/alerts/config");
   } catch {
     setConnectionMode("static");
+    const wa = await fetchWaConfig();
     return {
-      provider_chain: ["meta_whatsapp", "callmebot", "log_preview"],
-      meta_configured: false,
-      callmebot_configured: false,
+      provider_chain: ["meta_whatsapp", "callmebot", "whatsapp_click"],
+      meta_configured: Boolean(wa?.meta_configured),
+      callmebot_configured: true,
       allowlist_active: false,
       allowlist_count: 0,
       cooldown_minutes: 30,

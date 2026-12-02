@@ -21,12 +21,17 @@ import {
   fetchSubscribers,
   riskDisplayLabel,
   sendTestWhatsApp,
+  broadcastToSubscribers,
 } from "@/lib/sre-api";
+import { getCallMeBotKey, getOperatorKey, setCallMeBotKey, setOperatorKey, waLink } from "@/lib/whatsapp";
+import { MessageCircle, Send } from "lucide-react";
 import { type RiskLevel } from "@/lib/risk";
 
 function deliveryBadgeClass(st: HonestDeliveryStatus | string): string {
   if (st === "accepted") return "border-risk-low/45 bg-risk-low/12 text-risk-low";
   if (st === "failed") return "border-risk-danger/45 bg-risk-danger/12 text-risk-danger";
+  if (st === "ready") return "border-water/45 bg-water/10 text-water";
+  if (st === "skipped") return "border-hairline bg-black/[0.03] text-ink-muted";
   return "border-risk-watch/45 bg-risk-watch/12 text-risk-watch";
 }
 
@@ -34,6 +39,7 @@ function channelDisplay(ch: string): string {
   if (ch === "meta_whatsapp") return "Meta WhatsApp Cloud";
   if (ch === "callmebot" || ch === "whatsapp_callmebot") return "CallMeBot WhatsApp";
   if (ch === "log_preview" || ch === "preview") return "On-screen Log Preview";
+  if (ch === "whatsapp_click") return "WhatsApp one-tap send";
   return "WhatsApp Chain";
 }
 
@@ -80,6 +86,13 @@ export function AlertsView({
   const [testLang, setTestLang] = useState<"en" | "ur">("en");
   const [sendingTest, setSendingTest] = useState(false);
   const [testResultNote, setTestResultNote] = useState<string | null>(null);
+  const [testKey, setTestKey] = useState("");
+  const [opKey, setOpKey] = useState("");
+  const [testLink, setTestLink] = useState<string | null>(null);
+  const [broadcasting, setBroadcasting] = useState(false);
+  useEffect(() => {
+    setOpKey(getOperatorKey());
+  }, []);
 
   // Live Pakistani phone normalisation preview
   const phoneNorm = useMemo(() => normalizePkPhone(phoneInput), [phoneInput]);
@@ -166,20 +179,47 @@ export function AlertsView({
     }
     try {
       setSendingTest(true);
+      if (testKey.trim()) setCallMeBotKey(norm.e164, testKey);
+      setOperatorKey(opKey.trim());
+      setTestLink(null);
       const rec = await sendTestWhatsApp({
         phone: testPhone,
-        name: "Demo Test Recipient",
+        name: "Test recipient",
         language: testLang,
         site_id: previewSiteId,
+        site_name: sites.find((x) => x.site_id === previewSiteId)?.name,
+        callmebot_apikey: testKey.trim() || getCallMeBotKey(norm.e164),
       });
+      const click = rec.deliveries.find((d) => d.channel === "whatsapp_click" && d.status === "ready");
+      if (click?.provider_message_id) setTestLink(click.provider_message_id);
       setHistory((prev) => [rec, ...prev.filter((a) => a.id !== rec.id)]);
       setExpandedAlertIds((prev) => new Set(prev).add(rec.id));
-      const statuses = rec.deliveries.map((d) => `${d.channel}:${d.status}`).join(", ");
-      setTestResultNote(`Test processed for ${rec.normalized_phone || norm.e164} — [${statuses}]`);
+      const ok = rec.deliveries.find((d) => d.status === "accepted");
+      setTestResultNote(
+        ok
+          ? `Sent to ${rec.normalized_phone || norm.e164} via ${channelDisplay(ok.channel)} (accepted by provider). Check WhatsApp on that phone.`
+          : `No automatic channel is set up for ${rec.normalized_phone || norm.e164} yet. Use the green button to send it from WhatsApp now, or add this number's CallMeBot key for automatic delivery.`,
+      );
     } catch (err) {
       setTestResultNote(err instanceof Error ? err.message : "Test dispatch failed");
     } finally {
       setSendingTest(false);
+    }
+  };
+
+  const handleBroadcast = async () => {
+    if (!activeTemplate || !subscribers.length) return;
+    setBroadcasting(true);
+    try {
+      const rec = await broadcastToSubscribers(
+        subscribers,
+        (sub) => (sub.language === "ur" ? activeTemplate.ur : activeTemplate.en),
+        { site_id: previewSiteId, level: String(activeTemplate.level), score: activeTemplate.example_score },
+      );
+      setHistory((prev) => [rec, ...prev]);
+      setExpandedAlertIds((prev) => new Set(prev).add(rec.id));
+    } finally {
+      setBroadcasting(false);
     }
   };
 
@@ -218,13 +258,12 @@ export function AlertsView({
             className="mc-panel flex flex-col gap-2 rounded-2xl border-risk-watch/40 bg-risk-watch/[0.07] p-4 sm:flex-row sm:items-center sm:justify-between"
           >
             <div className="text-xs leading-relaxed text-ink-primary">
-              <strong className="font-mono text-risk-watch">TEST-MODE SAFETY NOTICE:</strong>{" "}
-              Test mode can <strong>only reach pre-approved numbers</strong> (numbers verified on
-              the Meta WhatsApp Cloud API test sender and listed in{" "}
-              <code className="font-mono text-water">DEMO_ALLOWED_PHONES</code>). Unlisted or
-              unconfigured numbers never crash — providers record honest{" "}
-              <code className="font-mono text-risk-danger">failed</code> rows and fall back to an
-              accepted <code className="font-mono text-risk-low">log_preview</code> on screen.
+              <strong className="font-mono text-risk-watch">HOW DELIVERY WORKS:</strong>{" "}
+              Messages go out automatically through <strong>CallMeBot</strong> (each subscriber
+              activates once and pastes their personal key) or the <strong>Meta WhatsApp Cloud
+              API</strong> (when configured on the server). For anyone else, a one-tap{" "}
+              <strong>WhatsApp</strong> button opens the alert pre-filled so you can press Send.
+              Statuses are honest: &ldquo;accepted&rdquo; means the provider took the message.
             </div>
             {alertsCfg && (
               <div className="flex shrink-0 flex-wrap gap-1.5 font-mono text-[10px]">
@@ -363,7 +402,8 @@ export function AlertsView({
                     <ol className="mt-1 list-decimal space-y-0.5 pl-4">
                       <li>
                         Save <span className="font-mono text-ink-primary">+34 644 51 95 23</span> in
-                        your phone contacts.
+                        your phone contacts (if it has changed, use the number shown on{" "}
+                        <a href="https://www.callmebot.com/blog/free-api-whatsapp-messages/" target="_blank" rel="noreferrer" className="text-water underline">callmebot.com</a>).
                       </li>
                       <li>
                         Send{" "}
@@ -452,9 +492,16 @@ export function AlertsView({
                 >
                   2. Active Subscribers ({subscribers.length})
                 </h2>
-                <span className="font-mono text-[11px] text-ink-muted">
-                  {subsLoading ? "SYNCING…" : "E.164 VERIFIED"}
-                </span>
+                <button
+                  type="button"
+                  onClick={handleBroadcast}
+                  disabled={broadcasting || !subscribers.length || !activeTemplate}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#1FA855] px-3 py-1.5 font-heading text-[11px] font-semibold text-white hover:brightness-110 disabled:opacity-40"
+                  title="Sends the selected risk-level template (section 3) to every subscriber in their language"
+                >
+                  <Send size={13} strokeWidth={2} aria-hidden="true" />
+                  {broadcasting ? "Sending…" : `Send ${activeTemplate ? riskDisplayLabel(activeTemplate.level as RiskLevel) : ""} alert to all`}
+                </button>
               </div>
 
               {subscribers.length === 0 ? (
@@ -486,7 +533,18 @@ export function AlertsView({
                           <td className="py-2.5 pr-3 font-mono text-[11px] text-ink-muted">
                             {channelDisplay(sub.preferred_channel)}
                           </td>
-                          <td className="py-2.5 text-right">
+                          <td className="space-x-1.5 whitespace-nowrap py-2.5 text-right">
+                            {activeTemplate && (
+                              <a
+                                href={waLink(sub.phone, sub.language === "ur" ? activeTemplate.ur : activeTemplate.en)}
+                                target="_blank"
+                                rel="noreferrer"
+                                aria-label={`Send alert to ${sub.name} on WhatsApp`}
+                                className="inline-flex items-center gap-1 rounded-lg border border-[#1FA855]/50 bg-[#1FA855]/10 px-2.5 py-1 font-mono text-[11px] text-[#127A3C] hover:bg-[#1FA855]/20"
+                              >
+                                <MessageCircle size={12} strokeWidth={2} aria-hidden="true" /> WhatsApp
+                              </a>
+                            )}
                             <button
                               type="button"
                               onClick={() => handleRemoveSubscriber(sub.id)}
@@ -518,7 +576,7 @@ export function AlertsView({
                     5. Send Test Message
                   </h2>
                   <p className="mt-0.5 text-xs text-ink-muted">
-                    Runs the full Meta WhatsApp → CallMeBot → On-screen Log Preview chain.
+                    Tries Meta WhatsApp → CallMeBot automatically, and always gives a one-tap WhatsApp send.
                   </p>
                 </div>
               </div>
@@ -551,12 +609,45 @@ export function AlertsView({
                 </button>
               </div>
 
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                <label className="block text-[11px] text-ink-muted">
+                  CallMeBot key for this number (optional, enables automatic send)
+                  <input
+                    value={testKey}
+                    onChange={(e) => setTestKey(e.target.value)}
+                    placeholder="e.g. 123456"
+                    className="mt-1 w-full rounded-lg border border-hairline bg-void px-2.5 py-1.5 font-mono text-xs text-ink-primary focus:border-water focus:outline-none"
+                  />
+                </label>
+                {alertsCfg?.meta_configured && (
+                  <label className="block text-[11px] text-ink-muted">
+                    Operator key (Meta WhatsApp, kept in this browser)
+                    <input
+                      type="password"
+                      value={opKey}
+                      onChange={(e) => setOpKey(e.target.value)}
+                      className="mt-1 w-full rounded-lg border border-hairline bg-void px-2.5 py-1.5 font-mono text-xs text-ink-primary focus:border-water focus:outline-none"
+                    />
+                  </label>
+                )}
+              </div>
+
               {testResultNote && (
                 <div
                   role="status"
-                  className="mt-3 rounded-lg border border-hairline bg-void/80 px-3 py-2 font-mono text-[11px] text-ink-primary"
+                  className="mt-3 flex flex-col gap-2 rounded-lg border border-hairline bg-void/80 px-3 py-2.5 text-xs text-ink-primary sm:flex-row sm:items-center sm:justify-between"
                 >
-                  {testResultNote}
+                  <span>{testResultNote}</span>
+                  {testLink && (
+                    <a
+                      href={testLink}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#1FA855] px-3 py-2 font-heading text-xs font-semibold text-white hover:brightness-110"
+                    >
+                      <MessageCircle size={14} strokeWidth={2} aria-hidden="true" /> Open in WhatsApp
+                    </a>
+                  )}
                 </div>
               )}
             </section>
@@ -647,15 +738,15 @@ export function AlertsView({
           {activeTemplate && (
             <div className="mt-4 grid gap-4 md:grid-cols-2">
               {/* Highlighted active language bubble */}
-              <div className="rounded-2xl border border-hairline bg-[#081018] p-4">
-                <div className="mb-2 flex items-center justify-between font-mono text-[10px] text-ink-muted">
+              <div className="rounded-2xl border border-hairline bg-[#EFEAE2] p-4">
+                <div className="mb-2 flex items-center justify-between font-mono text-[10px] text-[#54656F]">
                   <span>ACTIVE PREVIEW ({previewLang.toUpperCase()})</span>
                   <span>SCORE EXAMPLE: {activeTemplate.example_score.toFixed(1)}/100</span>
                 </div>
                 <div
                   dir={previewLang === "ur" ? "rtl" : "ltr"}
                   lang={previewLang}
-                  className={`rounded-xl border border-risk-low/30 bg-[#10231F] p-4 text-ink-primary ${
+                  className={`rounded-xl rounded-tl-sm bg-[#D9FDD3] p-4 text-[#111B21] shadow-sm ${
                     previewLang === "ur"
                       ? "font-urdu text-sm leading-[2.2] text-right"
                       : "whitespace-pre-line font-sans text-xs leading-relaxed text-left"
@@ -666,8 +757,8 @@ export function AlertsView({
               </div>
 
               {/* Companion side-by-side translation so examiners can compare EN & UR simultaneously */}
-              <div className="rounded-2xl border border-hairline bg-[#081018] p-4">
-                <div className="mb-2 flex items-center justify-between font-mono text-[10px] text-ink-muted">
+              <div className="rounded-2xl border border-hairline bg-[#EFEAE2] p-4">
+                <div className="mb-2 flex items-center justify-between font-mono text-[10px] text-[#54656F]">
                   <span>
                     COMPANION ({previewLang === "ur" ? "ENGLISH LTR" : "URDU RTL · اردو"})
                   </span>
@@ -676,7 +767,7 @@ export function AlertsView({
                 <div
                   dir={previewLang === "ur" ? "ltr" : "rtl"}
                   lang={previewLang === "ur" ? "en" : "ur"}
-                  className={`rounded-xl border border-hairline bg-void/80 p-4 text-ink-primary/90 ${
+                  className={`rounded-xl rounded-tr-sm bg-white p-4 text-[#111B21] shadow-sm ${
                     previewLang === "ur"
                       ? "whitespace-pre-line font-sans text-xs leading-relaxed text-left"
                       : "font-urdu text-sm leading-[2.2] text-right"
@@ -754,7 +845,7 @@ export function AlertsView({
                     </button>
 
                     {isOpen && (
-                      <div className="border-t border-hairline bg-[#070C13] px-4 py-3.5 space-y-3">
+                      <div className="space-y-3 border-t border-hairline bg-black/[0.02] px-4 py-3.5">
                         <pre className="whitespace-pre-wrap rounded-lg border border-hairline bg-void p-3 font-sans text-xs leading-relaxed text-ink-primary">
                           {al.message}
                         </pre>
@@ -794,7 +885,17 @@ export function AlertsView({
                                     </span>
                                   </td>
                                   <td className="py-2 text-ink-muted">
-                                    {d.error_text || d.provider_message_id || "—"}
+                                    {d.provider_message_id?.startsWith("https://wa.me/") ? (
+                                      d.status === "ready" ? (
+                                        <a href={d.provider_message_id} target="_blank" rel="noreferrer" className="font-semibold text-[#127A3C] underline">
+                                          Open WhatsApp to send →
+                                        </a>
+                                      ) : (
+                                        "Not needed"
+                                      )
+                                    ) : (
+                                      d.error_text || d.provider_message_id || "—"
+                                    )}
                                   </td>
                                 </tr>
                               ))}
