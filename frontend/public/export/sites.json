@@ -1,0 +1,82 @@
+[
+  {
+    "site_id": "bangladesh",
+    "name": "Bangladesh (Sylhet basin)",
+    "country": "Bangladesh",
+    "bounds": [
+      90.54,
+      23.54,
+      93.74,
+      27.01
+    ],
+    "centroid": [
+      25.275,
+      92.14
+    ],
+    "n_scenes": 3
+  },
+  {
+    "site_id": "florence",
+    "name": "Hurricane Florence, North Carolina",
+    "country": "United States",
+    "bounds": [
+      -79.5,
+      33.8,
+      -77.0,
+      35.6
+    ],
+    "centroid": [
+      34.7,
+      -78.25
+    ],
+    "n_scenes": 10
+  },
+  {
+    "site_id": "nebraska",
+    "name": "Nebraska / Missouri River",
+    "country": "United States",
+    "bounds": [
+      -98.5,
+      40.6,
+      -95.3,
+      42.5
+    ],
+    "centroid": [
+      41.55,
+      -96.9
+    ],
+    "n_scenes": 11
+  },
+  {
+    "site_id": "northal",
+    "name": "North Alabama",
+    "country": "United States",
+    "bounds": [
+      -88.31,
+      33.73,
+      -85.19,
+      35.67
+    ],
+    "centroid": [
+      34.7,
+      -86.75
+    ],
+    "n_scenes": 15
+  },
+  {
+    "site_id": "redrivernorth",
+    "name": "Red River of the North",
+    "country": "United States",
+    "bounds": [
+      -97.6,
+      46.5,
+      -96.4,
+      49.0
+    ],
+    "centroid": [
+      47.75,
+      -97.0
+    ],
+    "n_scenes": 13
+  }
+]

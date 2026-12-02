@@ -1,0 +1,45 @@
+{
+  "contract_version": "0.2",
+  "generated_at": "2026-11-30T22:56:33Z",
+  "generator": "scripts/make_mock_export.py",
+  "mock": true,
+  "source": "SYNTHETIC \u2014 procedural images, not Sentinel-1",
+  "per_site": {
+    "bangladesh": {
+      "expected": 3,
+      "read": 3,
+      "failed": 0,
+      "notes": []
+    },
+    "florence": {
+      "expected": 11,
+      "read": 10,
+      "failed": 1,
+      "notes": [
+        "1 pass skipped: corrupted tile archive (mock)"
+      ]
+    },
+    "nebraska": {
+      "expected": 11,
+      "read": 11,
+      "failed": 0,
+      "notes": []
+    },
+    "northal": {
+      "expected": 15,
+      "read": 15,
+      "failed": 0,
+      "notes": []
+    },
+    "redrivernorth": {
+      "expected": 13,
+      "read": 13,
+      "failed": 0,
+      "notes": []
+    }
+  },
+  "notes": [
+    "All values are fake and exist only to build the app before the Colab export arrives.",
+    "seed=7 size=384"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": "0.1",
+  "weights": {
+    "extent": 0.6,
+    "trend": 0.25,
+    "rain": 0.15
+  },
+  "trend_scale_pct": 6.0,
+  "rain_scale_mm": 150.0,
+  "levels": {
+    "watch": 30.0,
+    "warning": 55.0,
+    "danger": 75.0
+  },
+  "sites": {
+    "bangladesh": {
+      "baseline_pct": 9.5371,
+      "scale_pct": 8.22
+    },
+    "florence": {
+      "baseline_pct": 3.4044,
+      "scale_pct": 18.0958
+    },
+    "nebraska": {
+      "baseline_pct": 3.8676,
+      "scale_pct": 14.9772
+    },
+    "northal": {
+      "baseline_pct": 3.4349,
+      "scale_pct": 18.0193
+    },
+    "redrivernorth": {
+      "baseline_pct": 3.201,
+      "scale_pct": 15.9767
+    }
+  },
+  "storm": {
+    "gain_pct_per_mm": 0.06,
+    "cap_pct": 95.0,
+    "base_rain_mm": 0.0
+  }
+}

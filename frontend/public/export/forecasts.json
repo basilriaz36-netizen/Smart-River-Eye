@@ -1,0 +1,470 @@
+[
+  {
+    "site_id": "bangladesh",
+    "after_scene_id": "bangladesh_20170314t115644",
+    "horizon_days": 12,
+    "pred_pct": 9.6307,
+    "lower_pct": 8.1307,
+    "upper_pct": 11.1307,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "bangladesh",
+    "after_scene_id": "bangladesh_20170326t115619",
+    "horizon_days": 12,
+    "pred_pct": 20.6993,
+    "lower_pct": 16.2477,
+    "upper_pct": 25.151,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "bangladesh",
+    "after_scene_id": "bangladesh_20170407t115639",
+    "horizon_days": 12,
+    "pred_pct": 5.8008,
+    "lower_pct": 1.3117,
+    "upper_pct": 10.2898,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "florence",
+    "after_scene_id": "florence_20180820t231006",
+    "horizon_days": 12,
+    "pred_pct": 7.451,
+    "lower_pct": 5.951,
+    "upper_pct": 8.951,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "florence",
+    "after_scene_id": "florence_20180901t231002",
+    "horizon_days": 12,
+    "pred_pct": 11.8202,
+    "lower_pct": 9.1551,
+    "upper_pct": 14.4853,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "florence",
+    "after_scene_id": "florence_20180913t230931",
+    "horizon_days": 12,
+    "pred_pct": 19.1161,
+    "lower_pct": 15.2822,
+    "upper_pct": 22.9501,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "florence",
+    "after_scene_id": "florence_20180925t230948",
+    "horizon_days": 12,
+    "pred_pct": 21.6833,
+    "lower_pct": 18.7207,
+    "upper_pct": 24.6459,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "florence",
+    "after_scene_id": "florence_20181007t230959",
+    "horizon_days": 12,
+    "pred_pct": 13.2649,
+    "lower_pct": 10.0075,
+    "upper_pct": 16.5222,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "florence",
+    "after_scene_id": "florence_20181019t231022",
+    "horizon_days": 12,
+    "pred_pct": 8.0925,
+    "lower_pct": 4.6275,
+    "upper_pct": 11.5576,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "florence",
+    "after_scene_id": "florence_20181031t231035",
+    "horizon_days": 12,
+    "pred_pct": 3.6204,
+    "lower_pct": 0.2728,
+    "upper_pct": 6.968,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "florence",
+    "after_scene_id": "florence_20181112t230942",
+    "horizon_days": 12,
+    "pred_pct": 4.475,
+    "lower_pct": 2.5871,
+    "upper_pct": 6.363,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "florence",
+    "after_scene_id": "florence_20181124t230948",
+    "horizon_days": 12,
+    "pred_pct": 2.8423,
+    "lower_pct": 0.7776,
+    "upper_pct": 4.907,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "florence",
+    "after_scene_id": "florence_20181206t231003",
+    "horizon_days": 12,
+    "pred_pct": 3.3325,
+    "lower_pct": 1.775,
+    "upper_pct": 4.89,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "nebraska",
+    "after_scene_id": "nebraska_20190203t002148",
+    "horizon_days": 12,
+    "pred_pct": 4.9337,
+    "lower_pct": 3.4337,
+    "upper_pct": 6.4337,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "nebraska",
+    "after_scene_id": "nebraska_20190215t002130",
+    "horizon_days": 12,
+    "pred_pct": 8.6537,
+    "lower_pct": 6.1617,
+    "upper_pct": 11.1457,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "nebraska",
+    "after_scene_id": "nebraska_20190227t002145",
+    "horizon_days": 12,
+    "pred_pct": 13.6261,
+    "lower_pct": 10.4695,
+    "upper_pct": 16.7827,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "nebraska",
+    "after_scene_id": "nebraska_20190311t002033",
+    "horizon_days": 12,
+    "pred_pct": 16.995,
+    "lower_pct": 14.0444,
+    "upper_pct": 19.9457,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "nebraska",
+    "after_scene_id": "nebraska_20190323t002036",
+    "horizon_days": 12,
+    "pred_pct": 18.6339,
+    "lower_pct": 16.2133,
+    "upper_pct": 21.0545,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "nebraska",
+    "after_scene_id": "nebraska_20190404t002145",
+    "horizon_days": 12,
+    "pred_pct": 15.2096,
+    "lower_pct": 13.1034,
+    "upper_pct": 17.3159,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "nebraska",
+    "after_scene_id": "nebraska_20190416t002146",
+    "horizon_days": 12,
+    "pred_pct": 9.0094,
+    "lower_pct": 5.654,
+    "upper_pct": 12.3649,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "nebraska",
+    "after_scene_id": "nebraska_20190428t002039",
+    "horizon_days": 12,
+    "pred_pct": 5.328,
+    "lower_pct": 2.2278,
+    "upper_pct": 8.4282,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "nebraska",
+    "after_scene_id": "nebraska_20190510t002032",
+    "horizon_days": 12,
+    "pred_pct": 4.0415,
+    "lower_pct": 1.665,
+    "upper_pct": 6.418,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "nebraska",
+    "after_scene_id": "nebraska_20190522t002035",
+    "horizon_days": 12,
+    "pred_pct": 3.7557,
+    "lower_pct": 1.8874,
+    "upper_pct": 5.6241,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "nebraska",
+    "after_scene_id": "nebraska_20190603t002104",
+    "horizon_days": 12,
+    "pred_pct": 3.6933,
+    "lower_pct": 2.0539,
+    "upper_pct": 5.3327,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "northal",
+    "after_scene_id": "northal_20190107t234721",
+    "horizon_days": 12,
+    "pred_pct": 4.9866,
+    "lower_pct": 3.4866,
+    "upper_pct": 6.4866,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "northal",
+    "after_scene_id": "northal_20190119t234724",
+    "horizon_days": 12,
+    "pred_pct": 7.3476,
+    "lower_pct": 5.218,
+    "upper_pct": 9.4772,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "northal",
+    "after_scene_id": "northal_20190131t234632",
+    "horizon_days": 12,
+    "pred_pct": 8.9725,
+    "lower_pct": 6.8293,
+    "upper_pct": 11.1156,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "northal",
+    "after_scene_id": "northal_20190212t234718",
+    "horizon_days": 12,
+    "pred_pct": 14.2825,
+    "lower_pct": 11.1521,
+    "upper_pct": 17.4129,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "northal",
+    "after_scene_id": "northal_20190224t234617",
+    "horizon_days": 12,
+    "pred_pct": 16.8727,
+    "lower_pct": 14.1386,
+    "upper_pct": 19.607,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "northal",
+    "after_scene_id": "northal_20190308t234645",
+    "horizon_days": 12,
+    "pred_pct": 20.5923,
+    "lower_pct": 17.689,
+    "upper_pct": 23.4956,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "northal",
+    "after_scene_id": "northal_20190320t234729",
+    "horizon_days": 12,
+    "pred_pct": 20.305,
+    "lower_pct": 18.4139,
+    "upper_pct": 22.1962,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "northal",
+    "after_scene_id": "northal_20190401t234631",
+    "horizon_days": 12,
+    "pred_pct": 19.5977,
+    "lower_pct": 18.0395,
+    "upper_pct": 21.1559,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "northal",
+    "after_scene_id": "northal_20190413t234618",
+    "horizon_days": 12,
+    "pred_pct": 12.646,
+    "lower_pct": 9.2728,
+    "upper_pct": 16.0192,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "northal",
+    "after_scene_id": "northal_20190425t234647",
+    "horizon_days": 12,
+    "pred_pct": 10.0477,
+    "lower_pct": 7.2304,
+    "upper_pct": 12.865,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "northal",
+    "after_scene_id": "northal_20190507t234641",
+    "horizon_days": 12,
+    "pred_pct": 5.3212,
+    "lower_pct": 2.1218,
+    "upper_pct": 8.5207,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "northal",
+    "after_scene_id": "northal_20190519t234635",
+    "horizon_days": 12,
+    "pred_pct": 5.8513,
+    "lower_pct": 3.9261,
+    "upper_pct": 7.7764,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "northal",
+    "after_scene_id": "northal_20190531t234633",
+    "horizon_days": 12,
+    "pred_pct": 3.6873,
+    "lower_pct": 1.4686,
+    "upper_pct": 5.9061,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "northal",
+    "after_scene_id": "northal_20190612t234720",
+    "horizon_days": 12,
+    "pred_pct": 3.2064,
+    "lower_pct": 1.3386,
+    "upper_pct": 5.0742,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "northal",
+    "after_scene_id": "northal_20190624t234703",
+    "horizon_days": 12,
+    "pred_pct": 3.3192,
+    "lower_pct": 1.7267,
+    "upper_pct": 4.9118,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "redrivernorth",
+    "after_scene_id": "redrivernorth_20190222t001256",
+    "horizon_days": 12,
+    "pred_pct": 4.01,
+    "lower_pct": 2.51,
+    "upper_pct": 5.51,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "redrivernorth",
+    "after_scene_id": "redrivernorth_20190306t001203",
+    "horizon_days": 12,
+    "pred_pct": 7.1401,
+    "lower_pct": 4.8054,
+    "upper_pct": 9.4747,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "redrivernorth",
+    "after_scene_id": "redrivernorth_20190318t001254",
+    "horizon_days": 12,
+    "pred_pct": 10.5635,
+    "lower_pct": 7.8724,
+    "upper_pct": 13.2547,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "redrivernorth",
+    "after_scene_id": "redrivernorth_20190330t001314",
+    "horizon_days": 12,
+    "pred_pct": 15.321,
+    "lower_pct": 12.1553,
+    "upper_pct": 18.4868,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "redrivernorth",
+    "after_scene_id": "redrivernorth_20190411t001316",
+    "horizon_days": 12,
+    "pred_pct": 19.0641,
+    "lower_pct": 16.0107,
+    "upper_pct": 22.1175,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "redrivernorth",
+    "after_scene_id": "redrivernorth_20190423t001246",
+    "horizon_days": 12,
+    "pred_pct": 18.0267,
+    "lower_pct": 16.2856,
+    "upper_pct": 19.7679,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "redrivernorth",
+    "after_scene_id": "redrivernorth_20190505t001250",
+    "horizon_days": 12,
+    "pred_pct": 16.0376,
+    "lower_pct": 14.0876,
+    "upper_pct": 17.9877,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "redrivernorth",
+    "after_scene_id": "redrivernorth_20190517t001216",
+    "horizon_days": 12,
+    "pred_pct": 11.4009,
+    "lower_pct": 8.5144,
+    "upper_pct": 14.2874,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "redrivernorth",
+    "after_scene_id": "redrivernorth_20190529t001200",
+    "horizon_days": 12,
+    "pred_pct": 6.5424,
+    "lower_pct": 3.2846,
+    "upper_pct": 9.8002,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "redrivernorth",
+    "after_scene_id": "redrivernorth_20190610t001217",
+    "horizon_days": 12,
+    "pred_pct": 4.4497,
+    "lower_pct": 1.8058,
+    "upper_pct": 7.0937,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "redrivernorth",
+    "after_scene_id": "redrivernorth_20190622t001225",
+    "horizon_days": 12,
+    "pred_pct": 3.5095,
+    "lower_pct": 1.3775,
+    "upper_pct": 5.6416,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "redrivernorth",
+    "after_scene_id": "redrivernorth_20190704t001249",
+    "horizon_days": 12,
+    "pred_pct": 4.1823,
+    "lower_pct": 2.651,
+    "upper_pct": 5.7136,
+    "method": "mock_damped_trend"
+  },
+  {
+    "site_id": "redrivernorth",
+    "after_scene_id": "redrivernorth_20190716t001229",
+    "horizon_days": 12,
+    "pred_pct": 2.6908,
+    "lower_pct": 0.7826,
+    "upper_pct": 4.599,
+    "method": "mock_damped_trend"
+  }
+]

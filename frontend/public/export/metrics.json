@@ -1,0 +1,128 @@
+{
+  "model": "flood_unet (MOCK METRICS)",
+  "threshold": 0.5,
+  "overall": {
+    "iou": 0.7012,
+    "f1": 0.8243,
+    "precision": 0.8411,
+    "recall": 0.8082
+  },
+  "per_site": {
+    "bangladesh": {
+      "iou": 0.7152,
+      "f1": 0.816
+    },
+    "florence": {
+      "iou": 0.7076,
+      "f1": 0.8217
+    },
+    "nebraska": {
+      "iou": 0.7351,
+      "f1": 0.8093
+    },
+    "northal": {
+      "iou": 0.6496,
+      "f1": 0.7849
+    },
+    "redrivernorth": {
+      "iou": 0.6725,
+      "f1": 0.8012
+    }
+  },
+  "protocols": {
+    "same_river_later_dates": {
+      "label": "Same river, later dates (deployed model)",
+      "question": "Trained on early passes of a river; how well does it read later passes of the same river?",
+      "sites": [
+        "northal",
+        "nebraska"
+      ],
+      "n_scenes": 26,
+      "model": {
+        "iou": 0.7412,
+        "f1": 0.8511,
+        "precision": 0.863,
+        "recall": 0.8395
+      },
+      "baselines": {
+        "always_dry": {
+          "iou": 0.0,
+          "f1": 0.0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "dark_pixel_rule": {
+          "iou": 0.463,
+          "f1": 0.6327,
+          "precision": 0.5512,
+          "recall": 0.7425
+        }
+      }
+    },
+    "unseen_us_river": {
+      "label": "Unseen US river",
+      "question": "A river the model never saw in training (Red River of the North).",
+      "sites": [
+        "redrivernorth"
+      ],
+      "n_scenes": 13,
+      "model": {
+        "iou": 0.6824,
+        "f1": 0.8113,
+        "precision": 0.8105,
+        "recall": 0.8122
+      },
+      "baselines": {
+        "always_dry": {
+          "iou": 0.0,
+          "f1": 0.0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "dark_pixel_rule": {
+          "iou": 0.4108,
+          "f1": 0.5824,
+          "precision": 0.498,
+          "recall": 0.7012
+        }
+      }
+    },
+    "south_asia_transfer": {
+      "label": "South Asia transfer",
+      "question": "Trained on US rivers only; how well does it transfer to Bangladesh?",
+      "sites": [
+        "bangladesh"
+      ],
+      "n_scenes": 3,
+      "model": {
+        "iou": 0.5931,
+        "f1": 0.7446,
+        "precision": 0.742,
+        "recall": 0.7473
+      },
+      "baselines": {
+        "always_dry": {
+          "iou": 0.0,
+          "f1": 0.0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "dark_pixel_rule": {
+          "iou": 0.3815,
+          "f1": 0.5522,
+          "precision": 0.4433,
+          "recall": 0.7321
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Only five flood regions (2017-2019) were available; results may not hold for other rivers or seasons.",
+    "There is no live satellite feed. 'Live' is a time-compressed replay of archived passes.",
+    "We measure water extent (% of valid land area), not river depth or level in metres.",
+    "Radar misses water under dense trees and in built-up areas, and wind-roughened water can look like land.",
+    "The next-pass forecast uses only a few past passes, so its interval is wide.",
+    "Rainfall is a 7-day archive total for context, not a weather forecast.",
+    "Storm scenarios are illustrative what-if calculations, not hydrological simulations."
+  ]
+}

@@ -37,7 +37,6 @@ backend/sre.db
 *.sqlite
 *.sqlite3
 sre_export/
-frontend/public/export/
 
 # OS / editor
 .DS_Store
