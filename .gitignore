@@ -47,3 +47,4 @@ Thumbs.db
 # local production-build output
 frontend/.next-prod/
 ml/models/*.log
+ml/data/*.part
