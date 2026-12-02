@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'/>
+<meta name='viewport' content='width=device-width, initial-scale=1'/>
+<title>Smart River Eye — Technical Progress Report (For Claude Review)</title>
+<style>
+body{font-family:Inter,'Segoe UI',system-ui,sans-serif;max-width:960px;margin:36px auto;padding:0 24px;background:#05080D;color:#E6EDF5;line-height:1.6}
+h1,h2,h3{color:#fff;letter-spacing:-0.01em}
+h1{font-size:1.85rem;border-bottom:1px solid rgba(34,211,238,0.35);padding-bottom:12px}
+h2{font-size:1.3rem;margin-top:2em;color:#22D3EE}
+h3{font-size:1.08rem;margin-top:1.4em;color:#E6EDF5}
+p,li{color:#CBD5E1;font-size:0.95rem}
+strong{color:#F8FAFC}
+code{background:#0B121B;border:1px solid rgba(255,255,255,0.1);padding:1px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:0.88em;color:#22D3EE}
+pre{background:#0B121B;border:1px solid rgba(255,255,255,0.1);padding:14px 16px;border-radius:10px;overflow-x:auto;font-size:0.85rem;line-height:1.45;color:#E6EDF5}
+pre code{border:none;padding:0;background:transparent;color:inherit}
+table{border-collapse:collapse;width:100%;margin:14px 0 22px;font-size:0.88rem}
+th,td{border:1px solid rgba(255,255,255,0.12);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#0B121B;color:#22D3EE;font-weight:600}
+tr:nth-child(even) td{background:rgba(11,18,27,0.55)}
+hr{border:none;border-top:1px solid rgba(255,255,255,0.1);margin:28px 0}
+@media print{body{background:#fff;color:#111;max-width:none;margin:12px}h1,h2,h3,strong{color:#000}p,li,td{color:#222}code,pre,th{background:#f3f4f6;color:#111;border-color:#ccc}}
+</style></head><body>
+<h1>Smart River Eye — Comprehensive Technical Progress Report (For Architecture &amp; Exam-Readiness Review)</h1>
+<p><strong>Date:</strong> 2026-12-02</p>
+<p><strong>Project:</strong> Smart River Eye (Final-Year Undergraduate Engineering Project)</p>
+<p><strong>Repository Location:</strong> <code>F:\smartRiverEye</code> (Git branch <code>master</code>, latest checkpoint <code>277c667</code>)</p>
+<p><strong>Intended Reviewer:</strong> Claude (External Senior Technical &amp; Academic Defense Reviewer)</p>
+<hr/>
+<h2>1. Purpose of This Document &amp; Instructions for Reviewer</h2>
+<p>Smart River Eye detects surface floodwater from Copernicus Sentinel-1 Synthetic Aperture Radar (SAR) imagery, computes a composite flood risk score (<code>0–100</code>), projects short-horizon extent forecasts and illustrative &quot;what-if&quot; heavy-rainfall scenarios, and dispatches bilingual (English and Urdu) WhatsApp alerts with resilient offline fallbacks.</p>
+<p>Because the system will be <strong>demonstrated live to an university examination panel</strong>, engineering decisions have prioritised <strong>scientific honesty, contract discipline, deterministic parity, and zero-fragility fallbacks</strong> over feature bloat.</p>
+<p><strong>What we would value feedback on from your review:</strong></p>
+<ol>
+<li><strong>Contract &amp; Colab Hand-off Risks:</strong> Are there schema mismatches or edge cases we should guard against in <code>backend/services/export_adapter.py</code> before swapping the synthetic mock export for the real Google Colab <code>sre_export</code>?</li>
+<li><strong>Risk &amp; Storm Formula Critique (§5.5):</strong> Are there mathematical edge cases or tough examiner questions around the composite risk weights, baseline/scale normalisation, or monotonic storm saturation curve?</li>
+<li><strong>Live Defense Failure Modes:</strong> Any remaining single points of failure across the FastAPI backend, SQLite persistence, WhatsApp provider chain, Leaflet overlay rendering, or Next.js static fallback mode?</li>
+<li><strong>Scientific &amp; UX Honesty:</strong> Any place where an examiner could misunderstand what is <code>REAL</code>, <code>MEASURED</code>, <code>REPLAY</code>, <code>SIMULATED</code>, or <code>MOCK</code>?</li>
+</ol>
+<hr/>
+<h2>2. Ground-Truth Audit &amp; Key Architectural Decisions</h2>
+<p>When implementation began on <code>F:\smartRiverEye</code>, an upfront codebase audit surfaced four important differences between the initial project brief and the files actually on disk. Rather than silently guessing, each was resolved transparently:</p>
+<table><thead><tr><th>Brief Assumption</th><th>Actual State Found on Disk</th><th>How We Resolved It</th></tr></thead><tbody>
+<tr><td><code>docs/00_Plan_and_Integration_Contract.md</code> and <code>docs/03_WhatsApp_Alerts_Setup_and_Masterprompt.md</code> exist on disk</td><td>Neither file existed in <code>docs/</code> (only <code>docs/data-contract.md</code> from an earlier 3-region tile audit existed)</td><td>Authored explicit, versioned specifications (<code>00_Plan_and_Integration_Contract.md</code> v0.2 and <code>03_WhatsApp_Alerts_Setup_and_Masterprompt.md</code> v0.1), clearly marked <strong>DRAFT</strong>, and isolated all export file reading inside a single adapter module (<code>backend/services/export_adapter.py</code>, <code>DERIVED_FIELDS = []</code>).</td></tr>
+<tr><td>Existing backend has <code>DBRegion</code>, <code>DBFloodEvent</code>, and a broken Twilio WhatsApp sender</td><td>Legacy <code>backend/models/tables.py</code> had <code>Reading</code>, <code>Forecast</code>, <code>Alert</code>, <code>User</code>, <code>PushSubscription</code>, and <code>notifier.py</code> used a generic SMS URL / Resend / Web Push (zero Twilio imports)</td><td>Preserved all legacy tables and legacy routes untouched so existing tests (<code>backend/tests/test_api.py</code>) continue passing, added <code>DBRegion</code>, <code>DBFloodEvent</code>, <code>Scene</code>, <code>SiteForecast</code>, <code>ExportMeta</code>, <code>Subscriber</code>, <code>SiteAlert</code>, and <code>AlertDelivery</code> cleanly, and verified <code>twilio</code> is never imported anywhere.</td></tr>
+<tr><td>Full 5-region Colab <code>sre_export</code> (<code>bangladesh: 3</code>, <code>florence: 10</code>, <code>nebraska: 11</code>, <code>northal: 15</code>, <code>redrivernorth: 13</code>)</td><td>Local <code>ml/data/</code> only had a partial 3-region extract (<code>16</code> acquisitions) and an early CPU-trained <code>flood_unet.onnx</code></td><td>Built <code>scripts/make_mock_export.py</code> producing all <strong>5 sites and 52 scenes</strong> deterministically with procedural SAR backscatter (<code>preview.webp</code>), binary model masks (<code>mask.png</code>), and reference labels (<code>label.png</code>) whose <code>water_pct</code> values are measured directly from the generated mask pixels, flagged with <code>read_log.mock = true</code> so the UI displays <code>MOCK</code> badges until the real Colab export is dropped in.</td></tr>
+<tr><td>Global Python environment runs FastAPI 0.115.4</td><td>Global Python 3.12 had <code>starlette==1.10.0</code> installed by another project, crashing <code>fastapi==0.115.4</code> at import time</td><td>Created an isolated <code>backend/.venv</code> with pinned <code>starlette&gt;=0.40.0,&lt;0.42.0</code> in <code>backend/requirements.txt</code> without disturbing the host machine&#x27;s global packages.</td></tr>
+</tbody></table>
+<hr/>
+<h2>3. Core Mathematical &amp; Data Contracts</h2>
+<h3>3.1 Export Folder Contract (<code>sre_export/</code>)</h3>
+<pre><code>
+sre_export/
+  read_log.json       # { contract_version, generated_at, generator, mock: bool, source, per_site, notes }
+  sites.json          # [{ site_id, name, country, bounds:[W,S,E,N], centroid:[lat,lon], n_scenes }]
+  scenes.json         # [{ scene_id, site_id, index, acquired_at, split, width, height,
+                      #    water_pct, label_water_pct, valid_pct, rain_mm_7d, preview, mask, label }]
+  forecasts.json      # [{ site_id, after_scene_id, horizon_days, pred_pct, lower_pct, upper_pct, method }]
+  risk_config.json    # { version, weights:{extent,trend,rain}, trend_scale_pct, rain_scale_mm,
+                      #   levels:{watch,warning,danger}, sites:{&lt;id&gt;:{baseline_pct,scale_pct}},
+                      #   storm:{gain_pct_per_mm,cap_pct,base_rain_mm} }
+  metrics.json        # { model, threshold, overall:{iou,f1,precision,recall},
+                      #   per_site, protocols, limitations }
+  scenes/&lt;site_id&gt;/&lt;scene_id&gt;/
+    preview.webp      # RGB SAR quick-look (384×384 in mock; identical dimensions per scene)
+    mask.png          # 8-bit L-mode binary AI water mask (0 = non-water, 255 = water)
+    label.png         # 8-bit L-mode binary reference flood mask (0 = non-water, 255 = water)
+</code></pre>
+<h3>3.2 Single Source of Truth Risk &amp; Storm Formula (§5.5)</h3>
+<p>Implemented line-for-line identically in <strong><code>backend/services/risk.py</code></strong> and <strong><code>frontend/lib/risk.ts</code></strong>, with zero internal rounding and verified to <code>1e-9</code> tolerance against <strong><code>tests/risk_golden.json</code></strong>:</p>
+<pre><code>
+clamp01(x)   = min(1.0, max(0.0, x))
+e            = clamp01((extent - site.baseline_pct) / site.scale_pct)
+t            = 0.0 if previous_extent is null else clamp01((extent - previous_extent) / cfg.trend_scale_pct)
+r            = clamp01(rain_mm / cfg.rain_scale_mm)
+risk_score   = 100.0 * (w.extent * e + w.trend * t + w.rain * r)       # Default weights: 0.60, 0.25, 0.15
+risk_level   = &quot;danger&quot;  if score &gt;= levels.danger  (75)
+             : &quot;warning&quot; if score &gt;= levels.warning (55)
+             : &quot;watch&quot;   if score &gt;= levels.watch   (30)
+             : &quot;normal&quot;                             (&lt;30, displayed as LOW)
+</code></pre>
+<p><strong>What-If Storm Simulator (<code>simulate_storm</code>):</strong></p>
+<ul>
+<li>Inputs validated strictly: <code>0 &lt;= rain_mm_per_hour &lt;= 200</code>, <code>1 &lt;= hours &lt;= 72</code>, <code>1 &lt;= step_hours &lt;= 6</code>, <code>step_hours &lt;= hours</code>.</li>
+<li>At each step $k = 1 \dots \lfloor \text{hours} / \text{step\_hours} \rfloor$:</li>
+</ul>
+<p>$$\Delta\text{rain} = \text{rain\_mm\_per\_hour} \times \text{step\_hours}, \quad \text{rain\_cum}_k = \text{rain\_cum}_{k-1} + \Delta\text{rain}$$</p>
+<p>$$\text{extent}_k = \min\left(\text{cap\_pct},\; \text{extent}_{k-1} + \text{gain\_pct\_per\_mm} \cdot \Delta\text{rain} \cdot \left(1 - \frac{\text{extent}_{k-1}}{100}\right)\right)$$</p>
+<p>$$\text{score}_k = \text{risk\_score}(\text{extent}_k,\; \text{previous\_extent} = \text{start\_extent},\; \text{rain\_mm} = \text{start\_rain\_mm} + \text{rain\_cum}_k)$$</p>
+<ul>
+<li>Because <code>extent_k</code> and <code>rain_cum_k</code> are non-decreasing and <code>previous_extent</code> stays anchored to <code>start_extent</code>, <code>risk_score</code> is <strong>monotonically non-decreasing by construction</strong> (enforced in both unit tests and <code>scripts/verify_integration.py</code>), and every emitted step carries <code>&quot;simulated&quot;: true</code>.</li>
+</ul>
+<hr/>
+<h2>4. Stage-by-Stage Engineering Summary (Stages 1–6)</h2>
+<h3>Stage 1 — Contract, Mock Export Generator, &amp; Golden Risk Parity</h3>
+<ul>
+<li><strong><code>scripts/make_mock_export.py</code></strong>: Seeded (<code>seed=7</code>) procedural generator creating all 5 sites (<code>bangladesh: 3</code>, <code>florence: 10</code>, <code>nebraska: 11</code>, <code>northal: 15</code>, <code>redrivernorth: 13</code>; 52 passes total, ~12 days apart). Draws a meandering river channel + floodplain pools that swell and recede across passes with SAR gamma-distributed speckle and swath edge masks; computes <code>water_pct</code> and <code>label_water_pct</code> directly from pixel counts.</li>
+<li><strong><code>backend/services/risk.py</code> &amp; <code>frontend/lib/risk.ts</code></strong>: Identical Python &amp; TypeScript implementations.</li>
+<li><strong><code>scripts/make_risk_golden.py</code> &amp; <code>tests/risk_golden.json</code></strong>: 12 risk cases + 5 multi-step storm cases + 6 invalid-input rejection cases, tested in Python (<code>backend/tests/test_risk_golden.py</code>) and Node.js (<code>frontend/tests/risk.golden.test.ts</code>).</li>
+</ul>
+<h3>Stage 2 — FastAPI Backend, SQLAlchemy 2.x Persistence, Seeding, &amp; Integration Verifier</h3>
+<ul>
+<li><strong><code>backend/config.py</code> &amp; <code>.env.example</code></strong>: Environment-driven <code>DATABASE_URL</code> (<code>sqlite:///./sre.db</code>), <code>EXPORT_DIR</code> (<code>./data/export</code>, mounted at <code>/static</code>), <code>CORS_ORIGINS</code>, <code>PUBLIC_BASE_URL</code>, <code>THRESHOLDS_REQUIRE_ADMIN</code>, and WhatsApp alert settings. Zero secrets in code or Git.</li>
+<li><strong><code>backend/models/tables.py</code></strong>: Added <code>DBRegion</code> (bounds, centroid, risk baseline/scale/weights, editable watch/warning/danger thresholds + <code>thresholds_edited</code> flag), <code>DBFloodEvent</code>, <code>Scene</code>, <code>SiteForecast</code>, <code>ExportMeta</code>, <code>Subscriber</code>, <code>SiteAlert</code>, and <code>AlertDelivery</code>.</li>
+<li><strong><code>backend/services/seeding.py</code> &amp; <code>scripts/seed_db.py</code></strong>: Idempotent loader that updates rows in place, computes per-scene <code>risk_score</code> &amp; <code>risk_level</code> using the previous pass of the same site, and preserves admin-edited thresholds across reseeds.</li>
+<li><strong><code>backend/routers/api_v1.py</code></strong>: Full contract §5.7 REST API under <code>/api/*</code> returning absolute <code>/static/...</code> image URLs, <code>REPLAY</code> / <code>SIMULATED</code> badges, and split tags.</li>
+<li><strong><code>scripts/verify_integration.py</code></strong>: 12-point automated verification script checking export schema, 156 image files &amp; matching dimensions, DB-vs-export counts, all <code>/api/*</code> endpoints, storm monotonicity, <code>/static</code> file serving, and dry-run alert logging.</li>
+</ul>
+<h3>Stage 3 — Resilient Regional WhatsApp Alert Module</h3>
+<ul>
+<li><strong><code>backend/services/alert_dispatch.py</code></strong> (documented in <code>docs/03_WhatsApp_Alerts_Setup_and_Masterprompt.md</code>):</li>
+<li><strong>Deterministic 3-stage provider chain:</strong> <code>meta_whatsapp</code> (Meta Graph API <code>v20.0</code> test number, free-form text or template mode) → <code>callmebot</code> (CallMeBot WhatsApp gateway) → <code>log_preview</code> (guaranteed local on-screen preview fallback). Never raises an unhandled exception into the HTTP caller.</li>
+<li><strong>Honest delivery statuses only:</strong> <code>queued</code>, <code>accepted</code>, <code>failed</code> — <strong>never <code>&quot;delivered&quot;</code></strong>, because synchronous HTTP 200 from Meta/CallMeBot only confirms API acceptance, not handset receipt.</li>
+<li><strong>Pakistani phone normalisation (<code>normalize_pk_phone</code>):</strong> Normalises <code>0300-1234567</code>, <code>0300 123 4567</code>, <code>923001234567</code>, <code>00923001234567</code>, <code>3001234567</code>, and <code>+9203001234567</code> to <code>+923001234567</code> while rejecting landlines/malformed strings with HTTP 422; mirrored in <code>frontend/lib/phone.ts</code>.</li>
+<li><strong>Safety controls:</strong> <code>DEMO_ALLOWED_PHONES</code> allowlist blocks accidental external sends to unlisted numbers during live exams (falling back cleanly to <code>log_preview</code>); <code>ALERT_COOLDOWN_MINUTES</code> (default 30m) suppresses duplicate spam per <code>(site_id, level)</code> unless overridden by presenter <code>force: true</code>.</li>
+<li><strong>Meta Cloud API error translation:</strong> Maps Graph API error codes (<code>190</code>, <code>131030</code>, <code>131047</code>, <code>131026</code>, <code>131056</code>, <code>130429</code>, <code>80007</code>, <code>4</code>, <code>100</code>, <code>131009</code>, <code>132000</code>, <code>132001</code>, <code>368</code>, <code>131031</code>) to plain-English troubleshooting hints.</li>
+<li><strong>Bilingual templates (<code>en</code> &amp; <code>ur</code>):</strong> Explicit <code>[REPLAY]</code>, <code>[SIMULATED]</code>, or <code>[TEST ALERT]</code> header, water extent <code>% of valid land area</code>, 7-day rain, pass date, and NDMA/PDMA safety guidance.</li>
+</ul>
+<h3>Stage 4 — Mission-Control Design System, Static Fallback Client, &amp; Landing Page (<code>/</code>)</h3>
+<ul>
+<li><strong>Design System (<code>tailwind.config.ts</code>, <code>app/globals.css</code>, <code>app/layout.tsx</code>):</strong> Obsidian mission-control palette (<code>#05080D</code> void, <code>#0B121B</code> surface, <code>rgba(255,255,255,0.08)</code> hairlines, <code>#E6EDF5</code> primary text, <code>#8A99AD</code> muted, <code>#22D3EE</code> water cyan, risk colours LOW <code>#34D399</code>, WATCH <code>#FACC15</code>, WARNING <code>#FB923C</code>, DANGER <code>#EF4444</code>), SVG fractal-noise film grain, <code>Space Grotesk</code> + <code>Inter</code> + <code>JetBrains Mono</code> (<code>tabular-nums</code>) + <code>Noto Nastaliq Urdu</code> via <code>next/font/google</code>, and <code>MotionConfig reducedMotion=&quot;user&quot;</code>.</li>
+<li><strong>Resilient Data Layer (<code>frontend/lib/sre-api.ts</code> + <code>scripts/sync_public_export.py</code>):</strong> Probes <code>NEXT_PUBLIC_API_BASE</code> with a fast 2.4s timeout; if unreachable or <code>NEXT_PUBLIC_STATIC_MODE=true</code> (or toggled live via Presenter Mode), seamlessly falls back to static JSON/images under <code>frontend/public/export/</code> and computes timelines, risk scores, storm projections, alert previews, and evidence metrics client-side via <code>risk.ts</code> and <code>evidence.ts</code>. Footer displays live <code>&quot;API connected&quot;</code> vs <code>&quot;Static demo mode&quot;</code>.</li>
+<li>*<em>Landing Page (<code>app/page.tsx</code>, <code>components/landing/</em></code>):**</li>
+<li>Full-viewport Hero using the peak <code>redrivernorth</code> flood pass, GPU-composited rotating conic radar beam (<code>transform: rotate(360deg)</code>) igniting the binary <code>mask.png</code> in <code>#22D3EE</code> cyan, cycling <code>REPLAY</code> telemetry chip every 2.5s, and CTAs to <code>/live</code> and <code>/evidence</code>.</li>
+<li>Five interactive scroll chapters: (1) <em>&quot;Darkness is water&quot;</em> draggable + keyboard range before/after SAR vs cyan mask slider; (2) <em>&quot;13 passes. One flood.&quot;</em> auto-playing time-lapse + progressive SVG extent curve; (3) <em>&quot;Risk, not just pixels.&quot;</em> 3-slider interactive formula sandbox wired to <code>risk.ts</code>; (4) <em>&quot;It finds you where you already are.&quot;</em> self-typing WhatsApp phone frame with live English / RTL <code>Noto Nastaliq Urdu</code> toggle; (5) <em>&quot;What is real, what is simulated.&quot;</em> <code>REAL</code> / <code>MEASURED</code> / <code>SIMULATED</code> transparency cards + CC BY 4.0 footer.</li>
+</ul>
+<h3>Stage 5 — <code>/live</code> Replay &amp; What-If Storm Console</h3>
+<ul>
+<li><strong>Leaflet Map (<code>components/live/live-map-inner.tsx</code>):</strong></li>
+<li>Geographically anchored <code>L.imageOverlay</code> layers (<code>[[south, west], [north, east]]</code>) for Radar (<code>opacity: 0.9</code>), AI Water (true-alpha cyan via SVG <code>&lt;feColorMatrix&gt;</code>), and Expert Label (true-alpha amber).</li>
+<li><strong>Zero-gap 600 ms cross-fade:</strong> Pre-decodes incoming pass bitmaps off-DOM; keeps outgoing radar at <code>0.9</code> underneath (<code>zIndex</code>) while flushing layout and fading incoming radar <code>0 → 0.9</code> on top (<code>zIndex + 1</code>) so there is never a blank frame or opacity dip.</li>
+<li><strong>Automatic CARTO watermarked-tile fallback:</strong> Detects when <code>basemaps.cartocdn.com</code> returns static <code>&quot;API KEY REQUIRED&quot;</code> placeholder PNGs on <code>localhost</code> and switches automatically to a clean <code>#05080D</code> coordinate-grid basemap (<code>DARK GRID FALLBACK BASEMAP</code>).</li>
+<li><strong>Compare Swipe:</strong> Clips AI Water (<code>inset(0 X% 0 0)</code>) against Expert Label (<code>inset(0 0 0 (100-X)%)</code>) along the projected geographic scene rectangle.</li>
+<li><strong>Despeckled Illustrative Storm Swell:</strong> Applies SVG morphological opening (<code>&lt;feMorphology operator=&quot;erode&quot; radius=&quot;1&quot;&gt;</code> → <code>&lt;feMorphology operator=&quot;dilate&quot;&gt;</code> → <code>&lt;feGaussianBlur&gt;</code>) scaled by simulated extent gain so isolated 1 px SAR speckle dots are stripped and only the river channel swells organically, badged <code>SIMULATED · ILLUSTRATIVE MASK SWELL</code>.</li>
+<li><strong>60fps Replay Engine &amp; Storm Animator (<code>components/live/live-console.tsx</code>):</strong></li>
+<li><code>1x</code> (4s/pass), <code>4x</code> (1s/pass), <code>16x</code> (0.25s/pass), keyboard <code>←</code>/<code>→</code> step controls, and risk-coloured pass dots. Between passes, cubic ease-in-out tweens extent &amp; rainfall and recomputes <code>riskScore</code> via <code>risk.ts</code> every animation frame (<code>INTERPOLATED ⓘ</code> badge), while preloading upcoming passes.</li>
+<li>What-If Storm (<code>0–150 mm/day</code>, <code>6–72h</code>) animates returned steps every <code>350 ms</code>; on the first step reaching <code>WARNING</code> or <code>DANGER</code>, automatically fires <code>POST /api/alerts/dispatch</code> (<code>simulated: true</code>), surfaces a toast notification, and logs the alert + channel delivery badges to the Live Alert Feed.</li>
+<li><strong>Presenter Drawer (hotkey <code>P</code>):</strong> Starred passes (<code>★ Peak water</code>, <code>★ Biggest jump</code>, <code>★ Highest risk</code>), speed/storm/reset buttons, runtime <code>Force static mode</code> switch, test WhatsApp sender, and collapsible 5-step exam defense script.</li>
+</ul>
+<h3>Stage 6 — <code>/regions</code>, <code>/alerts</code>, &amp; <code>/evidence</code></h3>
+<ul>
+<li><strong><code>/regions</code> (<code>components/regions/regions-view.tsx</code>):</strong> Card per site with radar + cyan water thumbnail, risk score badge, SVG extent sparkline, pass count, <code>&quot;Demo river&quot;</code> (<code>redrivernorth</code>) / <code>&quot;Region&quot;</code> badge, click-through to <code>/live?site=&lt;id&gt;</code>, and password-free inline threshold editing (<code>Watch &lt; Warning &lt; Danger</code>) persisted immediately to SQLite.</li>
+<li><strong><code>/alerts</code> (<code>components/alerts/alerts-view.tsx</code>):</strong> Pre-approved test-mode safety banner, subscribe form with live Pakistani E.164 normalisation preview, English/Urdu selector, Meta WhatsApp vs CallMeBot selector (with API key field + 3-step activation instructions), required consent checkbox, active subscribers table with remove, bilingual risk-level message previews (<code>dir=&quot;rtl&quot;</code> <code>Noto Nastaliq Urdu</code>), test sender, and expandable per-recipient delivery audit table.</li>
+<li><strong><code>/evidence</code> (<code>backend/services/evidence.py</code>, <code>frontend/lib/evidence.ts</code>, <code>components/evidence/evidence-view.tsx</code>):</strong> Powered by <code>GET /api/evidence</code> — 3 evaluation protocol tabs (<code>Same river, later dates</code>, <code>Unseen US river</code>, <code>South Asia transfer</code>) with plain-language Water IoU / F1 / Precision / Recall cards, comparison against <code>dark_pixel_rule</code> and <code>always_dry</code> baselines, 52-pass Recharts predicted-vs-label scatter plot (<code>1:1</code> diagonal), forecast MAE vs persistence MAE bar chart + interval coverage, archive read-success rate bars per site, 7 plainly stated limitations from <code>metrics.json</code>, inline SVG architecture pipeline diagram, CC BY 4.0 data card, and technology stack.</li>
+</ul>
+<hr/>
+<h2>5. HTTP API Inventory (<code>/api/*</code> Contract Endpoints)</h2>
+<table><thead><tr><th>Method</th><th>Endpoint</th><th>Purpose &amp; Key Behaviour</th></tr></thead><tbody>
+<tr><td><code>GET</code></td><td><code>/api/health</code></td><td><code>{ status, mock, sites, scenes, export_dir }</code></td></tr>
+<tr><td><code>GET</code></td><td><code>/api/sites</code></td><td>All 5 sites with bounds, centroid, risk params, thresholds (<code>edited</code> flag), and latest scene</td></tr>
+<tr><td><code>GET</code></td><td><code>/api/sites/{site_id}</code></td><td>Single site detail</td></tr>
+<tr><td><code>PATCH</code></td><td><code>/api/sites/{site_id}/thresholds</code></td><td>Validates <code>watch &lt; warning &lt; danger</code>, saves to <code>DBRegion</code>, recomputes all scene risk levels for that site (password-free in demo mode unless <code>THRESHOLDS_REQUIRE_ADMIN=true</code>)</td></tr>
+<tr><td><code>GET</code></td><td><code>/api/sites/{site_id}/timeline</code></td><td>Ordered scenes with <code>water_pct</code>, <code>risk_score</code>, <code>risk_level</code>, <code>forecast</code>, <code>split_badge</code>, <code>badge: &quot;REPLAY&quot;</code>, and absolute <code>/static/...</code> image URLs</td></tr>
+<tr><td><code>GET</code></td><td><code>/api/scenes/{scene_id}</code></td><td>Single scene + forecast</td></tr>
+<tr><td><code>GET</code></td><td><code>/api/risk/config</code></td><td>Seeded <code>risk_config.json</code></td></tr>
+<tr><td><code>GET</code></td><td><code>/api/metrics</code></td><td>Seeded <code>metrics.json</code></td></tr>
+<tr><td><code>GET</code></td><td><code>/api/evidence</code></td><td>Full examination-panel dossier (<code>protocols</code>, <code>baselines</code>, <code>scatter</code>, <code>forecast</code> vs persistence, <code>read_success</code>, <code>limitations</code>, <code>data_card</code>, <code>missing_fields</code>)</td></tr>
+<tr><td><code>POST</code></td><td><code>/api/simulate/storm</code></td><td>Runs §5.5 storm simulation; marks response and every step <code>simulated: true</code>, <code>badge: &quot;SIMULATED&quot;</code></td></tr>
+<tr><td><code>GET</code></td><td><code>/api/subscribers</code></td><td>Active E.164 subscribers</td></tr>
+<tr><td><code>POST</code></td><td><code>/api/subscribers</code></td><td>Normalises PK mobile to E.164, enforces <code>consent=true</code>, stores subscriber</td></tr>
+<tr><td><code>DELETE</code></td><td><code>/api/subscribers/{id}</code></td><td>Soft-deactivates subscriber (<code>active = false</code>)</td></tr>
+<tr><td><code>GET</code></td><td><code>/api/alerts/config</code></td><td>Non-secret readiness summary (<code>meta_configured</code>, <code>callmebot_configured</code>, <code>allowlist_active</code>, <code>cooldown_minutes</code>)</td></tr>
+<tr><td><code>GET</code></td><td><code>/api/alerts/preview</code></td><td>Rendered English &amp; Urdu templates across all 4 risk levels (<code>normal</code>, <code>watch</code>, <code>warning</code>, <code>danger</code>)</td></tr>
+<tr><td><code>POST</code></td><td><code>/api/alerts/dispatch</code></td><td>Executes <code>meta_whatsapp</code> → <code>callmebot</code> → <code>log_preview</code> chain with cooldown (<code>force</code> override) and <code>DEMO_ALLOWED_PHONES</code> guard</td></tr>
+<tr><td><code>POST</code></td><td><code>/api/alerts/test</code></td><td>Sends <code>[TEST ALERT]</code> to <code>subscriber_id</code> or ad-hoc Pakistani phone through the 3-step chain</td></tr>
+<tr><td><code>GET</code></td><td><code>/api/alerts</code></td><td>Alert history with nested <code>deliveries</code> and recipient name/phone metadata</td></tr>
+</tbody></table>
+<hr/>
+<h2>6. Automated Test, Build &amp; Visual QA Summary</h2>
+<table><thead><tr><th>Suite / Check</th><th>Command</th><th>Result</th></tr></thead><tbody>
+<tr><td>Backend Pytest Suite</td><td><code>backend/.venv/Scripts/python -m pytest -q</code></td><td><strong>51 / 51 passed</strong> (<code>test_risk_golden.py</code>, <code>test_whatsapp_alerts.py</code>, legacy <code>test_api.py</code>)</td></tr>
+<tr><td>TypeScript Golden Risk Parity</td><td><code>node frontend/tests/risk.golden.test.ts</code></td><td><strong>3 / 3 passed</strong> (<code>1e-9</code> parity with Python across all 12 risk + 5 storm + 6 validation cases)</td></tr>
+<tr><td>End-to-End Integration Verifier</td><td><code>backend/.venv/Scripts/python scripts/verify_integration.py</code></td><td><strong>12 / 12 checks OK</strong></td></tr>
+<tr><td>Frontend Typecheck &amp; Prod Build</td><td><code>npm.cmd run typecheck &amp;&amp; npm.cmd run build</code></td><td><strong>0 errors</strong> (<code>/</code> 46.1 kB, <code>/live</code> 13.9 kB, <code>/regions</code> 6.25 kB, <code>/alerts</code> 8.66 kB, <code>/evidence</code> 7.82 kB)</td></tr>
+<tr><td>Live Browser Walkthroughs</td><td>Desktop (<code>1440×960</code>) &amp; Mobile (<code>390×844</code>)</td><td><strong>0 console errors</strong>, <strong>0 <code>NaN</code> strings</strong>, pixel-exact <code>[x:372.8, y:217, w:219, h:677]</code> Leaflet overlay alignment</td></tr>
+</tbody></table>
+<h3>Notable Visual Bugs Caught &amp; Fixed During Browser QA</h3>
+<ol>
+<li><strong>Mobile 390px header wrap:</strong> Shortened brand mark to <code>SRE</code> below <code>640px</code> (<code>sm:hidden</code>) so the 5-item nav + <code>[P]</code> button stay single-line with zero overflow.</li>
+<li><strong>Pass cross-fade opacity dip:</strong> Changed radar <code>CrossFadeOverlay</code> to keep the outgoing <code>preview.webp</code> solid at <code>0.9</code> underneath while fading the pre-decoded incoming pass <code>0 → 0.9</code> on top.</li>
+<li><strong>CARTO localhost watermark tiles:</strong> Added automatic byte-identity probe on <code>0/0/0</code> vs <code>1/0/0</code> tiles so watermarked placeholder tiles trigger the clean <code>#05080D</code> coordinate-grid fallback automatically.</li>
+<li><strong>SAR speckle amplification during storm dilation + scroll bleed:</strong> Added 1 px <code>&lt;feMorphology operator=&quot;erode&quot;&gt;</code> before <code>dilate</code> (eliminating boxy cyan speckle squares) and <code>isolate z-10</code> on the Leaflet wrapper so panes stay beneath the fixed header.</li>
+</ol>
+<hr/>
+<h2>7. Key Repository File Index</h2>
+<pre><code>
+F:\smartRiverEye\
+├── docs/
+│   ├── 00_Plan_and_Integration_Contract.md       # DRAFT v0.2 contract (schemas, §5.5 risk/storm, §5.7 API)
+│   ├── 03_WhatsApp_Alerts_Setup_and_Masterprompt.md # DRAFT v0.1 WhatsApp chain &amp; 5-min credential setup
+│   ├── PROGRESS.md                               # Operational checkpoint (mirrored at /PROGRESS_SAVE.md)
+│   └── deliverables/                             # Downloadable reports &amp; review bundles
+├── scripts/
+│   ├── make_mock_export.py                       # Deterministic 5-site, 52-scene procedural sre_export
+│   ├── make_risk_golden.py                       # Generates provisional tests/risk_golden.json
+│   ├── sync_public_export.py                     # Copies backend/data/export -&gt; frontend/public/export
+│   ├── seed_db.py                                # Idempotent export -&gt; SQLite loader
+│   └── verify_integration.py                     # 12-check end-to-end integration verifier
+├── tests/
+│   └── risk_golden.json                          # Cross-language golden test vectors (tol = 1e-9)
+├── backend/
+│   ├── config.py                                 # Pydantic Settings (.env)
+│   ├── database.py                               # SQLAlchemy 2.x engine &amp; init_db()
+│   ├── main.py                                   # FastAPI app, CORS, /static &amp; /media mounts
+│   ├── models/tables.py                          # DBRegion, Scene, SiteForecast, Subscriber, SiteAlert, AlertDelivery...
+│   ├── routers/api_v1.py                         # All /api/* contract endpoints
+│   ├── services/
+│   │   ├── export_adapter.py                     # Single adapter boundary for sre_export
+│   │   ├── risk.py                               # Python §5.5 risk &amp; storm engine
+│   │   ├── seeding.py                            # Idempotent DB seeding &amp; threshold recomputation
+│   │   ├── alert_dispatch.py                     # Meta -&gt; CallMeBot -&gt; log_preview, PK E.164, EN/UR templates
+│   │   └── evidence.py                           # /api/evidence builder &amp; forecast-vs-persistence evaluator
+│   └── tests/
+│       ├── test_risk_golden.py                   # Python golden risk parity tests
+│       └── test_whatsapp_alerts.py               # 21 WhatsApp chain, allowlist, cooldown, &amp; E.164 tests
+└── frontend/
+    ├── app/                                      # Next.js 14 App Router (/, /live, /regions, /alerts, /evidence)
+    ├── lib/
+    │   ├── risk.ts                               # TypeScript §5.5 risk &amp; storm engine
+    │   ├── phone.ts                              # Client-side PK E.164 normaliser
+    │   ├── evidence.ts                           # Static-mode /api/evidence mirror
+    │   ├── sre-api.ts                            # Typed API client + automatic /public/export static fallback
+    │   └── static-bundle.server.ts               # Build/SSR initial data loader (zero-CLS first paint)
+    ├── components/
+    │   ├── mission-nav.tsx &amp; mission-footer.tsx  # Shared instrument shell &amp; connection indicator
+    │   ├── providers.tsx                         # Reduced-motion, connection listener, &amp; hotkey P state
+    │   ├── landing/*                             # RadarHero + 5 interactive scroll chapters
+    │   ├── live/*                                # LiveConsole, LiveMap, RiskNeedleGauge, StormPanel, PresenterDrawer...
+    │   ├── regions/regions-view.tsx              # Site cards + password-free SQLite threshold editor
+    │   ├── alerts/alerts-view.tsx                # PK E.164 form, CallMeBot guide, RTL Urdu previews, delivery log
+    │   └── evidence/evidence-view.tsx            # Protocol tabs, baselines, scatter, forecast MAE, SVG architecture
+    └── tests/
+        └── risk.golden.test.ts                   # Node test runner golden parity check
+</code></pre>
+<hr/>
+<h2>8. Open Items &amp; Specific Questions for Claude&#x27;s Review</h2>
+<ol>
+<li><strong>Colab <code>sre_export</code> Hand-off Readiness:</strong></li>
+</ol>
+<ul>
+<li>Because the original Colab export notebook was outside this repo, <code>docs/00_Plan_and_Integration_Contract.md</code> (v0.2) was reconstructed from the project specification. What defensive fallbacks (e.g. flexible key aliases, missing <code>forecasts.json</code>, PNG vs WebP preview extensions, <code>0/1</code> vs <code>0/255</code> masks) would you recommend adding to <code>backend/services/export_adapter.py</code> so a last-minute Colab export drop-in cannot fail on exam morning?</li>
+</ul>
+<ol>
+<li><strong>Critique of the §5.5 Risk &amp; Storm Equations:</strong></li>
+</ol>
+<ul>
+<li>In <code>simulate_storm</code>, <code>previous_extent</code> is held fixed at <code>start_extent</code> across storm steps so the trend term measures cumulative storm jump and <code>risk_score</code> is guaranteed non-decreasing. Would an examiner question why <code>previous_extent</code> doesn&#x27;t step every <code>step_hours</code> (which would cause <code>trend</code> to shrink as <code>1 - extent/100</code> saturates, making <code>risk_score</code> dip mid-storm!), and how should the presenter explain that choice in one sentence?</li>
+</ul>
+<ol>
+<li><strong>Playwright E2E Regression &amp; Pre-Defense Runbook:</strong></li>
+</ol>
+<ul>
+<li>Before the live defense tomorrow, what top 5 automated smoke checks and presenter rehearsal checks would give the highest protection against demo-day surprises?</li>
+</ul>
+<ol>
+<li><strong>Academic Defense Critique on <code>/evidence</code>:</strong></li>
+</ol>
+<ul>
+<li>Looking at our three evaluation protocols (<em>Same river, later dates</em>, <em>Unseen US river</em>, <em>South Asia transfer</em>), naive baselines (<em>Always-dry</em>, <em>Dark-pixel threshold</em>), and 7 stated limitations, are there any standard remote-sensing or ML methodological questions from an examination panel that <code>/evidence</code> does not yet pre-empt?</li>
+</ul>
+</body></html>
