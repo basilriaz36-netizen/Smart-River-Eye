@@ -3,21 +3,41 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: light;
+  /* "Field operations" palette: river survey paper, ink, Indus blue, silt and alert colours */
+  --c-void: 243 240 232;     /* paper */
+  --c-surface: 255 255 255;  /* card */
+  --c-ink: 22 34 44;         /* ink navy */
+  --c-muted: 86 100 112;     /* slate */
+  --c-line: 22 34 44;
+  --c-water: 12 97 150;      /* Indus blue */
+  --c-azure: 33 128 186;
+  --c-dusk: 168 104 12;      /* silt / ochre */
+  --c-ok: 22 128 61;
+  --c-watch: 168 120 0;
+  --c-warn: 214 88 12;
+  --c-danger: 196 30 30;
+}
+
+.theme-dark {
   color-scheme: dark;
-  --bg-void: #05080d;
-  --bg-surface: #0b121b;
-  --border-hairline: rgba(255, 255, 255, 0.08);
-  --text-primary: #e6edf5;
-  --text-muted: #8a99ad;
-  --water-cyan: #22d3ee;
-  --risk-low: #34d399;
-  --risk-watch: #facc15;
-  --risk-warning: #fb923c;
-  --risk-danger: #ef4444;
+  --c-void: 9 18 27;
+  --c-surface: 16 29 41;
+  --c-ink: 233 239 243;
+  --c-muted: 152 168 181;
+  --c-line: 255 255 255;
+  --c-water: 74 182 236;
+  --c-azure: 96 165 250;
+  --c-dusk: 230 168 60;
+  --c-ok: 52 211 153;
+  --c-watch: 250 204 21;
+  --c-warn: 251 146 60;
+  --c-danger: 239 68 68;
+  color: rgb(var(--c-ink));
 }
 
 html {
-  background-color: #05080d;
+  background-color: rgb(243 240 232);
   scroll-behavior: smooth;
 }
 
@@ -34,8 +54,8 @@ body {
 
 body {
   margin: 0;
-  background-color: #05080d;
-  color: #e6edf5;
+  background-color: transparent;
+  color: rgb(22 34 44);
   overflow-x: hidden;
 }
 
@@ -46,7 +66,7 @@ body::after {
   position: fixed;
   inset: 0;
   z-index: 60;
-  opacity: 0.032;
+  opacity: 0.025;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 180px 180px;
 }
@@ -65,21 +85,21 @@ a {
 
 /* Mission-control glass surface */
 .mc-panel {
-  background: rgba(11, 18, 27, 0.78);
+  background: rgb(var(--c-surface) / 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  border: 1px solid rgb(var(--c-line) / 0.12);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
 }
 
 .mc-panel-solid {
-  background: #0b121b;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgb(var(--c-surface));
+  border: 1px solid rgb(var(--c-line) / 0.12);
 }
 
 /* Live glow helpers */
 .glow-water {
-  text-shadow: 0 0 18px rgba(34, 211, 238, 0.45);
+  text-shadow: 0 0 18px rgba(46, 230, 214, 0.45);
 }
 
 .glow-low {
@@ -118,12 +138,12 @@ a {
   will-change: transform;
   background: conic-gradient(
     from 0deg at 50% 50%,
-    rgba(34, 211, 238, 0) 0deg,
-    rgba(34, 211, 238, 0) 295deg,
-    rgba(34, 211, 238, 0.06) 330deg,
-    rgba(34, 211, 238, 0.24) 354deg,
-    rgba(34, 211, 238, 0.72) 359.2deg,
-    rgba(34, 211, 238, 0) 360deg
+    rgba(46, 230, 214, 0) 0deg,
+    rgba(46, 230, 214, 0) 295deg,
+    rgba(46, 230, 214, 0.06) 330deg,
+    rgba(46, 230, 214, 0.24) 354deg,
+    rgba(46, 230, 214, 0.72) 359.2deg,
+    rgba(46, 230, 214, 0) 360deg
   );
   animation: radar-sweep-spin 9s linear infinite;
 }
@@ -140,7 +160,7 @@ a {
 input[type="range"].mc-slider {
   -webkit-appearance: none;
   appearance: none;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgb(var(--c-line) / 0.15);
   height: 6px;
   border-radius: 999px;
 }
@@ -151,9 +171,9 @@ input[type="range"].mc-slider::-webkit-slider-thumb {
   width: 18px;
   height: 18px;
   border-radius: 999px;
-  background: #22d3ee;
-  border: 2px solid #05080d;
-  box-shadow: 0 0 12px rgba(34, 211, 238, 0.65);
+  background: rgb(var(--c-water));
+  border: 2px solid rgb(var(--c-surface));
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
   cursor: pointer;
 }
 
@@ -161,14 +181,14 @@ input[type="range"].mc-slider::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border-radius: 999px;
-  background: #22d3ee;
-  border: 2px solid #05080d;
-  box-shadow: 0 0 12px rgba(34, 211, 238, 0.65);
+  background: rgb(var(--c-water));
+  border: 2px solid rgb(var(--c-surface));
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
   cursor: pointer;
 }
 
 input[type="range"].mc-slider:focus-visible {
-  outline: 2px solid #22d3ee;
+  outline: 2px solid rgb(var(--c-water));
   outline-offset: 4px;
 }
 
@@ -180,27 +200,97 @@ input[type="range"].mc-slider:focus-visible {
 
 /* Dark mission-control styling for Leaflet controls & attribution */
 .leaflet-container .leaflet-control-attribution {
-  background: rgba(5, 8, 13, 0.82) !important;
-  color: #8a99ad !important;
+  background: rgb(255 255 255 / 0.85) !important;
+  color: rgb(86 100 112) !important;
   font-family: var(--font-mono), monospace;
   font-size: 10px !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgb(22 34 44 / 0.1);
+  border-left: 1px solid rgb(22 34 44 / 0.1);
   border-top-left-radius: 6px;
   padding: 2px 6px !important;
 }
 
 .leaflet-container .leaflet-control-attribution a {
-  color: #e6edf5 !important;
+  color: rgb(12 97 150) !important;
 }
 
 .leaflet-bar a {
-  background-color: #0b121b !important;
-  color: #e6edf5 !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
+  background-color: #ffffff !important;
+  color: rgb(22 34 44) !important;
+  border-color: rgb(22 34 44 / 0.15) !important;
 }
 
 .leaflet-bar a:hover {
-  background-color: #131f2e !important;
-  color: #22d3ee !important;
+  background-color: #f1f5f9 !important;
+  color: rgb(12 97 150) !important;
 }
+
+
+/* ===== v3 "field operations" atmosphere: survey paper with faint river contours ===== */
+.river-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: rgb(243 240 232);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Cg fill='none' stroke='%230c6196' stroke-opacity='0.07' stroke-width='1'%3E%3Cpath d='M0 80 C120 40 220 140 330 100 S520 40 600 90'/%3E%3Cpath d='M0 130 C130 90 230 190 340 150 S530 90 600 140'/%3E%3Cpath d='M0 180 C140 140 240 240 350 200 S540 140 600 190'/%3E%3Cpath d='M0 260 C110 230 250 320 360 280 S520 230 600 270'/%3E%3Cpath d='M0 320 C120 290 260 380 370 340 S530 290 600 330'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, rgb(247 245 239) 0%, rgb(240 237 228) 100%);
+  background-size: 600px 400px, cover;
+}
+
+/* page backgrounds become transparent so the river atmosphere shows through */
+body > div .bg-void.min-h-screen,
+.min-h-screen.bg-void { background-color: transparent; }
+
+.text-gradient-river {
+  background: linear-gradient(90deg, rgb(var(--c-water)) 0%, rgb(var(--c-azure)) 60%, rgb(var(--c-dusk)) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* elevated card used for headline widgets (name kept for compatibility) */
+.glow-card {
+  position: relative;
+  border-radius: 0.875rem;
+  background: rgb(var(--c-surface));
+  border: 1px solid rgb(var(--c-line) / 0.12);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px rgb(22 34 44 / 0.05);
+}
+
+/* subtle lift on interactive cards */
+.lift { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s, border-color 0.25s; }
+.lift:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgb(22 34 44 / 0.12); border-color: rgb(var(--c-water) / 0.45); }
+
+/* surfaces get a faint glass treatment */
+
+
+@media print {
+  .river-bg, nav, header.fixed, .no-print, body::after { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+}
+
+/* pulsing ring for elevated-risk map markers */
+.sre-pulse { animation: sre-pulse 1.8s ease-out infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes sre-pulse { 0% { opacity: 0.7; transform: scale(0.6); } 100% { opacity: 0; transform: scale(1.4); } }
+@media (prefers-reduced-motion: reduce) { .sre-pulse { animation: none; } }
+
+/* ===== live logo ===== */
+.sre-wave { animation: sre-wave 3.6s linear infinite; }
+.sre-tide { animation: sre-tide 9s ease-in-out infinite; }
+@keyframes sre-wave { to { transform: translateX(-10px); } }
+@keyframes sre-tide { 0%, 100% { transform: translateY(2.5px); } 50% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .sre-wave, .sre-tide { animation: none; }
+}
+
+/* landing hero: slow drift over the live satellite map */
+.sre-kenburns { animation: sre-kenburns 40s ease-in-out infinite alternate; transform-origin: 70% 50%; }
+@keyframes sre-kenburns { from { transform: scale(1); } to { transform: scale(1.08); } }
+.leaflet-tooltip.sre-hero-label {
+  background: rgba(4, 16, 28, 0.72); color: #E9EEF2; border: 1px solid rgba(255,255,255,0.18);
+  box-shadow: none; font-size: 11px; padding: 2px 7px; border-radius: 6px; backdrop-filter: blur(4px);
+}
+.leaflet-tooltip.sre-hero-label::before { display: none; }
+@media (prefers-reduced-motion: reduce) { .sre-kenburns { animation: none; } }

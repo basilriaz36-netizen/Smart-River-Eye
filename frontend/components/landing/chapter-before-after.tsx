@@ -109,7 +109,7 @@ export function ChapterBeforeAfter({ scene }: { scene: SceneItem }) {
             {/* Divider line + handle */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 w-px bg-water shadow-[0_0_12px_#22D3EE]"
+              className="pointer-events-none absolute inset-y-0 w-px bg-water shadow-[0_0_12px_#2EE6D6]"
               style={{ left: `${splitPct}%` }}
             >
               <div className="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-water bg-void/90 font-mono text-xs text-water shadow-water-glow">

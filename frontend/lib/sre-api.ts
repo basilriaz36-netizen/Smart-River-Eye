@@ -238,6 +238,22 @@ export function isForceStaticMode(): boolean {
   return FORCE_STATIC_MODE || runtimeForceStatic;
 }
 
+const API_BASE_CONFIGURED = Boolean(process.env.NEXT_PUBLIC_API_BASE || process.env.NEXT_PUBLIC_API_URL);
+
+/**
+ * A public deployment (e.g. Vercel) with no backend configured cannot reach the default
+ * http://localhost:8000; browsers block that request and log errors. Skip straight to static data.
+ */
+function backendUnreachableByDesign(): boolean {
+  if (API_BASE_CONFIGURED || typeof window === "undefined") return false;
+  const h = window.location.hostname;
+  return !(h === "localhost" || h === "127.0.0.1" || h === "[::1]" || h.endsWith(".localhost") || /^(10|192\.168|172\.(1[6-9]|2\d|3[01]))\./.test(h));
+}
+
+function skipApi(): boolean {
+  return isForceStaticMode() || backendUnreachableByDesign();
+}
+
 export function setForceStaticOverride(enabled: boolean): void {
   runtimeForceStatic = enabled;
   if (enabled) {
@@ -471,7 +487,7 @@ async function loadStaticExport(): Promise<ReturnType<typeof buildFromRawExport>
 // ---------------------------------------------------------------------------
 
 async function apiFetch<T>(path: string, init?: RequestInit, timeoutMs = 2400): Promise<T> {
-  if (isForceStaticMode()) {
+  if (skipApi()) {
     throw new Error("Static mode active");
   }
   const controller = new AbortController();
@@ -497,7 +513,7 @@ async function apiFetch<T>(path: string, init?: RequestInit, timeoutMs = 2400): 
 }
 
 export async function probeApiConnection(): Promise<DataConnectionMode> {
-  if (isForceStaticMode()) {
+  if (skipApi()) {
     setConnectionMode("static");
     return "static";
   }
@@ -848,7 +864,7 @@ export async function sendTestWhatsApp(input: {
 }
 
 export function resolveSceneAssetUrl(url: string, relFallback: string, forceStatic = false): string {
-  if (forceStatic || isForceStaticMode() || !url) {
+  if (forceStatic || skipApi() || !url) {
     return `/export/${relFallback.replace(/^\/+/, "")}`;
   }
   return url;
@@ -862,7 +878,7 @@ const preloadedUrls = new Set<string>();
 
 export function preloadSceneImages(scene: SceneItem | undefined | null): void {
   if (typeof window === "undefined" || !scene) return;
-  const staticNow = isForceStaticMode();
+  const staticNow = skipApi();
   const urls = [
     resolveSceneAssetUrl(scene.preview_url, scene.preview, staticNow),
     resolveSceneAssetUrl(scene.mask_url, scene.mask, staticNow),
@@ -991,7 +1007,7 @@ export async function createSubscriber(input: {
     });
   } catch (err) {
     // Surface 422 validation errors directly if we are connected to the API
-    if (!isForceStaticMode() && getConnectionMode() === "api") {
+    if (!skipApi() && getConnectionMode() === "api") {
       throw err;
     }
     setConnectionMode("static");

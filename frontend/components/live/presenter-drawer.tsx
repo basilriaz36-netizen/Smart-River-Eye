@@ -220,7 +220,7 @@ export function PresenterDrawer({
                   className={`flex w-full items-center justify-between rounded-lg border px-3 py-2 text-left font-mono transition-colors ${
                     active
                       ? "border-water/60 bg-water/12 text-ink-primary"
-                      : "border-hairline bg-void/60 text-ink-muted hover:border-white/20 hover:text-ink-primary"
+                      : "border-hairline bg-void/60 text-ink-muted hover:border-black/20 hover:text-ink-primary"
                   }`}
                 >
                   <div>

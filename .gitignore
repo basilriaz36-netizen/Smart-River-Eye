@@ -43,3 +43,8 @@ frontend/public/export/
 .DS_Store
 Thumbs.db
 *.log
+.next-prod/
+
+# local production-build output
+frontend/.next-prod/
+ml/models/*.log

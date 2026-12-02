@@ -1,5 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#07141c"/>
-  <path d="M8 40c8-10 12-10 20 0s12 10 20 0 12-10 8-2" fill="none" stroke="#7ee0c6" stroke-width="4"/>
-  <circle cx="32" cy="24" r="6" fill="#f0a35e"/>
+  <defs>
+    <clipPath id="i"><circle cx="32" cy="32" r="10.5"/></clipPath>
+    <linearGradient id="w" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4FB3E0"/><stop offset="1" stop-color="#1C6E9E"/></linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="#10293B"/>
+  <path d="M8 32 C18 16.5 46 16.5 56 32 C46 47.5 18 47.5 8 32 Z" fill="none" stroke="#E9EEF2" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="10.5" fill="#0B1F2D"/>
+  <g clip-path="url(#i)">
+    <path d="M12 32 q2.5 -1.6 5 0 t5 0 t5 0 t5 0 t5 0 t5 0 t5 0 t5 0 t5 0 V46 H12 Z" fill="url(#w)">
+      <animateTransform attributeName="transform" type="translate" values="0 2;-10 -3;0 2" dur="8s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <circle cx="32" cy="32" r="10.5" fill="none" stroke="#E9EEF2" stroke-width="2"/>
+  <circle cx="36.2" cy="27.6" r="1.5" fill="#fff"/>
 </svg>

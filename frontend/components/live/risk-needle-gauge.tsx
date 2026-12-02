@@ -68,7 +68,7 @@ export function RiskNeedleGauge({
           <path
             d="M 26 108 A 84 84 0 0 1 194 108"
             fill="none"
-            stroke="rgba(255,255,255,0.09)"
+            stroke="rgba(22,34,44,0.09)"
             strokeWidth="11"
             strokeLinecap="round"
           />
@@ -102,7 +102,7 @@ export function RiskNeedleGauge({
                 y1={y1}
                 x2={x2}
                 y2={y2}
-                stroke="rgba(255,255,255,0.28)"
+                stroke="rgba(22,34,44,0.28)"
                 strokeWidth="1.5"
               />
             );
@@ -116,7 +116,7 @@ export function RiskNeedleGauge({
             }}
           >
             <polygon points="-2.5,0 0,-68 2.5,0" fill={color} />
-            <circle cx="0" cy="0" r="5.5" fill="#0B121B" stroke={color} strokeWidth="2.5" />
+            <circle cx="0" cy="0" r="5.5" fill="#FFFFFF" stroke={color} strokeWidth="2.5" />
           </g>
         </svg>
 

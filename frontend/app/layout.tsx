@@ -10,6 +10,7 @@ import "leaflet/dist/leaflet.css";
 import "./globals.css";
 import { ServiceWorker } from "@/components/service-worker";
 import { AppProviders } from "@/components/providers";
+import { Assistant } from "@/components/assistant/assistant";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05080D",
+  themeColor: "#04101C",
   width: "device-width",
   initialScale: 1,
 };
@@ -54,10 +55,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className="dark">
       <body
-        className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} ${notoUrdu.variable} bg-void font-sans text-ink-primary antialiased`}
+        className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} ${notoUrdu.variable} font-sans text-ink-primary antialiased`}
       >
+        <div className="river-bg" aria-hidden="true" />
         <ServiceWorker />
-        <AppProviders>{children}</AppProviders>
+        <AppProviders>
+          {children}
+          <Assistant />
+        </AppProviders>
       </body>
     </html>
   );

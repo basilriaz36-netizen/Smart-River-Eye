@@ -358,7 +358,7 @@ export default function LiveMapInner({
               dx="0"
               dy="0"
               stdDeviation="1.6"
-              floodColor="#22D3EE"
+              floodColor="#2EE6D6"
               floodOpacity="0.65"
             />
           </filter>
@@ -391,7 +391,7 @@ export default function LiveMapInner({
               dx="0"
               dy="0"
               stdDeviation="3.2"
-              floodColor="#22D3EE"
+              floodColor="#2EE6D6"
               floodOpacity="0.9"
             />
           </filter>
@@ -419,7 +419,7 @@ export default function LiveMapInner({
       {/* Plain dark background + faint coordinate grid (visible immediately & if CartoDB tiles fail) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[#05080D]"
+        className="pointer-events-none absolute inset-0 bg-[#04101C]"
         style={{
           backgroundImage:
             "linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px)",
@@ -454,7 +454,7 @@ export default function LiveMapInner({
         <Rectangle
           bounds={boundsTuple as LatLngBoundsExpression}
           pathOptions={{
-            color: stormActive ? "#FB923C" : "#22D3EE",
+            color: stormActive ? "#FB923C" : "#2EE6D6",
             weight: 1.25,
             opacity: 0.45,
             fillOpacity: 0,
@@ -602,7 +602,7 @@ export default function LiveMapInner({
               className="absolute z-[440] w-6 -translate-x-1/2 cursor-ew-resize touch-none select-none"
               aria-hidden="true"
             >
-              <div className="mx-auto h-full w-0.5 bg-white shadow-[0_0_10px_rgba(34,211,238,0.9)]" />
+              <div className="mx-auto h-full w-0.5 bg-white shadow-[0_0_10px_rgba(46, 230, 214,0.9)]" />
               <div className="absolute left-1/2 top-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-water bg-void/95 font-mono text-[11px] text-water shadow-water-glow">
                 ↔
               </div>

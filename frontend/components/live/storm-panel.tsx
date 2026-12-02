@@ -103,7 +103,7 @@ export function StormSimulatorPanel({
           <button
             type="button"
             onClick={onClearStorm}
-            className="rounded-xl border border-hairline bg-void/80 px-3 py-2.5 font-mono text-[11px] text-ink-muted hover:border-white/25 hover:text-ink-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-water"
+            className="rounded-xl border border-hairline bg-void/80 px-3 py-2.5 font-mono text-[11px] text-ink-muted hover:border-black/25 hover:text-ink-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-water"
           >
             Reset
           </button>

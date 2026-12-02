@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { MissionNav } from "@/components/mission-nav";
 import { MissionFooter } from "@/components/mission-footer";
+import { FeatureHub } from "@/components/landing/feature-hub";
 import { RadarHero } from "@/components/landing/radar-hero";
 import { ChapterBeforeAfter } from "@/components/landing/chapter-before-after";
 import { ChapterTimelapse } from "@/components/landing/chapter-timelapse";
@@ -50,8 +51,13 @@ export function LandingExperience({ initialBundle }: { initialBundle: LandingDat
       <MissionNav />
 
       <main>
-        <RadarHero scenes={scenes} mock={bundle.mock} />
+        <div className="theme-dark bg-void">
+          <RadarHero scenes={scenes} mock={bundle.mock} />
+        </div>
 
+        <FeatureHub />
+
+        <div className="theme-dark bg-void">
         {peakScene && (
           <motion.div {...CHAPTER_TRANSITION}>
             <ChapterBeforeAfter scene={peakScene} />
@@ -78,6 +84,7 @@ export function LandingExperience({ initialBundle }: { initialBundle: LandingDat
             mock={bundle.mock}
           />
         </motion.div>
+        </div>
       </main>
 
       <MissionFooter mock={bundle.mock} />

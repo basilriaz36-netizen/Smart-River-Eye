@@ -402,7 +402,7 @@ export function AlertsView({
                   type="checkbox"
                   checked={consent}
                   onChange={(e) => setConsent(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 accent-[#22D3EE]"
+                  className="mt-0.5 h-4 w-4 accent-[#0C6196]"
                 />
                 <span className="leading-relaxed text-ink-muted">
                   I agree to receive Smart River Eye flood-replay and storm-simulation WhatsApp
@@ -724,7 +724,7 @@ export function AlertsView({
                       type="button"
                       onClick={() => toggleExpand(al.id)}
                       aria-expanded={isOpen}
-                      className="flex w-full flex-wrap items-center justify-between gap-3 px-4 py-3 text-left hover:bg-white/[0.02]"
+                      className="flex w-full flex-wrap items-center justify-between gap-3 px-4 py-3 text-left hover:bg-black/[0.02]"
                     >
                       <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
                         <span

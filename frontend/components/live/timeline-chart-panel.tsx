@@ -248,29 +248,29 @@ export function TimelineAndFeedSection({
             <div className="h-60 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={chartData} margin={{ top: 8, right: 12, bottom: 0, left: -12 }}>
-                  <CartesianGrid stroke="rgba(255,255,255,0.06)" strokeDasharray="3 3" />
+                  <CartesianGrid stroke="rgba(22,34,44,0.06)" strokeDasharray="3 3" />
                   <XAxis
                     dataKey="key"
-                    stroke="#8A99AD"
-                    tick={{ fill: "#8A99AD", fontSize: 11, fontFamily: "var(--font-mono)" }}
+                    stroke="#566470"
+                    tick={{ fill: "#566470", fontSize: 11, fontFamily: "var(--font-mono)" }}
                   />
                   <YAxis
                     yAxisId="extent"
-                    stroke="#22D3EE"
-                    tick={{ fill: "#8A99AD", fontSize: 11, fontFamily: "var(--font-mono)" }}
+                    stroke="#0C6196"
+                    tick={{ fill: "#566470", fontSize: 11, fontFamily: "var(--font-mono)" }}
                     unit="%"
                   />
                   <YAxis
                     yAxisId="rain"
                     orientation="right"
-                    stroke="#8A99AD"
-                    tick={{ fill: "#8A99AD", fontSize: 10, fontFamily: "var(--font-mono)" }}
+                    stroke="#566470"
+                    tick={{ fill: "#566470", fontSize: 10, fontFamily: "var(--font-mono)" }}
                     unit="mm"
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#0B121B",
-                      border: "1px solid rgba(255,255,255,0.12)",
+                      backgroundColor: "#FFFFFF",
+                      border: "1px solid rgba(22,34,44,0.12)",
                       borderRadius: "10px",
                       fontSize: "12px",
                       fontFamily: "var(--font-mono)",
@@ -290,7 +290,7 @@ export function TimelineAndFeedSection({
                     dataKey="fc_band"
                     name="Forecast Interval (%)"
                     stroke="none"
-                    fill="rgba(34, 211, 238, 0.14)"
+                    fill="rgba(12, 97, 150, 0.14)"
                     isAnimationActive={false}
                   />
                   <Line
@@ -298,7 +298,7 @@ export function TimelineAndFeedSection({
                     type="monotone"
                     dataKey="fc_pred"
                     name="Forecast Mean (%)"
-                    stroke="rgba(34, 211, 238, 0.5)"
+                    stroke="rgba(12, 97, 150, 0.5)"
                     strokeDasharray="4 4"
                     strokeWidth={1.5}
                     dot={false}
@@ -309,9 +309,9 @@ export function TimelineAndFeedSection({
                     type="monotone"
                     dataKey="water_pct"
                     name="Measured Water (%)"
-                    stroke="#22D3EE"
+                    stroke="#0C6196"
                     strokeWidth={2.5}
-                    dot={{ r: 3, fill: "#22D3EE" }}
+                    dot={{ r: 3, fill: "#0C6196" }}
                     connectNulls={false}
                     isAnimationActive={false}
                   />
@@ -320,22 +320,22 @@ export function TimelineAndFeedSection({
                     type="monotone"
                     dataKey="sim_extent"
                     name="Simulated Storm (%)"
-                    stroke="#FB923C"
+                    stroke="#D6580C"
                     strokeWidth={2.5}
                     strokeDasharray="5 3"
-                    dot={{ r: 3, fill: "#FB923C" }}
+                    dot={{ r: 3, fill: "#D6580C" }}
                     connectNulls={true}
                     isAnimationActive={false}
                   />
                   <ReferenceLine
                     yAxisId="extent"
                     x={currentMarkerKey}
-                    stroke="#E6EDF5"
+                    stroke="#16222C"
                     strokeDasharray="3 3"
                     label={{
                       value: "CURRENT",
                       position: "insideTopRight",
-                      fill: "#E6EDF5",
+                      fill: "#16222C",
                       fontSize: 10,
                     }}
                   />

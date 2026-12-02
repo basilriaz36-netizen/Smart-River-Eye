@@ -1,6 +1,7 @@
 "use client";
 
 import { useAppShell } from "@/components/providers";
+import { LiveLogo } from "@/components/ui/live-logo";
 
 export function MissionFooter({ mock = false }: { mock?: boolean }) {
   const { connectionMode } = useAppShell();
@@ -14,18 +15,19 @@ export function MissionFooter({ mock = false }: { mock?: boolean }) {
 
   const statusDotClass =
     connectionMode === "api"
-      ? "bg-risk-low shadow-[0_0_8px_#34D399]"
-      : "bg-risk-watch shadow-[0_0_8px_#FACC15]";
+      ? "bg-risk-low shadow-[0_0_8px_#16803D]"
+      : "bg-risk-watch shadow-[0_0_8px_#A87800]";
 
   return (
     <footer className="border-t border-hairline bg-surface/60">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 text-xs text-ink-muted sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
+            <LiveLogo size={26} />
             <span className="font-heading text-sm font-semibold tracking-wide text-ink-primary">
               Smart River Eye
             </span>
-            <span className="text-white/20">·</span>
+            <span className="text-ink-muted/50">·</span>
             <span>Satellite SAR Flood Extent &amp; Early-Warning Instrument</span>
             {mock && (
               <span className="rounded border border-risk-watch/40 bg-risk-watch/10 px-1.5 py-0.5 font-mono text-[10px] font-medium text-risk-watch">

@@ -1,0 +1,240 @@
+[
+ {
+  "region": "bangladesh",
+  "date": "2017-03-14",
+  "flood_pct": 3.471,
+  "permanent_pct": 2.277,
+  "chips_sampled": 250
+ },
+ {
+  "region": "bangladesh",
+  "date": "2017-07-12",
+  "flood_pct": 1.393,
+  "permanent_pct": 0.602,
+  "chips_sampled": 250
+ },
+ {
+  "region": "nebraska",
+  "date": "2017-01-08",
+  "flood_pct": 0.763,
+  "permanent_pct": 0.229,
+  "chips_sampled": 250
+ },
+ {
+  "region": "nebraska",
+  "date": "2017-03-09",
+  "flood_pct": 0.696,
+  "permanent_pct": 0.313,
+  "chips_sampled": 250
+ },
+ {
+  "region": "nebraska",
+  "date": "2017-04-02",
+  "flood_pct": 1.057,
+  "permanent_pct": 0.446,
+  "chips_sampled": 250
+ },
+ {
+  "region": "nebraska",
+  "date": "2017-06-01",
+  "flood_pct": 1.391,
+  "permanent_pct": 0.274,
+  "chips_sampled": 250
+ },
+ {
+  "region": "nebraska",
+  "date": "2017-07-31",
+  "flood_pct": 0.758,
+  "permanent_pct": 0.398,
+  "chips_sampled": 250
+ },
+ {
+  "region": "nebraska",
+  "date": "2017-12-10",
+  "flood_pct": 1.065,
+  "permanent_pct": 0.345,
+  "chips_sampled": 250
+ },
+ {
+  "region": "nebraska",
+  "date": "2017-12-22",
+  "flood_pct": 0.815,
+  "permanent_pct": 0.45,
+  "chips_sampled": 250
+ },
+ {
+  "region": "northal",
+  "date": "2019-03-02",
+  "flood_pct": 1.19,
+  "permanent_pct": 1.219,
+  "chips_sampled": 250
+ },
+ {
+  "region": "northal",
+  "date": "2019-04-19",
+  "flood_pct": 1.245,
+  "permanent_pct": 1.188,
+  "chips_sampled": 250
+ },
+ {
+  "region": "northal",
+  "date": "2019-05-13",
+  "flood_pct": 0.902,
+  "permanent_pct": 1.037,
+  "chips_sampled": 250
+ },
+ {
+  "region": "northal",
+  "date": "2019-05-25",
+  "flood_pct": 0.903,
+  "permanent_pct": 0.912,
+  "chips_sampled": 250
+ },
+ {
+  "region": "northal",
+  "date": "2019-06-06",
+  "flood_pct": 0.767,
+  "permanent_pct": 0.891,
+  "chips_sampled": 250
+ },
+ {
+  "region": "northal",
+  "date": "2019-06-18",
+  "flood_pct": 1.012,
+  "permanent_pct": 1.12,
+  "chips_sampled": 250
+ },
+ {
+  "region": "northal",
+  "date": "2019-06-30",
+  "flood_pct": 0.802,
+  "permanent_pct": 0.891,
+  "chips_sampled": 250
+ },
+ {
+  "region": "northal",
+  "date": "2019-07-12",
+  "flood_pct": 1.901,
+  "permanent_pct": 2.016,
+  "chips_sampled": 250
+ },
+ {
+  "region": "northal",
+  "date": "2019-07-24",
+  "flood_pct": 1.279,
+  "permanent_pct": 1.316,
+  "chips_sampled": 250
+ },
+ {
+  "region": "northal",
+  "date": "2019-08-05",
+  "flood_pct": 0.765,
+  "permanent_pct": 0.857,
+  "chips_sampled": 250
+ },
+ {
+  "region": "northal",
+  "date": "2019-08-29",
+  "flood_pct": 0.908,
+  "permanent_pct": 0.932,
+  "chips_sampled": 250
+ },
+ {
+  "region": "northal",
+  "date": "2019-09-10",
+  "flood_pct": 1.048,
+  "permanent_pct": 1.175,
+  "chips_sampled": 250
+ },
+ {
+  "region": "northal",
+  "date": "2019-10-04",
+  "flood_pct": 0.93,
+  "permanent_pct": 0.978,
+  "chips_sampled": 250
+ },
+ {
+  "region": "northal",
+  "date": "2019-11-21",
+  "flood_pct": 0.771,
+  "permanent_pct": 0.903,
+  "chips_sampled": 250
+ },
+ {
+  "region": "northal",
+  "date": "2019-12-27",
+  "flood_pct": 0.587,
+  "permanent_pct": 0.603,
+  "chips_sampled": 250
+ },
+ {
+  "region": "florence",
+  "date": "2018-05-10",
+  "flood_pct": 2.036,
+  "permanent_pct": 30.46,
+  "chips_sampled": 250
+ },
+ {
+  "region": "florence",
+  "date": "2018-05-22",
+  "flood_pct": 1.955,
+  "permanent_pct": 22.903,
+  "chips_sampled": 250
+ },
+ {
+  "region": "florence",
+  "date": "2018-06-03",
+  "flood_pct": 1.534,
+  "permanent_pct": 32.821,
+  "chips_sampled": 250
+ },
+ {
+  "region": "florence",
+  "date": "2018-06-15",
+  "flood_pct": 2.304,
+  "permanent_pct": 28.978,
+  "chips_sampled": 250
+ },
+ {
+  "region": "florence",
+  "date": "2018-07-09",
+  "flood_pct": 2.022,
+  "permanent_pct": 30.202,
+  "chips_sampled": 250
+ },
+ {
+  "region": "florence",
+  "date": "2018-07-21",
+  "flood_pct": 1.366,
+  "permanent_pct": 35.627,
+  "chips_sampled": 250
+ },
+ {
+  "region": "florence",
+  "date": "2018-08-02",
+  "flood_pct": 1.839,
+  "permanent_pct": 27.937,
+  "chips_sampled": 250
+ },
+ {
+  "region": "florence",
+  "date": "2018-09-07",
+  "flood_pct": 1.773,
+  "permanent_pct": 26.393,
+  "chips_sampled": 250
+ },
+ {
+  "region": "florence",
+  "date": "2018-09-19",
+  "flood_pct": 1.89,
+  "permanent_pct": 22.228,
+  "chips_sampled": 250
+ },
+ {
+  "region": "florence",
+  "date": "2018-10-01",
+  "flood_pct": 1.648,
+  "permanent_pct": 31.249,
+  "chips_sampled": 250
+ }
+]

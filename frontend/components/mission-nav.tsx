@@ -3,12 +3,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAppShell } from "@/components/providers";
+import { LiveLogo, LiveWordmark } from "@/components/ui/live-logo";
 
 const NAV_LINKS = [
-  { href: "/live", label: "Live" },
+  { href: "/monitor", label: "Monitor" },
+  { href: "/live", label: "Replay" },
+  { href: "/simulate", label: "Simulate" },
+  { href: "/analyze", label: "Analyze" },
   { href: "/regions", label: "Regions" },
   { href: "/alerts", label: "Alerts" },
   { href: "/evidence", label: "Evidence" },
+  { href: "/about", label: "About" },
 ];
 
 export function MissionNav() {
@@ -25,22 +30,14 @@ export function MissionNav() {
           href="/"
           className="group flex shrink-0 items-center gap-2 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-water"
         >
-          <span
-            aria-hidden="true"
-            className="relative flex h-2.5 w-2.5 items-center justify-center"
-          >
-            <span className="absolute inline-flex h-full w-full rounded-full bg-water/40" />
-            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-water shadow-[0_0_8px_#22D3EE]" />
-          </span>
+          <LiveLogo size={36} />
           <span className="whitespace-nowrap font-heading text-xs font-semibold tracking-[0.12em] text-ink-primary uppercase sm:hidden">
             SRE
           </span>
-          <span className="hidden whitespace-nowrap font-heading text-sm font-semibold tracking-[0.12em] text-ink-primary uppercase sm:inline">
-            Smart River Eye
-          </span>
+          <LiveWordmark className="hidden whitespace-nowrap sm:flex" />
         </Link>
 
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="-mr-2 flex min-w-0 items-center gap-0.5 overflow-x-auto pr-2 [scrollbar-width:none] sm:gap-1.5">
           {NAV_LINKS.map((item) => {
             const active = pathname === item.href || pathname?.startsWith(`${item.href}/`);
             return (
@@ -48,10 +45,10 @@ export function MissionNav() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-md px-2.5 py-1.5 text-xs sm:text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-water ${
+                className={`shrink-0 rounded-md px-2 py-1.5 text-xs sm:px-2.5 sm:text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-water ${
                   active
                     ? "bg-water/12 text-water"
-                    : "text-ink-muted hover:bg-white/[0.04] hover:text-ink-primary"
+                    : "text-ink-muted hover:bg-black/[0.04] hover:text-ink-primary"
                 }`}
               >
                 {item.label}
@@ -68,7 +65,7 @@ export function MissionNav() {
             className={`ml-1.5 inline-flex h-6 items-center gap-1 rounded border px-1.5 font-mono text-[11px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-water ${
               presenterOpen
                 ? "border-water/60 bg-water/15 text-water"
-                : "border-hairline bg-surface/70 text-ink-muted hover:border-white/20 hover:text-ink-primary"
+                : "border-hairline bg-surface/70 text-ink-muted hover:border-black/20 hover:text-ink-primary"
             }`}
           >
             <kbd className="font-mono text-[10px]">P</kbd>

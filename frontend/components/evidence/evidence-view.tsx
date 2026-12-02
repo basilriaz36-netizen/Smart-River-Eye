@@ -16,6 +16,7 @@ import {
 } from "recharts";
 import { MissionNav } from "@/components/mission-nav";
 import { MissionFooter } from "@/components/mission-footer";
+import { ModelV2Card } from "@/components/evidence/model-v2-card";
 import { useAppShell } from "@/components/providers";
 import { type EvidenceBundle } from "@/lib/evidence";
 import { fetchEvidence } from "@/lib/sre-api";
@@ -68,7 +69,7 @@ function ArchitectureDiagramSvg() {
             markerHeight="6"
             orient="auto-start-reverse"
           >
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE" />
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0C6196" />
           </marker>
         </defs>
 
@@ -85,15 +86,15 @@ function ArchitectureDiagramSvg() {
                 width={w}
                 height={h}
                 rx={12}
-                fill="#0B121B"
-                stroke={i === 3 || i === 4 ? "rgba(34,211,238,0.55)" : "rgba(255,255,255,0.14)"}
+                fill="#FFFFFF"
+                stroke={i === 3 || i === 4 ? "rgba(12, 97, 150, 0.55)" : "rgba(22,34,44,0.14)"}
                 strokeWidth="1.25"
               />
               <text
                 x={x + w / 2}
                 y={y + 33}
                 textAnchor="middle"
-                fill="#E6EDF5"
+                fill="#16222C"
                 fontSize="12"
                 fontWeight="600"
                 fontFamily="var(--font-heading), sans-serif"
@@ -104,7 +105,7 @@ function ArchitectureDiagramSvg() {
                 x={x + w / 2}
                 y={y + 54}
                 textAnchor="middle"
-                fill="#8A99AD"
+                fill="#566470"
                 fontSize="10.5"
                 fontFamily="var(--font-mono), monospace"
               >
@@ -116,7 +117,7 @@ function ArchitectureDiagramSvg() {
                   y1={y + h / 2}
                   x2={x + 152 - 5}
                   y2={y + h / 2}
-                  stroke="#22D3EE"
+                  stroke="#0C6196"
                   strokeWidth="1.5"
                   markerEnd="url(#arch-arrow)"
                 />
@@ -185,6 +186,7 @@ export function EvidenceView({ initialEvidence }: { initialEvidence: EvidenceBun
       <MissionNav />
 
       <main className="mx-auto w-full max-w-7xl flex-1 space-y-8 px-4 pt-20 pb-16 sm:px-6 lg:px-8">
+        <ModelV2Card />
         {/* Page Header */}
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs tracking-[0.15em] text-water uppercase">
@@ -388,15 +390,15 @@ export function EvidenceView({ initialEvidence }: { initialEvidence: EvidenceBun
             <div className="mt-4 h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <ScatterChart margin={{ top: 10, right: 16, bottom: 8, left: -8 }}>
-                  <CartesianGrid stroke="rgba(255,255,255,0.06)" strokeDasharray="3 3" />
+                  <CartesianGrid stroke="rgba(22,34,44,0.06)" strokeDasharray="3 3" />
                   <XAxis
                     type="number"
                     dataKey="label_pct"
                     name="Expert Label"
                     domain={[0, scatterSplit.maxAxis]}
                     unit="%"
-                    stroke="#8A99AD"
-                    tick={{ fill: "#8A99AD", fontSize: 11 }}
+                    stroke="#566470"
+                    tick={{ fill: "#566470", fontSize: 11 }}
                   />
                   <YAxis
                     type="number"
@@ -404,14 +406,14 @@ export function EvidenceView({ initialEvidence }: { initialEvidence: EvidenceBun
                     name="Model Predicted"
                     domain={[0, scatterSplit.maxAxis]}
                     unit="%"
-                    stroke="#22D3EE"
-                    tick={{ fill: "#8A99AD", fontSize: 11 }}
+                    stroke="#0C6196"
+                    tick={{ fill: "#566470", fontSize: 11 }}
                   />
                   <Tooltip
                     cursor={{ strokeDasharray: "3 3" }}
                     contentStyle={{
-                      backgroundColor: "#0B121B",
-                      border: "1px solid rgba(255,255,255,0.12)",
+                      backgroundColor: "#FFFFFF",
+                      border: "1px solid rgba(22,34,44,0.12)",
                       borderRadius: "10px",
                       fontSize: "11px",
                       fontFamily: "var(--font-mono)",
@@ -423,19 +425,19 @@ export function EvidenceView({ initialEvidence }: { initialEvidence: EvidenceBun
                       { x: 0, y: 0 },
                       { x: scatterSplit.maxAxis, y: scatterSplit.maxAxis },
                     ]}
-                    stroke="rgba(255,255,255,0.28)"
+                    stroke="rgba(22,34,44,0.28)"
                     strokeDasharray="4 4"
                   />
                   <Scatter
                     name="Held-out test passes"
                     data={scatterSplit.testPts}
-                    fill="#22D3EE"
+                    fill="#0C6196"
                     isAnimationActive={false}
                   />
                   <Scatter
                     name="Train / val passes"
                     data={scatterSplit.devPts}
-                    fill="#8A99AD"
+                    fill="#566470"
                     isAnimationActive={false}
                   />
                 </ScatterChart>
@@ -484,20 +486,20 @@ export function EvidenceView({ initialEvidence }: { initialEvidence: EvidenceBun
             <div className="mt-4 h-44 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={forecastBarData} margin={{ top: 6, right: 12, bottom: 0, left: -14 }}>
-                  <CartesianGrid stroke="rgba(255,255,255,0.06)" strokeDasharray="3 3" />
+                  <CartesianGrid stroke="rgba(22,34,44,0.06)" strokeDasharray="3 3" />
                   <XAxis
                     dataKey="name"
-                    stroke="#8A99AD"
-                    tick={{ fill: "#8A99AD", fontSize: 10, fontFamily: "var(--font-mono)" }}
+                    stroke="#566470"
+                    tick={{ fill: "#566470", fontSize: 10, fontFamily: "var(--font-mono)" }}
                   />
                   <YAxis
-                    stroke="#8A99AD"
-                    tick={{ fill: "#8A99AD", fontSize: 10, fontFamily: "var(--font-mono)" }}
+                    stroke="#566470"
+                    tick={{ fill: "#566470", fontSize: 10, fontFamily: "var(--font-mono)" }}
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#0B121B",
-                      border: "1px solid rgba(255,255,255,0.12)",
+                      backgroundColor: "#FFFFFF",
+                      border: "1px solid rgba(22,34,44,0.12)",
                       borderRadius: "10px",
                       fontSize: "11px",
                       fontFamily: "var(--font-mono)",
@@ -507,7 +509,7 @@ export function EvidenceView({ initialEvidence }: { initialEvidence: EvidenceBun
                   <Bar
                     dataKey="model_mae"
                     name="Forecast MAE (pp)"
-                    fill="#22D3EE"
+                    fill="#0C6196"
                     radius={[3, 3, 0, 0]}
                     isAnimationActive={false}
                   />
@@ -548,7 +550,7 @@ export function EvidenceView({ initialEvidence }: { initialEvidence: EvidenceBun
                         {r.read}/{r.expected} ({pct}%)
                       </span>
                     </div>
-                    <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                    <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-black/10">
                       <div
                         className="h-full rounded-full bg-water"
                         style={{ width: `${Math.min(100, Math.max(0, pct))}%` }}

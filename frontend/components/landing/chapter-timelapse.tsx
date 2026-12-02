@@ -201,8 +201,8 @@ export function ChapterTimelapse({ scenes }: { scenes: SceneItem[] }) {
               >
                 <defs>
                   <linearGradient id="waterAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#22D3EE" stopOpacity="0.36" />
-                    <stop offset="100%" stopColor="#22D3EE" stopOpacity="0.0" />
+                    <stop offset="0%" stopColor="#2EE6D6" stopOpacity="0.36" />
+                    <stop offset="100%" stopColor="#2EE6D6" stopOpacity="0.0" />
                   </linearGradient>
                 </defs>
                 {/* Faint ghost of full season curve */}
@@ -221,7 +221,7 @@ export function ChapterTimelapse({ scenes }: { scenes: SceneItem[] }) {
                   <path
                     d={chartGeom.drawnLine}
                     fill="none"
-                    stroke="#22D3EE"
+                    stroke="#2EE6D6"
                     strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -234,7 +234,7 @@ export function ChapterTimelapse({ scenes }: { scenes: SceneItem[] }) {
                     cx={p.x}
                     cy={p.y}
                     r={i === idx ? 5 : 2.2}
-                    fill={i <= idx ? "#22D3EE" : "rgba(255,255,255,0.2)"}
+                    fill={i <= idx ? "#2EE6D6" : "rgba(255,255,255,0.2)"}
                   />
                 ))}
               </svg>

@@ -40,7 +40,7 @@ export default function ClientMapInner({ bounds, centroid }: ClientMapProps) {
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(34,211,238,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,0.08) 1px, transparent 1px)",
+            "linear-gradient(rgba(46, 230, 214,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(46, 230, 214,0.08) 1px, transparent 1px)",
           backgroundSize: "32px 32px",
         }}
       />
@@ -65,9 +65,9 @@ export default function ClientMapInner({ bounds, centroid }: ClientMapProps) {
             [north, east],
           ]}
           pathOptions={{
-            color: "#22D3EE",
+            color: "#2EE6D6",
             weight: 1.5,
-            fillColor: "#22D3EE",
+            fillColor: "#2EE6D6",
             fillOpacity: 0.12,
           }}
         />

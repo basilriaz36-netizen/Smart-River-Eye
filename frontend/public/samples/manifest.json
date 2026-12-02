@@ -1,0 +1,266 @@
+{
+  "note": "20 held-out Sentinel-1 chips (ETCI 2021, Bangladesh). Never used in training or threshold selection.",
+  "threshold": 0.8,
+  "samples": [
+    {
+      "id": "sample_01",
+      "source": "bangladesh_20170314t115609_x-44_y-13",
+      "region": "Bangladesh (held-out)",
+      "true_water_pct": 0.0,
+      "offline_pred_water_pct": 0.0,
+      "files": {
+        "sar": "sample_01_sar.png",
+        "vv": "sample_01_vv.png",
+        "vh": "sample_01_vh.png",
+        "label": "sample_01_label.png"
+      }
+    },
+    {
+      "id": "sample_02",
+      "source": "bangladesh_20170314t115609_x-13_y-9",
+      "region": "Bangladesh (held-out)",
+      "true_water_pct": 0.51,
+      "offline_pred_water_pct": 0.0,
+      "files": {
+        "sar": "sample_02_sar.png",
+        "vv": "sample_02_vv.png",
+        "vh": "sample_02_vh.png",
+        "label": "sample_02_label.png"
+      }
+    },
+    {
+      "id": "sample_03",
+      "source": "bangladesh_20170712t115615_x-23_y-7",
+      "region": "Bangladesh (held-out)",
+      "true_water_pct": 1.0,
+      "offline_pred_water_pct": 0.0,
+      "files": {
+        "sar": "sample_03_sar.png",
+        "vv": "sample_03_vv.png",
+        "vh": "sample_03_vh.png",
+        "label": "sample_03_label.png"
+      }
+    },
+    {
+      "id": "sample_04",
+      "source": "bangladesh_20170314t115609_x-27_y-24",
+      "region": "Bangladesh (held-out)",
+      "true_water_pct": 6.25,
+      "offline_pred_water_pct": 1.29,
+      "files": {
+        "sar": "sample_04_sar.png",
+        "vv": "sample_04_vv.png",
+        "vh": "sample_04_vh.png",
+        "label": "sample_04_label.png"
+      }
+    },
+    {
+      "id": "sample_05",
+      "source": "bangladesh_20170314t115609_x-13_y-5",
+      "region": "Bangladesh (held-out)",
+      "true_water_pct": 11.51,
+      "offline_pred_water_pct": 0.0,
+      "files": {
+        "sar": "sample_05_sar.png",
+        "vv": "sample_05_vv.png",
+        "vh": "sample_05_vh.png",
+        "label": "sample_05_label.png"
+      }
+    },
+    {
+      "id": "sample_06",
+      "source": "bangladesh_20170314t115609_x-32_y-20",
+      "region": "Bangladesh (held-out)",
+      "true_water_pct": 16.51,
+      "offline_pred_water_pct": 16.58,
+      "files": {
+        "sar": "sample_06_sar.png",
+        "vv": "sample_06_vv.png",
+        "vh": "sample_06_vh.png",
+        "label": "sample_06_label.png"
+      }
+    },
+    {
+      "id": "sample_07",
+      "source": "bangladesh_20170314t115609_x-12_y-9",
+      "region": "Bangladesh (held-out)",
+      "true_water_pct": 21.62,
+      "offline_pred_water_pct": 7.84,
+      "files": {
+        "sar": "sample_07_sar.png",
+        "vv": "sample_07_vv.png",
+        "vh": "sample_07_vh.png",
+        "label": "sample_07_label.png"
+      }
+    },
+    {
+      "id": "sample_08",
+      "source": "bangladesh_20170314t115609_x-12_y-2",
+      "region": "Bangladesh (held-out)",
+      "true_water_pct": 27.47,
+      "offline_pred_water_pct": 0.02,
+      "files": {
+        "sar": "sample_08_sar.png",
+        "vv": "sample_08_vv.png",
+        "vh": "sample_08_vh.png",
+        "label": "sample_08_label.png"
+      }
+    },
+    {
+      "id": "sample_09",
+      "source": "bangladesh_20170314t115609_x-12_y-3",
+      "region": "Bangladesh (held-out)",
+      "true_water_pct": 33.25,
+      "offline_pred_water_pct": 0.0,
+      "files": {
+        "sar": "sample_09_sar.png",
+        "vv": "sample_09_vv.png",
+        "vh": "sample_09_vh.png",
+        "label": "sample_09_label.png"
+      }
+    },
+    {
+      "id": "sample_10",
+      "source": "bangladesh_20170314t115609_x-11_y-13",
+      "region": "Bangladesh (held-out)",
+      "true_water_pct": 38.15,
+      "offline_pred_water_pct": 2.07,
+      "files": {
+        "sar": "sample_10_sar.png",
+        "vv": "sample_10_vv.png",
+        "vh": "sample_10_vh.png",
+        "label": "sample_10_label.png"
+      }
+    },
+    {
+      "id": "sample_11",
+      "source": "bangladesh_20170314t115609_x-8_y-20",
+      "region": "Bangladesh (held-out)",
+      "true_water_pct": 39.86,
+      "offline_pred_water_pct": 2.5,
+      "files": {
+        "sar": "sample_11_sar.png",
+        "vv": "sample_11_vv.png",
+        "vh": "sample_11_vh.png",
+        "label": "sample_11_label.png"
+      }
+    },
+    {
+      "id": "sample_12",
+      "source": "bangladesh_20170314t115609_x-41_y-9",
+      "region": "Bangladesh (held-out)",
+      "true_water_pct": 48.32,
+      "offline_pred_water_pct": 0.0,
+      "files": {
+        "sar": "sample_12_sar.png",
+        "vv": "sample_12_vv.png",
+        "vh": "sample_12_vh.png",
+        "label": "sample_12_label.png"
+      }
+    },
+    {
+      "id": "sample_13",
+      "source": "bangladesh_20170314t115609_x-12_y-11",
+      "region": "Bangladesh (held-out)",
+      "true_water_pct": 52.87,
+      "offline_pred_water_pct": 0.0,
+      "files": {
+        "sar": "sample_13_sar.png",
+        "vv": "sample_13_vv.png",
+        "vh": "sample_13_vh.png",
+        "label": "sample_13_label.png"
+      }
+    },
+    {
+      "id": "sample_14",
+      "source": "bangladesh_20170314t115609_x-10_y-2",
+      "region": "Bangladesh (held-out)",
+      "true_water_pct": 58.4,
+      "offline_pred_water_pct": 0.72,
+      "files": {
+        "sar": "sample_14_sar.png",
+        "vv": "sample_14_vv.png",
+        "vh": "sample_14_vh.png",
+        "label": "sample_14_label.png"
+      }
+    },
+    {
+      "id": "sample_15",
+      "source": "bangladesh_20170314t115609_x-10_y-11",
+      "region": "Bangladesh (held-out)",
+      "true_water_pct": 64.63,
+      "offline_pred_water_pct": 0.01,
+      "files": {
+        "sar": "sample_15_sar.png",
+        "vv": "sample_15_vv.png",
+        "vh": "sample_15_vh.png",
+        "label": "sample_15_label.png"
+      }
+    },
+    {
+      "id": "sample_16",
+      "source": "bangladesh_20170314t115609_x-11_y-5",
+      "region": "Bangladesh (held-out)",
+      "true_water_pct": 65.28,
+      "offline_pred_water_pct": 2.46,
+      "files": {
+        "sar": "sample_16_sar.png",
+        "vv": "sample_16_vv.png",
+        "vh": "sample_16_vh.png",
+        "label": "sample_16_label.png"
+      }
+    },
+    {
+      "id": "sample_17",
+      "source": "bangladesh_20170314t115609_x-11_y-8",
+      "region": "Bangladesh (held-out)",
+      "true_water_pct": 74.75,
+      "offline_pred_water_pct": 3.26,
+      "files": {
+        "sar": "sample_17_sar.png",
+        "vv": "sample_17_vv.png",
+        "vh": "sample_17_vh.png",
+        "label": "sample_17_label.png"
+      }
+    },
+    {
+      "id": "sample_18",
+      "source": "bangladesh_20170314t115609_x-11_y-4",
+      "region": "Bangladesh (held-out)",
+      "true_water_pct": 78.04,
+      "offline_pred_water_pct": 1.62,
+      "files": {
+        "sar": "sample_18_sar.png",
+        "vv": "sample_18_vv.png",
+        "vh": "sample_18_vh.png",
+        "label": "sample_18_label.png"
+      }
+    },
+    {
+      "id": "sample_19",
+      "source": "bangladesh_20170314t115609_x-11_y-3",
+      "region": "Bangladesh (held-out)",
+      "true_water_pct": 85.24,
+      "offline_pred_water_pct": 0.59,
+      "files": {
+        "sar": "sample_19_sar.png",
+        "vv": "sample_19_vv.png",
+        "vh": "sample_19_vh.png",
+        "label": "sample_19_label.png"
+      }
+    },
+    {
+      "id": "sample_20",
+      "source": "bangladesh_20170314t115609_x-11_y-2",
+      "region": "Bangladesh (held-out)",
+      "true_water_pct": 86.41,
+      "offline_pred_water_pct": 0.09,
+      "files": {
+        "sar": "sample_20_sar.png",
+        "vv": "sample_20_vv.png",
+        "vh": "sample_20_vh.png",
+        "label": "sample_20_label.png"
+      }
+    }
+  ]
+}

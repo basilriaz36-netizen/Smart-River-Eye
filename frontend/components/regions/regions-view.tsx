@@ -44,11 +44,11 @@ function ExtentSparkline({ scenes }: { scenes: SceneItem[] }) {
       aria-label={`Water extent sparkline across ${scenes.length} passes`}
       className="h-11 w-full overflow-visible"
     >
-      <path d={areaD} fill="rgba(34, 211, 238, 0.14)" />
+      <path d={areaD} fill="rgba(12, 97, 150, 0.14)" />
       <path
         d={lineD}
         fill="none"
-        stroke="#22D3EE"
+        stroke="#0C6196"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -195,7 +195,7 @@ export function RegionsView({ initialBundle }: { initialBundle: InitialLiveBundl
             return (
               <article
                 key={s.site_id}
-                className="mc-panel flex flex-col justify-between overflow-hidden rounded-2xl transition-colors hover:border-white/20"
+                className="mc-panel flex flex-col justify-between overflow-hidden rounded-2xl transition-colors hover:border-black/20"
               >
                 {/* Clickable main area opening /live?site=<site_id> */}
                 <Link
@@ -266,7 +266,7 @@ export function RegionsView({ initialBundle }: { initialBundle: InitialLiveBundl
                       style={{
                         color: lvColor,
                         borderColor: `${lvColor}66`,
-                        backgroundColor: "rgba(5, 8, 13, 0.88)",
+                        backgroundColor: "rgba(255,255,255,0.92)",
                       }}
                     >
                       {latest ? `${Math.round(latest.risk_score)} ${lvLabel}` : lvLabel}
