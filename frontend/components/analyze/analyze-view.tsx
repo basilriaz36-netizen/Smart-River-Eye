@@ -25,7 +25,32 @@ interface Sample {
   region: string;
   true_water_pct: number;
   files: { sar: string; vv: string; vh: string; label: string };
+  site_id?: string;
+  date?: string;
+  split?: string;
+  category?: "high" | "slight" | "none";
+  true_risk_score?: number;
+  true_risk_level?: RiskLevel;
+  previous_sample?: string | null;
+  next_sample?: string | null;
+  previous_true_pct?: number | null;
+  days_since_previous?: number | null;
+  pair_role?: "before" | "after" | null;
+  offline_pred_water_pct?: number;
 }
+
+type Cat = "all" | "high" | "slight" | "none" | "pairs";
+const CAT_LABEL: Record<Exclude<Cat, "all">, string> = {
+  high: "High risk",
+  slight: "Slight risk",
+  none: "No risk",
+  pairs: "12-day pairs",
+};
+const CAT_STYLE: Record<"high" | "slight" | "none", string> = {
+  high: "bg-risk-danger text-white",
+  slight: "bg-risk-watch text-[#1b1400]",
+  none: "bg-risk-normal text-white",
+};
 
 type Mode = "auto" | "sar_composite" | "sar_vv_only" | "sar_pair" | "optical";
 
@@ -82,6 +107,8 @@ export function AnalyzeView() {
   >(null);
   const [benchRunning, setBenchRunning] = useState(false);
   const [history, setHistory] = useState<HistoryItem[]>([]);
+  const [cat, setCat] = useState<Cat>("all");
+  const [active, setActive] = useState<Sample | null>(null);
   const [drag, setDrag] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const vvRef = useRef<File | null>(null);
@@ -230,8 +257,12 @@ export function AnalyzeView() {
         const r = await runOnRgba(d, "sar_composite");
         const lab = await decodeImage(`/samples/${s.files.label}`, { w: d.w, h: d.h });
         setTruth({ pct: s.true_water_pct, iou: iouWithLabel(r, channel(lab.rgba, 0), thr) });
-        setSite("bangladesh");
-        finish(r, `${s.id} (held-out Bangladesh)`);
+        const sid = s.site_id || "bangladesh";
+        setSite(sid);
+        setPrevPct(s.previous_true_pct != null ? String(s.previous_true_pct) : "");
+        setRain(0);
+        setActive(s);
+        finish(r, `${s.id} (${sid === "florence" ? `Florence ${s.date ?? ""}` : "held-out Bangladesh"})`);
       } catch (e) {
         setError(e instanceof Error ? e.message : "Sample failed.");
       } finally {
@@ -258,6 +289,28 @@ export function AnalyzeView() {
     }
     setBenchRunning(false);
   }, [samples, runOnRgba, thr]);
+
+  const byId = useMemo(() => Object.fromEntries(samples.map((x) => [x.id, x])), [samples]);
+  const counts = useMemo(
+    () => ({
+      all: samples.length,
+      high: samples.filter((x) => x.category === "high").length,
+      slight: samples.filter((x) => x.category === "slight").length,
+      none: samples.filter((x) => x.category === "none").length,
+      pairs: samples.filter((x) => x.pair_role).length,
+    }),
+    [samples],
+  );
+  const shown = useMemo(
+    () => (cat === "all" ? samples : cat === "pairs" ? samples.filter((x) => x.pair_role) : samples.filter((x) => x.category === cat)),
+    [samples, cat],
+  );
+  const pair = useMemo(() => {
+    if (!active?.pair_role) return null;
+    const before = active.pair_role === "before" ? active : byId[active.previous_sample ?? ""];
+    const after = active.pair_role === "after" ? active : byId[active.next_sample ?? ""];
+    return before && after ? { before, after } : null;
+  }, [active, byId]);
 
   const benchStats = useMemo(() => {
     if (!bench || bench.length === 0) return null;
@@ -398,7 +451,7 @@ export function AnalyzeView() {
             {!result ? (
               <div className="flex h-full min-h-[320px] flex-col items-center justify-center gap-2 text-center text-ink-muted">
                 <div className="h-16 w-16 animate-pulse rounded-full border border-water/40" />
-                <p className="text-sm">Upload an image or pick one of the 20 held-out samples below.</p>
+                <p className="text-sm">Upload an image or pick one of the {samples.length || 50} test samples below.</p>
               </div>
             ) : (
               <>
@@ -454,26 +507,97 @@ export function AnalyzeView() {
         <section className="space-y-4 glow-card p-5">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h2 className="font-heading text-xl font-semibold text-ink-primary">20 held-out test images</h2>
-              <p className="text-sm text-ink-muted">
-                Real Sentinel-1 chips from Bangladesh. The model never saw this region during training or threshold
-                selection. Ground truth spans from about 0% to 90% water.
+              <h2 className="font-heading text-xl font-semibold text-ink-primary">{samples.length || 50} test images, sorted by flood risk</h2>
+              <p className="max-w-3xl text-sm text-ink-muted">
+                Real Sentinel-1 radar chips with expert water labels (ETCI 2021). <b>#01–20</b>: Bangladesh, never seen in training.{" "}
+                <b>#21–50</b>: Hurricane Florence, USA, a validation region never used to train weights, including before/after
+                pairs taken <b>12 days apart</b> where the flood risk climbed to WARNING. The colour tag is the risk computed from the
+                expert label with our published formula; clicking a tile runs the model and fills in the region and previous-pass water.
               </p>
             </div>
             <div className="flex gap-2">
               <a href="/samples/smart_river_eye_samples.zip" download className="rounded-lg border border-hairline px-3 py-2 text-sm text-ink-primary hover:border-water/50">
-                Download all 20 (.zip)
+                Download all {samples.length || 50} (.zip)
               </a>
               <button type="button" onClick={runBenchmark} disabled={benchRunning || modelState !== "ready"} className="rounded-lg bg-water px-3 py-2 text-sm font-semibold text-void disabled:opacity-50">
-                {benchRunning ? `Running ${bench?.length ?? 0}/20…` : "Run live benchmark"}
+                {benchRunning ? `Running ${bench?.length ?? 0}/${samples.length}…` : "Run live benchmark"}
               </button>
             </div>
           </div>
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter samples by risk">
+            {(["all", "high", "slight", "none", "pairs"] as Cat[]).map((c) => (
+              <button
+                key={c}
+                type="button"
+                role="tab"
+                aria-selected={cat === c}
+                onClick={() => setCat(c)}
+                className={`rounded-full border px-3 py-1 text-xs ${cat === c ? "border-water bg-water/10 font-semibold text-ink-primary" : "border-hairline text-ink-muted hover:text-ink-primary"}`}
+              >
+                {c === "all" ? "All" : CAT_LABEL[c]} <span className="font-mono">({counts[c]})</span>
+              </button>
+            ))}
+          </div>
+
+          {active && (
+            <div className="rounded-xl border border-hairline bg-black/[0.02] p-3 text-sm">
+              <div className="flex flex-wrap items-center gap-2">
+                <b className="font-mono">{active.id.replace("sample_", "#")}</b>
+                <span className="text-ink-muted">{active.region}{active.date ? ` · ${active.date}` : ""}</span>
+                {active.category && (
+                  <span className={`rounded px-1.5 py-0.5 font-mono text-[10px] uppercase ${CAT_STYLE[active.category]}`}>{CAT_LABEL[active.category]}</span>
+                )}
+                {active.true_risk_score != null && (
+                  <span className="text-ink-muted">
+                    Expert-label risk <b className="text-ink-primary">{fmt(active.true_risk_score, 0)}</b> ({active.true_risk_level})
+                  </span>
+                )}
+              </div>
+              {pair && (
+                <div className="mt-3 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+                  {[pair.before, null, pair.after].map((x, i) =>
+                    x ? (
+                      <button key={x.id} type="button" onClick={() => analyzeSample(x)} disabled={busy} className={`flex items-center gap-2 rounded-lg border p-2 text-left ${active.id === x.id ? "border-water" : "border-hairline"}`}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={`/samples/${x.files.vv}`} alt={x.id} className="h-14 w-14 rounded object-cover" />
+                        <span className="text-xs leading-snug">
+                          <b>{i === 0 ? "Before" : "After"}</b> · {x.date}
+                          <br />
+                          Water {fmt(x.true_water_pct)}% · risk {fmt(x.true_risk_score ?? 0, 0)} ({x.true_risk_level})
+                        </span>
+                      </button>
+                    ) : (
+                      <span key="arrow" className="text-center font-mono text-xs text-ink-muted">
+                        12 days →
+                        <br />
+                        {pair.before.true_risk_level !== pair.after.true_risk_level ? (
+                          <b className="text-risk-danger">escalated</b>
+                        ) : (
+                          <b>+{fmt(pair.after.true_water_pct - pair.before.true_water_pct)} pp</b>
+                        )}
+                      </span>
+                    ),
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
           <div className="grid grid-cols-4 gap-2 sm:grid-cols-5 lg:grid-cols-10">
-            {samples.map((s) => (
-              <button key={s.id} type="button" onClick={() => analyzeSample(s)} disabled={busy} className="group overflow-hidden rounded-lg border border-hairline text-left hover:border-water/60">
+            {shown.map((s) => (
+              <button key={s.id} type="button" onClick={() => analyzeSample(s)} disabled={busy} className={`group relative overflow-hidden rounded-lg border text-left hover:border-water/60 ${active?.id === s.id ? "border-water ring-1 ring-water" : "border-hairline"}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`/samples/${s.files.vv}`} alt={s.id} className="aspect-square w-full object-cover opacity-80 group-hover:opacity-100" loading="lazy" />
+                {s.category && (
+                  <span className={`absolute top-1 left-1 rounded px-1 font-mono text-[9px] uppercase ${CAT_STYLE[s.category]}`}>
+                    {s.category === "none" ? "no risk" : s.category}
+                  </span>
+                )}
+                {s.pair_role && (
+                  <span className="absolute top-1 right-1 rounded bg-black/70 px-1 font-mono text-[9px] text-white">
+                    {s.pair_role === "before" ? "D0" : "D+12"}
+                  </span>
+                )}
                 <div className="px-1.5 py-1 font-mono text-[10px] text-ink-muted">
                   {s.id.replace("sample_", "#")} · {fmt(s.true_water_pct, 0)}%
                 </div>
@@ -485,7 +609,7 @@ export function AnalyzeView() {
               <BenchScatter rows={bench} />
               {benchStats && (
                 <div className="grid grid-cols-2 content-start gap-3">
-                  <Stat label="Images" value={`${benchStats.n}/20`} />
+                  <Stat label="Images" value={`${benchStats.n}/${samples.length}`} />
                   <Stat label="Mean abs. error" value={`${fmt(benchStats.mae)} pp`} accent />
                   <Stat label="Within ±5 pp" value={`${benchStats.within5}/${benchStats.n}`} />
                   <Stat label="Correlation r" value={fmt(benchStats.corr, 3)} />
@@ -493,7 +617,7 @@ export function AnalyzeView() {
                     Computed live in this browser against the expert labels. Points on the diagonal are perfect predictions.
                   </p>
                   <p className="mt-2 rounded-lg border border-risk-watch/40 bg-risk-watch/5 px-3 py-2 text-xs leading-relaxed text-ink-primary">
-                    <b>Read this honestly:</b> this is a hard, unseen country. In most of these Bangladesh chips the pixels labelled
+                    <b>Read this honestly:</b> Bangladesh (#01–20) is a hard, unseen country. In most of these chips the pixels labelled
                     &ldquo;water&rdquo; are nearly as bright on radar as dry land (mean VV ≈ 95–130 vs ≈ 140 for land; open water is ≈ 30).
                     They mark flooded paddy and vegetation, which a radar-darkness model trained on US rivers does not see. Where the
                     water is open and dark (e.g. sample #06), the model matches the label almost exactly (16.6 % vs 16.5 %).

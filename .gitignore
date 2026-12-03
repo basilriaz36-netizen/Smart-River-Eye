@@ -34,6 +34,7 @@ ml/models/lstm_plots/
 backend/data/
 backend/sre.db
 *.db
+!frontend/public/db/*.db
 *.sqlite
 *.sqlite3
 sre_export/

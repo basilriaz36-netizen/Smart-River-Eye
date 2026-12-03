@@ -48,6 +48,20 @@ export function MissionFooter({ mock = false }: { mock?: boolean }) {
             </a>
             ; contains modified Copernicus Sentinel-1 data (2017–2019).
           </p>
+          <p className="text-ink-muted">
+            <a href="/system" className="underline decoration-white/25 underline-offset-2 hover:text-ink-primary">
+              Source code &amp; database
+            </a>
+            {" · "}
+            <a
+              href="https://github.com/basilriaz36-netizen/Smart-River-Eye"
+              target="_blank"
+              rel="noreferrer"
+              className="underline decoration-white/25 underline-offset-2 hover:text-ink-primary"
+            >
+              GitHub
+            </a>
+          </p>
         </div>
 
         <div className="flex shrink-0 items-center gap-3">

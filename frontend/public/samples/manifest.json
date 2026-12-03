@@ -1,6 +1,11 @@
 {
-  "note": "20 held-out Sentinel-1 chips (ETCI 2021, Bangladesh). Never used in training or threshold selection.",
+  "note": "50 Sentinel-1 chips (ETCI 2021). #01\u201320: Bangladesh zero-shot test set. #21\u201350: Hurricane Florence, validation region (never used for training weights), Sentinel-1 passes 12 days apart (May\u2013Oct 2018). High-risk items are before/after pairs where the expert-labelled water rose and the risk escalated to WARNING/DANGER within 12 days. Risk category = published risk formula (extent anomaly 0.60 + 12-day trend 0.25; rain 0 as it is not in the dataset).",
   "threshold": 0.8,
+  "categories": {
+    "high": 27,
+    "slight": 12,
+    "none": 11
+  },
   "samples": [
     {
       "id": "sample_01",
@@ -13,7 +18,16 @@
         "vv": "sample_01_vv.png",
         "vh": "sample_01_vh.png",
         "label": "sample_01_label.png"
-      }
+      },
+      "site_id": "bangladesh",
+      "date": "2017",
+      "split": "test (zero-shot)",
+      "previous_sample": null,
+      "previous_true_pct": null,
+      "days_since_previous": null,
+      "true_risk_score": 0.0,
+      "true_risk_level": "normal",
+      "category": "none"
     },
     {
       "id": "sample_02",
@@ -26,7 +40,16 @@
         "vv": "sample_02_vv.png",
         "vh": "sample_02_vh.png",
         "label": "sample_02_label.png"
-      }
+      },
+      "site_id": "bangladesh",
+      "date": "2017",
+      "split": "test (zero-shot)",
+      "previous_sample": null,
+      "previous_true_pct": null,
+      "days_since_previous": null,
+      "true_risk_score": 0.0,
+      "true_risk_level": "normal",
+      "category": "none"
     },
     {
       "id": "sample_03",
@@ -39,7 +62,16 @@
         "vv": "sample_03_vv.png",
         "vh": "sample_03_vh.png",
         "label": "sample_03_label.png"
-      }
+      },
+      "site_id": "bangladesh",
+      "date": "2017",
+      "split": "test (zero-shot)",
+      "previous_sample": null,
+      "previous_true_pct": null,
+      "days_since_previous": null,
+      "true_risk_score": 0.0,
+      "true_risk_level": "normal",
+      "category": "none"
     },
     {
       "id": "sample_04",
@@ -52,7 +84,16 @@
         "vv": "sample_04_vv.png",
         "vh": "sample_04_vh.png",
         "label": "sample_04_label.png"
-      }
+      },
+      "site_id": "bangladesh",
+      "date": "2017",
+      "split": "test (zero-shot)",
+      "previous_sample": null,
+      "previous_true_pct": null,
+      "days_since_previous": null,
+      "true_risk_score": 0.0,
+      "true_risk_level": "normal",
+      "category": "none"
     },
     {
       "id": "sample_05",
@@ -65,7 +106,16 @@
         "vv": "sample_05_vv.png",
         "vh": "sample_05_vh.png",
         "label": "sample_05_label.png"
-      }
+      },
+      "site_id": "bangladesh",
+      "date": "2017",
+      "split": "test (zero-shot)",
+      "previous_sample": null,
+      "previous_true_pct": null,
+      "days_since_previous": null,
+      "true_risk_score": 14.4,
+      "true_risk_level": "normal",
+      "category": "slight"
     },
     {
       "id": "sample_06",
@@ -78,7 +128,16 @@
         "vv": "sample_06_vv.png",
         "vh": "sample_06_vh.png",
         "label": "sample_06_label.png"
-      }
+      },
+      "site_id": "bangladesh",
+      "date": "2017",
+      "split": "test (zero-shot)",
+      "previous_sample": null,
+      "previous_true_pct": null,
+      "days_since_previous": null,
+      "true_risk_score": 50.9,
+      "true_risk_level": "watch",
+      "category": "slight"
     },
     {
       "id": "sample_07",
@@ -91,7 +150,16 @@
         "vv": "sample_07_vv.png",
         "vh": "sample_07_vh.png",
         "label": "sample_07_label.png"
-      }
+      },
+      "site_id": "bangladesh",
+      "date": "2017",
+      "split": "test (zero-shot)",
+      "previous_sample": null,
+      "previous_true_pct": null,
+      "days_since_previous": null,
+      "true_risk_score": 60.0,
+      "true_risk_level": "warning",
+      "category": "high"
     },
     {
       "id": "sample_08",
@@ -104,7 +172,16 @@
         "vv": "sample_08_vv.png",
         "vh": "sample_08_vh.png",
         "label": "sample_08_label.png"
-      }
+      },
+      "site_id": "bangladesh",
+      "date": "2017",
+      "split": "test (zero-shot)",
+      "previous_sample": null,
+      "previous_true_pct": null,
+      "days_since_previous": null,
+      "true_risk_score": 60.0,
+      "true_risk_level": "warning",
+      "category": "high"
     },
     {
       "id": "sample_09",
@@ -117,7 +194,16 @@
         "vv": "sample_09_vv.png",
         "vh": "sample_09_vh.png",
         "label": "sample_09_label.png"
-      }
+      },
+      "site_id": "bangladesh",
+      "date": "2017",
+      "split": "test (zero-shot)",
+      "previous_sample": null,
+      "previous_true_pct": null,
+      "days_since_previous": null,
+      "true_risk_score": 60.0,
+      "true_risk_level": "warning",
+      "category": "high"
     },
     {
       "id": "sample_10",
@@ -130,7 +216,16 @@
         "vv": "sample_10_vv.png",
         "vh": "sample_10_vh.png",
         "label": "sample_10_label.png"
-      }
+      },
+      "site_id": "bangladesh",
+      "date": "2017",
+      "split": "test (zero-shot)",
+      "previous_sample": null,
+      "previous_true_pct": null,
+      "days_since_previous": null,
+      "true_risk_score": 60.0,
+      "true_risk_level": "warning",
+      "category": "high"
     },
     {
       "id": "sample_11",
@@ -143,7 +238,16 @@
         "vv": "sample_11_vv.png",
         "vh": "sample_11_vh.png",
         "label": "sample_11_label.png"
-      }
+      },
+      "site_id": "bangladesh",
+      "date": "2017",
+      "split": "test (zero-shot)",
+      "previous_sample": null,
+      "previous_true_pct": null,
+      "days_since_previous": null,
+      "true_risk_score": 60.0,
+      "true_risk_level": "warning",
+      "category": "high"
     },
     {
       "id": "sample_12",
@@ -156,7 +260,16 @@
         "vv": "sample_12_vv.png",
         "vh": "sample_12_vh.png",
         "label": "sample_12_label.png"
-      }
+      },
+      "site_id": "bangladesh",
+      "date": "2017",
+      "split": "test (zero-shot)",
+      "previous_sample": null,
+      "previous_true_pct": null,
+      "days_since_previous": null,
+      "true_risk_score": 60.0,
+      "true_risk_level": "warning",
+      "category": "high"
     },
     {
       "id": "sample_13",
@@ -169,7 +282,16 @@
         "vv": "sample_13_vv.png",
         "vh": "sample_13_vh.png",
         "label": "sample_13_label.png"
-      }
+      },
+      "site_id": "bangladesh",
+      "date": "2017",
+      "split": "test (zero-shot)",
+      "previous_sample": null,
+      "previous_true_pct": null,
+      "days_since_previous": null,
+      "true_risk_score": 60.0,
+      "true_risk_level": "warning",
+      "category": "high"
     },
     {
       "id": "sample_14",
@@ -182,7 +304,16 @@
         "vv": "sample_14_vv.png",
         "vh": "sample_14_vh.png",
         "label": "sample_14_label.png"
-      }
+      },
+      "site_id": "bangladesh",
+      "date": "2017",
+      "split": "test (zero-shot)",
+      "previous_sample": null,
+      "previous_true_pct": null,
+      "days_since_previous": null,
+      "true_risk_score": 60.0,
+      "true_risk_level": "warning",
+      "category": "high"
     },
     {
       "id": "sample_15",
@@ -195,7 +326,16 @@
         "vv": "sample_15_vv.png",
         "vh": "sample_15_vh.png",
         "label": "sample_15_label.png"
-      }
+      },
+      "site_id": "bangladesh",
+      "date": "2017",
+      "split": "test (zero-shot)",
+      "previous_sample": null,
+      "previous_true_pct": null,
+      "days_since_previous": null,
+      "true_risk_score": 60.0,
+      "true_risk_level": "warning",
+      "category": "high"
     },
     {
       "id": "sample_16",
@@ -208,7 +348,16 @@
         "vv": "sample_16_vv.png",
         "vh": "sample_16_vh.png",
         "label": "sample_16_label.png"
-      }
+      },
+      "site_id": "bangladesh",
+      "date": "2017",
+      "split": "test (zero-shot)",
+      "previous_sample": null,
+      "previous_true_pct": null,
+      "days_since_previous": null,
+      "true_risk_score": 60.0,
+      "true_risk_level": "warning",
+      "category": "high"
     },
     {
       "id": "sample_17",
@@ -221,7 +370,16 @@
         "vv": "sample_17_vv.png",
         "vh": "sample_17_vh.png",
         "label": "sample_17_label.png"
-      }
+      },
+      "site_id": "bangladesh",
+      "date": "2017",
+      "split": "test (zero-shot)",
+      "previous_sample": null,
+      "previous_true_pct": null,
+      "days_since_previous": null,
+      "true_risk_score": 60.0,
+      "true_risk_level": "warning",
+      "category": "high"
     },
     {
       "id": "sample_18",
@@ -234,7 +392,16 @@
         "vv": "sample_18_vv.png",
         "vh": "sample_18_vh.png",
         "label": "sample_18_label.png"
-      }
+      },
+      "site_id": "bangladesh",
+      "date": "2017",
+      "split": "test (zero-shot)",
+      "previous_sample": null,
+      "previous_true_pct": null,
+      "days_since_previous": null,
+      "true_risk_score": 60.0,
+      "true_risk_level": "warning",
+      "category": "high"
     },
     {
       "id": "sample_19",
@@ -247,7 +414,16 @@
         "vv": "sample_19_vv.png",
         "vh": "sample_19_vh.png",
         "label": "sample_19_label.png"
-      }
+      },
+      "site_id": "bangladesh",
+      "date": "2017",
+      "split": "test (zero-shot)",
+      "previous_sample": null,
+      "previous_true_pct": null,
+      "days_since_previous": null,
+      "true_risk_score": 60.0,
+      "true_risk_level": "warning",
+      "category": "high"
     },
     {
       "id": "sample_20",
@@ -260,6 +436,713 @@
         "vv": "sample_20_vv.png",
         "vh": "sample_20_vh.png",
         "label": "sample_20_label.png"
+      },
+      "site_id": "bangladesh",
+      "date": "2017",
+      "split": "test (zero-shot)",
+      "previous_sample": null,
+      "previous_true_pct": null,
+      "days_since_previous": null,
+      "true_risk_score": 60.0,
+      "true_risk_level": "warning",
+      "category": "high"
+    },
+    {
+      "id": "sample_21",
+      "source": "florence_20180919t231350_x-7_y-2",
+      "pair_role": "before",
+      "region": "Hurricane Florence, USA (validation region, never trained on)",
+      "site_id": "florence",
+      "date": "2018-09-19",
+      "split": "validation",
+      "true_water_pct": 13.57,
+      "offline_pred_water_pct": 8.96,
+      "previous_sample": null,
+      "previous_true_pct": null,
+      "days_since_previous": null,
+      "true_risk_score": 33.7,
+      "true_risk_level": "watch",
+      "category": "slight",
+      "files": {
+        "sar": "sample_21_sar.png",
+        "vv": "sample_21_vv.png",
+        "vh": "sample_21_vh.png",
+        "label": "sample_21_label.png"
+      },
+      "next_sample": "sample_22"
+    },
+    {
+      "id": "sample_22",
+      "source": "florence_20181001t231350_x-7_y-2",
+      "pair_role": "after",
+      "region": "Hurricane Florence, USA (validation region, never trained on)",
+      "site_id": "florence",
+      "date": "2018-10-01",
+      "split": "validation",
+      "true_water_pct": 16.54,
+      "offline_pred_water_pct": 2.87,
+      "previous_sample": "sample_21",
+      "previous_true_pct": 13.57,
+      "days_since_previous": 12,
+      "true_risk_score": 55.9,
+      "true_risk_level": "warning",
+      "category": "high",
+      "files": {
+        "sar": "sample_22_sar.png",
+        "vv": "sample_22_vv.png",
+        "vh": "sample_22_vh.png",
+        "label": "sample_22_label.png"
+      }
+    },
+    {
+      "id": "sample_23",
+      "source": "florence_20180919t231350_x-5_y-26",
+      "pair_role": "before",
+      "region": "Hurricane Florence, USA (validation region, never trained on)",
+      "site_id": "florence",
+      "date": "2018-09-19",
+      "split": "validation",
+      "true_water_pct": 17.51,
+      "offline_pred_water_pct": 8.83,
+      "previous_sample": null,
+      "previous_true_pct": null,
+      "days_since_previous": null,
+      "true_risk_score": 46.8,
+      "true_risk_level": "watch",
+      "category": "slight",
+      "files": {
+        "sar": "sample_23_sar.png",
+        "vv": "sample_23_vv.png",
+        "vh": "sample_23_vh.png",
+        "label": "sample_23_label.png"
+      },
+      "next_sample": "sample_24"
+    },
+    {
+      "id": "sample_24",
+      "source": "florence_20181001t231350_x-5_y-26",
+      "pair_role": "after",
+      "region": "Hurricane Florence, USA (validation region, never trained on)",
+      "site_id": "florence",
+      "date": "2018-10-01",
+      "split": "validation",
+      "true_water_pct": 18.61,
+      "offline_pred_water_pct": 0.58,
+      "previous_sample": "sample_23",
+      "previous_true_pct": 17.51,
+      "days_since_previous": 12,
+      "true_risk_score": 55.0,
+      "true_risk_level": "warning",
+      "category": "high",
+      "files": {
+        "sar": "sample_24_sar.png",
+        "vv": "sample_24_vv.png",
+        "vh": "sample_24_vh.png",
+        "label": "sample_24_label.png"
+      }
+    },
+    {
+      "id": "sample_25",
+      "source": "florence_20180919t231350_x-11_y-28",
+      "pair_role": "before",
+      "region": "Hurricane Florence, USA (validation region, never trained on)",
+      "site_id": "florence",
+      "date": "2018-09-19",
+      "split": "validation",
+      "true_water_pct": 18.43,
+      "offline_pred_water_pct": 3.98,
+      "previous_sample": null,
+      "previous_true_pct": null,
+      "days_since_previous": null,
+      "true_risk_score": 49.8,
+      "true_risk_level": "watch",
+      "category": "slight",
+      "files": {
+        "sar": "sample_25_sar.png",
+        "vv": "sample_25_vv.png",
+        "vh": "sample_25_vh.png",
+        "label": "sample_25_label.png"
+      },
+      "next_sample": "sample_26"
+    },
+    {
+      "id": "sample_26",
+      "source": "florence_20181001t231350_x-11_y-28",
+      "pair_role": "after",
+      "region": "Hurricane Florence, USA (validation region, never trained on)",
+      "site_id": "florence",
+      "date": "2018-10-01",
+      "split": "validation",
+      "true_water_pct": 19.2,
+      "offline_pred_water_pct": 3.91,
+      "previous_sample": "sample_25",
+      "previous_true_pct": 18.43,
+      "days_since_previous": 12,
+      "true_risk_score": 55.6,
+      "true_risk_level": "warning",
+      "category": "high",
+      "files": {
+        "sar": "sample_26_sar.png",
+        "vv": "sample_26_vv.png",
+        "vh": "sample_26_vh.png",
+        "label": "sample_26_label.png"
+      }
+    },
+    {
+      "id": "sample_27",
+      "source": "florence_20180919t231350_x-8_y-2",
+      "pair_role": "before",
+      "region": "Hurricane Florence, USA (validation region, never trained on)",
+      "site_id": "florence",
+      "date": "2018-09-19",
+      "split": "validation",
+      "true_water_pct": 23.93,
+      "offline_pred_water_pct": 10.42,
+      "previous_sample": null,
+      "previous_true_pct": null,
+      "days_since_previous": null,
+      "true_risk_score": 60.0,
+      "true_risk_level": "warning",
+      "category": "high",
+      "files": {
+        "sar": "sample_27_sar.png",
+        "vv": "sample_27_vv.png",
+        "vh": "sample_27_vh.png",
+        "label": "sample_27_label.png"
+      },
+      "next_sample": "sample_28"
+    },
+    {
+      "id": "sample_28",
+      "source": "florence_20181001t231350_x-8_y-2",
+      "pair_role": "after",
+      "region": "Hurricane Florence, USA (validation region, never trained on)",
+      "site_id": "florence",
+      "date": "2018-10-01",
+      "split": "validation",
+      "true_water_pct": 27.31,
+      "offline_pred_water_pct": 0.74,
+      "previous_sample": "sample_27",
+      "previous_true_pct": 23.93,
+      "days_since_previous": 12,
+      "true_risk_score": 74.1,
+      "true_risk_level": "warning",
+      "category": "high",
+      "files": {
+        "sar": "sample_28_sar.png",
+        "vv": "sample_28_vv.png",
+        "vh": "sample_28_vh.png",
+        "label": "sample_28_label.png"
+      }
+    },
+    {
+      "id": "sample_29",
+      "source": "florence_20180522t231344_x-16_y-21",
+      "pair_role": "before",
+      "region": "Hurricane Florence, USA (validation region, never trained on)",
+      "site_id": "florence",
+      "date": "2018-05-22",
+      "split": "validation",
+      "true_water_pct": 43.01,
+      "offline_pred_water_pct": 33.76,
+      "previous_sample": null,
+      "previous_true_pct": null,
+      "days_since_previous": null,
+      "true_risk_score": 60.0,
+      "true_risk_level": "warning",
+      "category": "high",
+      "files": {
+        "sar": "sample_29_sar.png",
+        "vv": "sample_29_vv.png",
+        "vh": "sample_29_vh.png",
+        "label": "sample_29_label.png"
+      },
+      "next_sample": "sample_30"
+    },
+    {
+      "id": "sample_30",
+      "source": "florence_20180603t231344_x-16_y-21",
+      "pair_role": "after",
+      "region": "Hurricane Florence, USA (validation region, never trained on)",
+      "site_id": "florence",
+      "date": "2018-06-03",
+      "split": "validation",
+      "true_water_pct": 44.19,
+      "offline_pred_water_pct": 35.16,
+      "previous_sample": "sample_29",
+      "previous_true_pct": 43.01,
+      "days_since_previous": 12,
+      "true_risk_score": 64.9,
+      "true_risk_level": "warning",
+      "category": "high",
+      "files": {
+        "sar": "sample_30_sar.png",
+        "vv": "sample_30_vv.png",
+        "vh": "sample_30_vh.png",
+        "label": "sample_30_label.png"
+      }
+    },
+    {
+      "id": "sample_31",
+      "source": "florence_20180721t231347_x-22_y-11",
+      "pair_role": "before",
+      "region": "Hurricane Florence, USA (validation region, never trained on)",
+      "site_id": "florence",
+      "date": "2018-07-21",
+      "split": "validation",
+      "true_water_pct": 66.43,
+      "offline_pred_water_pct": 58.11,
+      "previous_sample": null,
+      "previous_true_pct": null,
+      "days_since_previous": null,
+      "true_risk_score": 60.0,
+      "true_risk_level": "warning",
+      "category": "high",
+      "files": {
+        "sar": "sample_31_sar.png",
+        "vv": "sample_31_vv.png",
+        "vh": "sample_31_vh.png",
+        "label": "sample_31_label.png"
+      },
+      "next_sample": "sample_32"
+    },
+    {
+      "id": "sample_32",
+      "source": "florence_20180802t231348_x-22_y-11",
+      "pair_role": "after",
+      "region": "Hurricane Florence, USA (validation region, never trained on)",
+      "site_id": "florence",
+      "date": "2018-08-02",
+      "split": "validation",
+      "true_water_pct": 67.57,
+      "offline_pred_water_pct": 59.03,
+      "previous_sample": "sample_31",
+      "previous_true_pct": 66.43,
+      "days_since_previous": 12,
+      "true_risk_score": 64.8,
+      "true_risk_level": "warning",
+      "category": "high",
+      "files": {
+        "sar": "sample_32_sar.png",
+        "vv": "sample_32_vv.png",
+        "vh": "sample_32_vh.png",
+        "label": "sample_32_label.png"
+      }
+    },
+    {
+      "id": "sample_33",
+      "source": "florence_20180522t231344_x-17_y-17",
+      "pair_role": "before",
+      "region": "Hurricane Florence, USA (validation region, never trained on)",
+      "site_id": "florence",
+      "date": "2018-05-22",
+      "split": "validation",
+      "true_water_pct": 42.42,
+      "offline_pred_water_pct": 35.25,
+      "previous_sample": null,
+      "previous_true_pct": null,
+      "days_since_previous": null,
+      "true_risk_score": 60.0,
+      "true_risk_level": "warning",
+      "category": "high",
+      "files": {
+        "sar": "sample_33_sar.png",
+        "vv": "sample_33_vv.png",
+        "vh": "sample_33_vh.png",
+        "label": "sample_33_label.png"
+      },
+      "next_sample": "sample_34"
+    },
+    {
+      "id": "sample_34",
+      "source": "florence_20180603t231344_x-17_y-17",
+      "pair_role": "after",
+      "region": "Hurricane Florence, USA (validation region, never trained on)",
+      "site_id": "florence",
+      "date": "2018-06-03",
+      "split": "validation",
+      "true_water_pct": 43.53,
+      "offline_pred_water_pct": 36.01,
+      "previous_sample": "sample_33",
+      "previous_true_pct": 42.42,
+      "days_since_previous": 12,
+      "true_risk_score": 64.6,
+      "true_risk_level": "warning",
+      "category": "high",
+      "files": {
+        "sar": "sample_34_sar.png",
+        "vv": "sample_34_vv.png",
+        "vh": "sample_34_vh.png",
+        "label": "sample_34_label.png"
+      }
+    },
+    {
+      "id": "sample_35",
+      "source": "florence_20180522t231344_x-16_y-25",
+      "pair_role": "before",
+      "region": "Hurricane Florence, USA (validation region, never trained on)",
+      "site_id": "florence",
+      "date": "2018-05-22",
+      "split": "validation",
+      "true_water_pct": 60.82,
+      "offline_pred_water_pct": 44.7,
+      "previous_sample": null,
+      "previous_true_pct": null,
+      "days_since_previous": null,
+      "true_risk_score": 60.0,
+      "true_risk_level": "warning",
+      "category": "high",
+      "files": {
+        "sar": "sample_35_sar.png",
+        "vv": "sample_35_vv.png",
+        "vh": "sample_35_vh.png",
+        "label": "sample_35_label.png"
+      },
+      "next_sample": "sample_36"
+    },
+    {
+      "id": "sample_36",
+      "source": "florence_20180603t231344_x-16_y-25",
+      "pair_role": "after",
+      "region": "Hurricane Florence, USA (validation region, never trained on)",
+      "site_id": "florence",
+      "date": "2018-06-03",
+      "split": "validation",
+      "true_water_pct": 61.86,
+      "offline_pred_water_pct": 45.9,
+      "previous_sample": "sample_35",
+      "previous_true_pct": 60.82,
+      "days_since_previous": 12,
+      "true_risk_score": 64.4,
+      "true_risk_level": "warning",
+      "category": "high",
+      "files": {
+        "sar": "sample_36_sar.png",
+        "vv": "sample_36_vv.png",
+        "vh": "sample_36_vh.png",
+        "label": "sample_36_label.png"
+      }
+    },
+    {
+      "id": "sample_37",
+      "source": "florence_20180615t231345_x-10_y-25",
+      "pair_role": null,
+      "region": "Hurricane Florence, USA (validation region, never trained on)",
+      "site_id": "florence",
+      "date": "2018-06-15",
+      "split": "validation",
+      "true_water_pct": 6.99,
+      "offline_pred_water_pct": 1.43,
+      "previous_sample": null,
+      "previous_true_pct": 6.94,
+      "days_since_previous": 12,
+      "true_risk_score": 12.1,
+      "true_risk_level": "normal",
+      "category": "slight",
+      "files": {
+        "sar": "sample_37_sar.png",
+        "vv": "sample_37_vv.png",
+        "vh": "sample_37_vh.png",
+        "label": "sample_37_label.png"
+      }
+    },
+    {
+      "id": "sample_38",
+      "source": "florence_20180919t231350_x-9_y-21",
+      "pair_role": null,
+      "region": "Hurricane Florence, USA (validation region, never trained on)",
+      "site_id": "florence",
+      "date": "2018-09-19",
+      "split": "validation",
+      "true_water_pct": 7.83,
+      "offline_pred_water_pct": 5.73,
+      "previous_sample": null,
+      "previous_true_pct": 9.51,
+      "days_since_previous": 12,
+      "true_risk_score": 14.7,
+      "true_risk_level": "normal",
+      "category": "slight",
+      "files": {
+        "sar": "sample_38_sar.png",
+        "vv": "sample_38_vv.png",
+        "vh": "sample_38_vh.png",
+        "label": "sample_38_label.png"
+      }
+    },
+    {
+      "id": "sample_39",
+      "source": "florence_20181001t231350_x-9_y-3",
+      "pair_role": null,
+      "region": "Hurricane Florence, USA (validation region, never trained on)",
+      "site_id": "florence",
+      "date": "2018-10-01",
+      "split": "validation",
+      "true_water_pct": 8.64,
+      "offline_pred_water_pct": 1.08,
+      "previous_sample": null,
+      "previous_true_pct": 8.58,
+      "days_since_previous": 12,
+      "true_risk_score": 17.6,
+      "true_risk_level": "normal",
+      "category": "slight",
+      "files": {
+        "sar": "sample_39_sar.png",
+        "vv": "sample_39_vv.png",
+        "vh": "sample_39_vh.png",
+        "label": "sample_39_label.png"
+      }
+    },
+    {
+      "id": "sample_40",
+      "source": "florence_20180802t231348_x-19_y-12",
+      "pair_role": null,
+      "region": "Hurricane Florence, USA (validation region, never trained on)",
+      "site_id": "florence",
+      "date": "2018-08-02",
+      "split": "validation",
+      "true_water_pct": 9.72,
+      "offline_pred_water_pct": 2.34,
+      "previous_sample": null,
+      "previous_true_pct": 9.97,
+      "days_since_previous": 12,
+      "true_risk_score": 20.9,
+      "true_risk_level": "normal",
+      "category": "slight",
+      "files": {
+        "sar": "sample_40_sar.png",
+        "vv": "sample_40_vv.png",
+        "vh": "sample_40_vh.png",
+        "label": "sample_40_label.png"
+      }
+    },
+    {
+      "id": "sample_41",
+      "source": "florence_20180522t231344_x-9_y-2",
+      "pair_role": null,
+      "region": "Hurricane Florence, USA (validation region, never trained on)",
+      "site_id": "florence",
+      "date": "2018-05-22",
+      "split": "validation",
+      "true_water_pct": 10.76,
+      "offline_pred_water_pct": 0.64,
+      "previous_sample": null,
+      "previous_true_pct": 10.65,
+      "days_since_previous": 12,
+      "true_risk_score": 24.8,
+      "true_risk_level": "normal",
+      "category": "slight",
+      "files": {
+        "sar": "sample_41_sar.png",
+        "vv": "sample_41_vv.png",
+        "vh": "sample_41_vh.png",
+        "label": "sample_41_label.png"
+      }
+    },
+    {
+      "id": "sample_42",
+      "source": "florence_20180615t231345_x-21_y-10",
+      "pair_role": null,
+      "region": "Hurricane Florence, USA (validation region, never trained on)",
+      "site_id": "florence",
+      "date": "2018-06-15",
+      "split": "validation",
+      "true_water_pct": 12.07,
+      "offline_pred_water_pct": 2.65,
+      "previous_sample": null,
+      "previous_true_pct": 11.65,
+      "days_since_previous": 12,
+      "true_risk_score": 30.5,
+      "true_risk_level": "watch",
+      "category": "slight",
+      "files": {
+        "sar": "sample_42_sar.png",
+        "vv": "sample_42_vv.png",
+        "vh": "sample_42_vh.png",
+        "label": "sample_42_label.png"
+      }
+    },
+    {
+      "id": "sample_43",
+      "source": "florence_20180615t231345_x-21_y-11",
+      "pair_role": null,
+      "region": "Hurricane Florence, USA (validation region, never trained on)",
+      "site_id": "florence",
+      "date": "2018-06-15",
+      "split": "validation",
+      "true_water_pct": 16.89,
+      "offline_pred_water_pct": 3.69,
+      "previous_sample": null,
+      "previous_true_pct": 15.85,
+      "days_since_previous": 12,
+      "true_risk_score": 49.0,
+      "true_risk_level": "watch",
+      "category": "slight",
+      "files": {
+        "sar": "sample_43_sar.png",
+        "vv": "sample_43_vv.png",
+        "vh": "sample_43_vh.png",
+        "label": "sample_43_label.png"
+      }
+    },
+    {
+      "id": "sample_44",
+      "source": "florence_20180919t231350_x-21_y-9",
+      "pair_role": null,
+      "region": "Hurricane Florence, USA (validation region, never trained on)",
+      "site_id": "florence",
+      "date": "2018-09-19",
+      "split": "validation",
+      "true_water_pct": 0.42,
+      "offline_pred_water_pct": 0.18,
+      "previous_sample": null,
+      "previous_true_pct": 0.4,
+      "days_since_previous": 12,
+      "true_risk_score": 0.1,
+      "true_risk_level": "normal",
+      "category": "none",
+      "files": {
+        "sar": "sample_44_sar.png",
+        "vv": "sample_44_vv.png",
+        "vh": "sample_44_vh.png",
+        "label": "sample_44_label.png"
+      }
+    },
+    {
+      "id": "sample_45",
+      "source": "florence_20181001t231350_x-14_y-7",
+      "pair_role": null,
+      "region": "Hurricane Florence, USA (validation region, never trained on)",
+      "site_id": "florence",
+      "date": "2018-10-01",
+      "split": "validation",
+      "true_water_pct": 0.0,
+      "offline_pred_water_pct": 0.0,
+      "previous_sample": null,
+      "previous_true_pct": 0.0,
+      "days_since_previous": 12,
+      "true_risk_score": 0.0,
+      "true_risk_level": "normal",
+      "category": "none",
+      "files": {
+        "sar": "sample_45_sar.png",
+        "vv": "sample_45_vv.png",
+        "vh": "sample_45_vh.png",
+        "label": "sample_45_label.png"
+      }
+    },
+    {
+      "id": "sample_46",
+      "source": "florence_20180802t231348_x-7_y-21",
+      "pair_role": null,
+      "region": "Hurricane Florence, USA (validation region, never trained on)",
+      "site_id": "florence",
+      "date": "2018-08-02",
+      "split": "validation",
+      "true_water_pct": 0.64,
+      "offline_pred_water_pct": 0.46,
+      "previous_sample": null,
+      "previous_true_pct": 0.58,
+      "days_since_previous": 12,
+      "true_risk_score": 0.2,
+      "true_risk_level": "normal",
+      "category": "none",
+      "files": {
+        "sar": "sample_46_sar.png",
+        "vv": "sample_46_vv.png",
+        "vh": "sample_46_vh.png",
+        "label": "sample_46_label.png"
+      }
+    },
+    {
+      "id": "sample_47",
+      "source": "florence_20180802t231348_x-11_y-13",
+      "pair_role": null,
+      "region": "Hurricane Florence, USA (validation region, never trained on)",
+      "site_id": "florence",
+      "date": "2018-08-02",
+      "split": "validation",
+      "true_water_pct": 0.0,
+      "offline_pred_water_pct": 0.0,
+      "previous_sample": null,
+      "previous_true_pct": 0.0,
+      "days_since_previous": 12,
+      "true_risk_score": 0.0,
+      "true_risk_level": "normal",
+      "category": "none",
+      "files": {
+        "sar": "sample_47_sar.png",
+        "vv": "sample_47_vv.png",
+        "vh": "sample_47_vh.png",
+        "label": "sample_47_label.png"
+      }
+    },
+    {
+      "id": "sample_48",
+      "source": "florence_20180919t231350_x-7_y-9",
+      "pair_role": null,
+      "region": "Hurricane Florence, USA (validation region, never trained on)",
+      "site_id": "florence",
+      "date": "2018-09-19",
+      "split": "validation",
+      "true_water_pct": 0.98,
+      "offline_pred_water_pct": 0.99,
+      "previous_sample": null,
+      "previous_true_pct": 1.05,
+      "days_since_previous": 12,
+      "true_risk_score": 0.0,
+      "true_risk_level": "normal",
+      "category": "none",
+      "files": {
+        "sar": "sample_48_sar.png",
+        "vv": "sample_48_vv.png",
+        "vh": "sample_48_vh.png",
+        "label": "sample_48_label.png"
+      }
+    },
+    {
+      "id": "sample_49",
+      "source": "florence_20181001t231350_x-4_y-32",
+      "pair_role": null,
+      "region": "Hurricane Florence, USA (validation region, never trained on)",
+      "site_id": "florence",
+      "date": "2018-10-01",
+      "split": "validation",
+      "true_water_pct": 0.0,
+      "offline_pred_water_pct": 0.2,
+      "previous_sample": null,
+      "previous_true_pct": 0.0,
+      "days_since_previous": 12,
+      "true_risk_score": 0.0,
+      "true_risk_level": "normal",
+      "category": "none",
+      "files": {
+        "sar": "sample_49_sar.png",
+        "vv": "sample_49_vv.png",
+        "vh": "sample_49_vh.png",
+        "label": "sample_49_label.png"
+      }
+    },
+    {
+      "id": "sample_50",
+      "source": "florence_20180802t231348_x-17_y-5",
+      "pair_role": null,
+      "region": "Hurricane Florence, USA (validation region, never trained on)",
+      "site_id": "florence",
+      "date": "2018-08-02",
+      "split": "validation",
+      "true_water_pct": 0.0,
+      "offline_pred_water_pct": 0.12,
+      "previous_sample": null,
+      "previous_true_pct": 0.0,
+      "days_since_previous": 12,
+      "true_risk_score": 0.0,
+      "true_risk_level": "normal",
+      "category": "none",
+      "files": {
+        "sar": "sample_50_sar.png",
+        "vv": "sample_50_vv.png",
+        "vh": "sample_50_vh.png",
+        "label": "sample_50_label.png"
       }
     }
   ]

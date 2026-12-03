@@ -33,7 +33,8 @@ Run it from **https://smart-river-eye.vercel.app** in Chrome, full-screen (F11),
 
 1. **/** (40 s): "This is the Indus basin right now: real satellite imagery, and each dot is a live GloFAS river station." Point at the **LIVE** chip cycling through stations. Scroll to **What you can do here**: every screen is labelled LIVE, AI, SIMULATED or REPLAY. Invite the panel to **scan the QR code** and follow along on their phones.
 2. **/monitor** (90 s): read out the **Live insights** card (relative flow, flood headroom, 24 h change, rain, 7-day outlook). Show the station cards (sparkline, trend, headroom bar) and the **What this means** paragraph. Then switch to **Replay: 2022 Pakistan mega-flood**: Kotri turns DANGER. Click Kotri, then **Generate official flood bulletin** (English + Urdu, print to PDF).
-3. **/analyze** (75 s): click held-out sample **#06** (open water: 16.6 % predicted vs 16.5 % truth). Press **Run live benchmark** and read the amber note honestly: flooded paddy is not radar-dark.
+3. **/analyze** (75 s): click held-out sample **#06** (open water: 16.6 % predicted vs 16.5 % truth). Then click the **12-day pairs** filter and open **#21 → #22**: the same place 12 days apart, escalating from WATCH to WARNING (expert label). Press **Run live benchmark** over all 50 and read the amber note honestly: flooded paddy is not radar-dark.
+   If a reviewer asks to see the backend, open **/system** (nav: *Code & DB*): GitHub links to every backend file and a live database browser.
 4. **/simulate** (60 s): tick **Speak new alerts aloud**, choose Cloudburst, then Run. The river gauge rises, thresholds trip, and the voice alert plays. Press the Urdu voice button on an alert.
 5. **Assistant** (30 s): "Why CNN and not RNN?" then "Indus risk now".
 6. **/evidence** (30 s): model card, honest verdict vs baseline, train→test gap, limitations.
@@ -83,7 +84,7 @@ labels share the stem without the suffix. Pixels: uint8 RGB-grey; label >0 = pos
 11. Zip lightunet_v2.onnx + metrics_v2.json + history_v2.json to Drive: smart_river_eye/model_v2_gpu.zip.
 ```
 
-To swap it in: copy the three files into `frontend/public/models/` and redeploy. The 20 samples stay valid because they are Bangladesh chips.
+To swap it in: copy the three files into `frontend/public/models/` and redeploy. The 50 samples stay valid (Bangladesh test chips and Florence validation chips are not training data).
 
 ## 7. Antigravity master prompt (safe, scoped polish only)
 

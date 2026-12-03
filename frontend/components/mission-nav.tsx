@@ -14,6 +14,7 @@ const NAV_LINKS = [
   { href: "/alerts", label: "Alerts" },
   { href: "/evidence", label: "Evidence" },
   { href: "/about", label: "About" },
+  { href: "/system", label: "Code & DB" },
 ];
 
 export function MissionNav() {

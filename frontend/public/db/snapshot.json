@@ -1,0 +1,3092 @@
+{
+ "generated_at": "2026-12-03T04:32:54+00:00",
+ "databases": [
+  {
+   "file": "sre_snapshot.db",
+   "source": "backend/sre.db",
+   "description": "Main database (regions, scenes, forecasts, subscribers, alerts)",
+   "size_kb": 132.0,
+   "tables": [
+    {
+     "name": "alert_deliveries",
+     "columns": [
+      {
+       "name": "id",
+       "type": "INTEGER",
+       "pk": true
+      },
+      {
+       "name": "alert_id",
+       "type": "INTEGER",
+       "pk": false
+      },
+      {
+       "name": "subscriber_id",
+       "type": "INTEGER",
+       "pk": false
+      },
+      {
+       "name": "channel",
+       "type": "VARCHAR(32)",
+       "pk": false
+      },
+      {
+       "name": "status",
+       "type": "VARCHAR(16)",
+       "pk": false
+      },
+      {
+       "name": "provider_message_id",
+       "type": "VARCHAR(128)",
+       "pk": false
+      },
+      {
+       "name": "error_text",
+       "type": "TEXT",
+       "pk": false
+      },
+      {
+       "name": "created_at",
+       "type": "DATETIME",
+       "pk": false
+      },
+      {
+       "name": "updated_at",
+       "type": "DATETIME",
+       "pk": false
+      }
+     ],
+     "count": 8,
+     "rows": [
+      {
+       "id": 1,
+       "alert_id": 1,
+       "subscriber_id": 0,
+       "channel": "log_preview",
+       "status": "accepted",
+       "provider_message_id": "no-subscribers-log-preview",
+       "error_text": "No active subscribers matched; on-screen preview recorded",
+       "created_at": "2026-11-30 22:25:06.664026",
+       "updated_at": "2026-11-30 22:25:06.671159"
+      },
+      {
+       "id": 2,
+       "alert_id": 2,
+       "subscriber_id": 0,
+       "channel": "log_preview",
+       "status": "accepted",
+       "provider_message_id": "no-subscribers-log-preview",
+       "error_text": "No active subscribers matched; on-screen preview recorded",
+       "created_at": "2026-11-30 22:32:08.231547",
+       "updated_at": "2026-11-30 22:32:08.232081"
+      },
+      {
+       "id": 3,
+       "alert_id": 3,
+       "subscriber_id": 0,
+       "channel": "log_preview",
+       "status": "accepted",
+       "provider_message_id": "no-subscribers-log-preview",
+       "error_text": "No active subscribers matched; on-screen preview recorded",
+       "created_at": "2026-11-30 22:32:54.452008",
+       "updated_at": "2026-11-30 22:32:54.453521"
+      },
+      {
+       "id": 4,
+       "alert_id": 4,
+       "subscriber_id": 0,
+       "channel": "log_preview",
+       "status": "accepted",
+       "provider_message_id": "no-subscribers-log-preview",
+       "error_text": "No active subscribers matched; on-screen preview recorded",
+       "created_at": "2026-11-30 22:33:31.056804",
+       "updated_at": "2026-11-30 22:33:31.057332"
+      },
+      {
+       "id": 5,
+       "alert_id": 5,
+       "subscriber_id": 0,
+       "channel": "log_preview",
+       "status": "accepted",
+       "provider_message_id": "no-subscribers-log-preview",
+       "error_text": "No active subscribers matched; on-screen preview recorded",
+       "created_at": "2026-11-30 22:34:04.204140",
+       "updated_at": "2026-11-30 22:34:04.204140"
+      },
+      {
+       "id": 6,
+       "alert_id": 6,
+       "subscriber_id": 0,
+       "channel": "meta_whatsapp",
+       "status": "failed",
+       "provider_message_id": null,
+       "error_text": "Meta WhatsApp credentials absent (WHATSAPP_TOKEN / WHATSAPP_PHONE_NUMBER_ID not configured)",
+       "created_at": "2026-11-30 23:16:55.656186",
+       "updated_at": "2026-11-30 23:16:55.659488"
+      },
+      {
+       "id": 7,
+       "alert_id": 6,
+       "subscriber_id": 0,
+       "channel": "callmebot",
+       "status": "failed",
+       "provider_message_id": null,
+       "error_text": "CallMeBot API key absent (CALLMEBOT_API_KEY and subscriber callmebot_apikey not configured)",
+       "created_at": "2026-11-30 23:16:55.663023",
+       "updated_at": "2026-11-30 23:16:55.664024"
+      },
+      {
+       "id": 8,
+       "alert_id": 6,
+       "subscriber_id": 0,
+       "channel": "log_preview",
+       "status": "accepted",
+       "provider_message_id": "fallback-log-preview",
+       "error_text": "On-screen log preview generated after external providers failed",
+       "created_at": "2026-11-30 23:16:55.664024",
+       "updated_at": "2026-11-30 23:16:55.665025"
+      }
+     ]
+    },
+    {
+     "name": "alerts",
+     "columns": [
+      {
+       "name": "id",
+       "type": "INTEGER",
+       "pk": true
+      },
+      {
+       "name": "created_at",
+       "type": "DATETIME",
+       "pk": false
+      },
+      {
+       "name": "severity",
+       "type": "VARCHAR(32)",
+       "pk": false
+      },
+      {
+       "name": "message",
+       "type": "TEXT",
+       "pk": false
+      },
+      {
+       "name": "status",
+       "type": "VARCHAR(32)",
+       "pk": false
+      },
+      {
+       "name": "channel",
+       "type": "VARCHAR(32)",
+       "pk": false
+      },
+      {
+       "name": "delivery_status",
+       "type": "VARCHAR(32)",
+       "pk": false
+      },
+      {
+       "name": "recipient",
+       "type": "VARCHAR(255)",
+       "pk": false
+      },
+      {
+       "name": "resolved_at",
+       "type": "DATETIME",
+       "pk": false
+      }
+     ],
+     "count": 0,
+     "rows": []
+    },
+    {
+     "name": "export_meta",
+     "columns": [
+      {
+       "name": "key",
+       "type": "VARCHAR(64)",
+       "pk": true
+      },
+      {
+       "name": "value",
+       "type": "TEXT",
+       "pk": false
+      }
+     ],
+     "count": 3,
+     "rows": [
+      {
+       "key": "risk_config",
+       "value": "{\"version\": \"0.1\", \"weights\": {\"extent\": 0.6, \"trend\": 0.25, \"rain\": 0.15}, \"trend_scale_pct\": 6.0, \"rain_scale_mm\": 150.0, \"levels\": {\"watch\": 30.0, \"warnin..."
+      },
+      {
+       "key": "metrics",
+       "value": "{\"model\": \"flood_unet (MOCK METRICS)\", \"threshold\": 0.5, \"overall\": {\"iou\": 0.7012, \"f1\": 0.8243, \"precision\": 0.8411, \"recall\": 0.8082}, \"per_site\": {\"bangl..."
+      },
+      {
+       "key": "read_log",
+       "value": "{\"contract_version\": \"0.2\", \"generated_at\": \"20261***30T22:56:33Z\", \"generator\": \"scripts/make_mock_export.py\", \"mock\": true, \"source\": \"SYNTHETIC \\u2014 pro..."
+      }
+     ]
+    },
+    {
+     "name": "flood_events",
+     "columns": [
+      {
+       "name": "id",
+       "type": "INTEGER",
+       "pk": true
+      },
+      {
+       "name": "site_id",
+       "type": "VARCHAR(64)",
+       "pk": false
+      },
+      {
+       "name": "scene_id",
+       "type": "VARCHAR(128)",
+       "pk": false
+      },
+      {
+       "name": "geojson",
+       "type": "TEXT",
+       "pk": false
+      },
+      {
+       "name": "created_at",
+       "type": "DATETIME",
+       "pk": false
+      }
+     ],
+     "count": 0,
+     "rows": []
+    },
+    {
+     "name": "forecasts",
+     "columns": [
+      {
+       "name": "id",
+       "type": "INTEGER",
+       "pk": true
+      },
+      {
+       "name": "created_at",
+       "type": "DATETIME",
+       "pk": false
+      },
+      {
+       "name": "horizon_step",
+       "type": "INTEGER",
+       "pk": false
+      },
+      {
+       "name": "flood_extent_percentage",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "lower_bound",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "upper_bound",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "method",
+       "type": "VARCHAR(64)",
+       "pk": false
+      }
+     ],
+     "count": 0,
+     "rows": []
+    },
+    {
+     "name": "push_subscriptions",
+     "columns": [
+      {
+       "name": "id",
+       "type": "INTEGER",
+       "pk": true
+      },
+      {
+       "name": "endpoint",
+       "type": "TEXT",
+       "pk": false
+      },
+      {
+       "name": "p256dh",
+       "type": "TEXT",
+       "pk": false
+      },
+      {
+       "name": "auth",
+       "type": "TEXT",
+       "pk": false
+      },
+      {
+       "name": "created_at",
+       "type": "DATETIME",
+       "pk": false
+      }
+     ],
+     "count": 0,
+     "rows": []
+    },
+    {
+     "name": "readings",
+     "columns": [
+      {
+       "name": "id",
+       "type": "INTEGER",
+       "pk": true
+      },
+      {
+       "name": "timestamp",
+       "type": "DATETIME",
+       "pk": false
+      },
+      {
+       "name": "flood_extent_percentage",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "source_type",
+       "type": "VARCHAR(32)",
+       "pk": false
+      },
+      {
+       "name": "source_id",
+       "type": "VARCHAR(255)",
+       "pk": false
+      },
+      {
+       "name": "event_id",
+       "type": "VARCHAR(128)",
+       "pk": false
+      },
+      {
+       "name": "created_at",
+       "type": "DATETIME",
+       "pk": false
+      },
+      {
+       "name": "preview_path",
+       "type": "VARCHAR(512)",
+       "pk": false
+      }
+     ],
+     "count": 0,
+     "rows": []
+    },
+    {
+     "name": "regions",
+     "columns": [
+      {
+       "name": "id",
+       "type": "INTEGER",
+       "pk": true
+      },
+      {
+       "name": "site_id",
+       "type": "VARCHAR(64)",
+       "pk": false
+      },
+      {
+       "name": "name",
+       "type": "VARCHAR(160)",
+       "pk": false
+      },
+      {
+       "name": "country",
+       "type": "VARCHAR(80)",
+       "pk": false
+      },
+      {
+       "name": "west",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "south",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "east",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "north",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "centroid_lat",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "centroid_lon",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "n_scenes",
+       "type": "INTEGER",
+       "pk": false
+      },
+      {
+       "name": "baseline_pct",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "scale_pct",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "w_extent",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "w_trend",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "w_rain",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "trend_scale_pct",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "rain_scale_mm",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "watch",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "warning",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "danger",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "thresholds_edited",
+       "type": "BOOLEAN",
+       "pk": false
+      },
+      {
+       "name": "updated_at",
+       "type": "DATETIME",
+       "pk": false
+      }
+     ],
+     "count": 5,
+     "rows": [
+      {
+       "id": 1,
+       "site_id": "bangladesh",
+       "name": "Bangladesh (Sylhet basin)",
+       "country": "Bangladesh",
+       "west": 90.54,
+       "south": 23.54,
+       "east": 93.74,
+       "north": 27.01,
+       "centroid_lat": 25.275,
+       "centroid_lon": 92.14,
+       "n_scenes": 3,
+       "baseline_pct": 9.5371,
+       "scale_pct": 8.22,
+       "w_extent": 0.6,
+       "w_trend": 0.25,
+       "w_rain": 0.15,
+       "trend_scale_pct": 6.0,
+       "rain_scale_mm": 150.0,
+       "watch": 30.0,
+       "warning": 55.0,
+       "danger": 75.0,
+       "thresholds_edited": 0,
+       "updated_at": "2026-11-30 09:49:44.209898"
+      },
+      {
+       "id": 2,
+       "site_id": "florence",
+       "name": "Hurricane Florence, North Carolina",
+       "country": "United States",
+       "west": -79.5,
+       "south": 33.8,
+       "east": -77.0,
+       "north": 35.6,
+       "centroid_lat": 34.7,
+       "centroid_lon": -78.25,
+       "n_scenes": 10,
+       "baseline_pct": 3.4044,
+       "scale_pct": 18.0958,
+       "w_extent": 0.6,
+       "w_trend": 0.25,
+       "w_rain": 0.15,
+       "trend_scale_pct": 6.0,
+       "rain_scale_mm": 150.0,
+       "watch": 30.0,
+       "warning": 55.0,
+       "danger": 75.0,
+       "thresholds_edited": 0,
+       "updated_at": "2026-11-30 09:49:44.209898"
+      },
+      {
+       "id": 3,
+       "site_id": "nebraska",
+       "name": "Nebraska / Missouri River",
+       "country": "United States",
+       "west": -98.5,
+       "south": 40.6,
+       "east": -95.3,
+       "north": 42.5,
+       "centroid_lat": 41.55,
+       "centroid_lon": -96.9,
+       "n_scenes": 11,
+       "baseline_pct": 3.8676,
+       "scale_pct": 14.9772,
+       "w_extent": 0.6,
+       "w_trend": 0.25,
+       "w_rain": 0.15,
+       "trend_scale_pct": 6.0,
+       "rain_scale_mm": 150.0,
+       "watch": 30.0,
+       "warning": 55.0,
+       "danger": 75.0,
+       "thresholds_edited": 0,
+       "updated_at": "2026-11-30 09:49:44.209898"
+      },
+      {
+       "id": 4,
+       "site_id": "northal",
+       "name": "North Alabama",
+       "country": "United States",
+       "west": -88.31,
+       "south": 33.73,
+       "east": -85.19,
+       "north": 35.67,
+       "centroid_lat": 34.7,
+       "centroid_lon": -86.75,
+       "n_scenes": 15,
+       "baseline_pct": 3.4349,
+       "scale_pct": 18.0193,
+       "w_extent": 0.6,
+       "w_trend": 0.25,
+       "w_rain": 0.15,
+       "trend_scale_pct": 6.0,
+       "rain_scale_mm": 150.0,
+       "watch": 30.0,
+       "warning": 55.0,
+       "danger": 75.0,
+       "thresholds_edited": 0,
+       "updated_at": "2026-11-30 09:49:44.209898"
+      },
+      {
+       "id": 5,
+       "site_id": "redrivernorth",
+       "name": "Red River of the North",
+       "country": "United States",
+       "west": -97.6,
+       "south": 46.5,
+       "east": -96.4,
+       "north": 49.0,
+       "centroid_lat": 47.75,
+       "centroid_lon": -97.0,
+       "n_scenes": 13,
+       "baseline_pct": 3.201,
+       "scale_pct": 15.9767,
+       "w_extent": 0.6,
+       "w_trend": 0.25,
+       "w_rain": 0.15,
+       "trend_scale_pct": 6.0,
+       "rain_scale_mm": 150.0,
+       "watch": 25.0,
+       "warning": 55.0,
+       "danger": 75.0,
+       "thresholds_edited": 1,
+       "updated_at": "2026-11-30 23:11:57.855794"
+      }
+     ]
+    },
+    {
+     "name": "scenes",
+     "columns": [
+      {
+       "name": "id",
+       "type": "INTEGER",
+       "pk": true
+      },
+      {
+       "name": "scene_id",
+       "type": "VARCHAR(128)",
+       "pk": false
+      },
+      {
+       "name": "site_id",
+       "type": "VARCHAR(64)",
+       "pk": false
+      },
+      {
+       "name": "index",
+       "type": "INTEGER",
+       "pk": false
+      },
+      {
+       "name": "acquired_at",
+       "type": "DATETIME",
+       "pk": false
+      },
+      {
+       "name": "split",
+       "type": "VARCHAR(16)",
+       "pk": false
+      },
+      {
+       "name": "width",
+       "type": "INTEGER",
+       "pk": false
+      },
+      {
+       "name": "height",
+       "type": "INTEGER",
+       "pk": false
+      },
+      {
+       "name": "water_pct",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "label_water_pct",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "valid_pct",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "rain_mm_7d",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "preview",
+       "type": "VARCHAR(512)",
+       "pk": false
+      },
+      {
+       "name": "mask",
+       "type": "VARCHAR(512)",
+       "pk": false
+      },
+      {
+       "name": "label",
+       "type": "VARCHAR(512)",
+       "pk": false
+      },
+      {
+       "name": "risk_score",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "risk_level",
+       "type": "VARCHAR(16)",
+       "pk": false
+      }
+     ],
+     "count": 52,
+     "rows": [
+      {
+       "id": 1,
+       "scene_id": "bangladesh_20170314t115644",
+       "site_id": "bangladesh",
+       "index": 0,
+       "acquired_at": "2017-03-14 11:56:44.000000",
+       "split": "test",
+       "width": 384,
+       "height": 384,
+       "water_pct": 9.6307,
+       "label_water_pct": 9.727,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 83.2,
+       "preview": "scenes/bangladesh/bangladesh_20170314t115644/preview.webp",
+       "mask": "scenes/bangladesh/bangladesh_20170314t115644/mask.png",
+       "label": "scenes/bangladesh/bangladesh_20170314t115644/label.png",
+       "risk_score": 9.003211678832105,
+       "risk_level": "normal"
+      },
+      {
+       "id": 2,
+       "scene_id": "bangladesh_20170326t115619",
+       "site_id": "bangladesh",
+       "index": 1,
+       "acquired_at": "2017-03-26 11:56:19.000000",
+       "split": "test",
+       "width": 384,
+       "height": 384,
+       "water_pct": 17.0098,
+       "label_water_pct": 17.3916,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 144.4,
+       "preview": "scenes/bangladesh/bangladesh_20170326t115619/preview.webp",
+       "mask": "scenes/bangladesh/bangladesh_20170326t115619/mask.png",
+       "label": "scenes/bangladesh/bangladesh_20170326t115619/label.png",
+       "risk_score": 93.98525547445253,
+       "risk_level": "danger"
+      },
+      {
+       "id": 3,
+       "scene_id": "bangladesh_20170407t115639",
+       "site_id": "bangladesh",
+       "index": 2,
+       "acquired_at": "2017-04-07 11:56:39.000000",
+       "split": "test",
+       "width": 384,
+       "height": 384,
+       "water_pct": 9.5371,
+       "label_water_pct": 9.196,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 80.3,
+       "preview": "scenes/bangladesh/bangladesh_20170407t115639/preview.webp",
+       "mask": "scenes/bangladesh/bangladesh_20170407t115639/mask.png",
+       "label": "scenes/bangladesh/bangladesh_20170407t115639/label.png",
+       "risk_score": 8.03,
+       "risk_level": "normal"
+      },
+      {
+       "id": 4,
+       "scene_id": "florence_20180820t231006",
+       "site_id": "florence",
+       "index": 0,
+       "acquired_at": "2018-08-20 23:10:06.000000",
+       "split": "val",
+       "width": 384,
+       "height": 384,
+       "water_pct": 7.451,
+       "label_water_pct": 7.3493,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 51.3,
+       "preview": "scenes/florence/florence_20180820t231006/preview.webp",
+       "mask": "scenes/florence/florence_20180820t231006/mask.png",
+       "label": "scenes/florence/florence_20180820t231006/label.png",
+       "risk_score": 18.547257043070765,
+       "risk_level": "normal"
+      },
+      {
+       "id": 5,
+       "scene_id": "florence_20180901t231002",
+       "site_id": "florence",
+       "index": 1,
+       "acquired_at": "2018-09-01 23:10:02.000000",
+       "split": "val",
+       "width": 384,
+       "height": 384,
+       "water_pct": 10.3638,
+       "label_water_pct": 10.6981,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 72.8,
+       "preview": "scenes/florence/florence_20180901t231002/preview.webp",
+       "mask": "scenes/florence/florence_20180901t231002/mask.png",
+       "label": "scenes/florence/florence_20180901t231002/label.png",
+       "risk_score": 42.4918553844907,
+       "risk_level": "watch"
+      },
+      {
+       "id": 6,
+       "scene_id": "florence_20180913t230931",
+       "site_id": "florence",
+       "index": 2,
+       "acquired_at": "2018-09-13 23:09:31.000000",
+       "split": "val",
+       "width": 384,
+       "height": 384,
+       "water_pct": 16.1987,
+       "label_water_pct": 16.5534,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 120.3,
+       "preview": "scenes/florence/florence_20180913t230931/preview.webp",
+       "mask": "scenes/florence/florence_20180913t230931/mask.png",
+       "label": "scenes/florence/florence_20180913t230931/label.png",
+       "risk_score": 78.76397128523377,
+       "risk_level": "danger"
+      },
+      {
+       "id": 7,
+       "scene_id": "florence_20180925t230948",
+       "site_id": "florence",
+       "index": 3,
+       "acquired_at": "2018-09-25 23:09:48.000000",
+       "split": "val",
+       "width": 384,
+       "height": 384,
+       "water_pct": 19.8551,
+       "label_water_pct": 20.4803,
+       "valid_pct": 94.3827,
+       "rain_mm_7d": 136.7,
+       "preview": "scenes/florence/florence_20180925t230948/preview.webp",
+       "mask": "scenes/florence/florence_20180925t230948/mask.png",
+       "label": "scenes/florence/florence_20180925t230948/label.png",
+       "risk_score": 83.45036411764058,
+       "risk_level": "danger"
+      },
+      {
+       "id": 8,
+       "scene_id": "florence_20181007t230959",
+       "site_id": "florence",
+       "index": 4,
+       "acquired_at": "2018-10-07 23:09:59.000000",
+       "split": "val",
+       "width": 384,
+       "height": 384,
+       "water_pct": 15.4616,
+       "label_water_pct": 15.4202,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 127.9,
+       "preview": "scenes/florence/florence_20181007t230959/preview.webp",
+       "mask": "scenes/florence/florence_20181007t230959/mask.png",
+       "label": "scenes/florence/florence_20181007t230959/label.png",
+       "risk_score": 52.76789542324739,
+       "risk_level": "watch"
+      },
+      {
+       "id": 9,
+       "scene_id": "florence_20181019t231022",
+       "site_id": "florence",
+       "index": 5,
+       "acquired_at": "2018-10-19 23:10:22.000000",
+       "split": "val",
+       "width": 384,
+       "height": 384,
+       "water_pct": 10.5489,
+       "label_water_pct": 10.7849,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 97.3,
+       "preview": "scenes/florence/florence_20181019t231022/preview.webp",
+       "mask": "scenes/florence/florence_20181019t231022/mask.png",
+       "label": "scenes/florence/florence_20181019t231022/label.png",
+       "risk_score": 33.418922291360424,
+       "risk_level": "watch"
+      },
+      {
+       "id": 10,
+       "scene_id": "florence_20181031t231035",
+       "site_id": "florence",
+       "index": 6,
+       "acquired_at": "2018-10-31 23:10:35.000000",
+       "split": "val",
+       "width": 384,
+       "height": 384,
+       "water_pct": 5.9299,
+       "label_water_pct": 5.9001,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 53.5,
+       "preview": "scenes/florence/florence_20181031t231035/preview.webp",
+       "mask": "scenes/florence/florence_20181031t231035/mask.png",
+       "label": "scenes/florence/florence_20181031t231035/label.png",
+       "risk_score": 13.723766288309994,
+       "risk_level": "normal"
+      },
+      {
+       "id": 11,
+       "scene_id": "florence_20181112t230942",
+       "site_id": "florence",
+       "index": 7,
+       "acquired_at": "2018-11-12 23:09:42.000000",
+       "split": "val",
+       "width": 384,
+       "height": 384,
+       "water_pct": 4.96,
+       "label_water_pct": 4.5023,
+       "valid_pct": 94.3827,
+       "rain_mm_7d": 33.1,
+       "preview": "scenes/florence/florence_20181112t230942/preview.webp",
+       "mask": "scenes/florence/florence_20181112t230942/mask.png",
+       "label": "scenes/florence/florence_20181112t230942/label.png",
+       "risk_score": 8.467881939455564,
+       "risk_level": "normal"
+      },
+      {
+       "id": 12,
+       "scene_id": "florence_20181124t230948",
+       "site_id": "florence",
+       "index": 8,
+       "acquired_at": "2018-11-24 23:09:48.000000",
+       "split": "val",
+       "width": 384,
+       "height": 384,
+       "water_pct": 3.5482,
+       "label_water_pct": 3.2369,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 6.8,
+       "preview": "scenes/florence/florence_20181124t230948/preview.webp",
+       "mask": "scenes/florence/florence_20181124t230948/mask.png",
+       "label": "scenes/florence/florence_20181124t230948/label.png",
+       "risk_score": 1.1567957205539412,
+       "risk_level": "normal"
+      },
+      {
+       "id": 13,
+       "scene_id": "florence_20181206t231003",
+       "site_id": "florence",
+       "index": 9,
+       "acquired_at": "2018-12-06 23:10:03.000000",
+       "split": "val",
+       "width": 384,
+       "height": 384,
+       "water_pct": 3.4044,
+       "label_water_pct": 3.1175,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 25.8,
+       "preview": "scenes/florence/florence_20181206t231003/preview.webp",
+       "mask": "scenes/florence/florence_20181206t231003/mask.png",
+       "label": "scenes/florence/florence_20181206t231003/label.png",
+       "risk_score": 2.58,
+       "risk_level": "normal"
+      },
+      {
+       "id": 14,
+       "scene_id": "nebraska_20190203t002148",
+       "site_id": "nebraska",
+       "index": 0,
+       "acquired_at": "2019-02-03 00:21:48.000000",
+       "split": "train",
+       "width": 384,
+       "height": 384,
+       "water_pct": 4.9337,
+       "label_water_pct": 4.8089,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 28.1,
+       "preview": "scenes/nebraska/nebraska_20190203t002148/preview.webp",
+       "mask": "scenes/nebraska/nebraska_20190203t002148/mask.png",
+       "label": "scenes/nebraska/nebraska_20190203t002148/label.png",
+       "risk_score": 7.080891755468312,
+       "risk_level": "normal"
+      },
+      {
+       "id": 15,
+       "scene_id": "nebraska_20190215t002130",
+       "site_id": "nebraska",
+       "index": 1,
+       "acquired_at": "2019-02-15 00:21:30.000000",
+       "split": "train",
+       "width": 384,
+       "height": 384,
+       "water_pct": 7.4137,
+       "label_water_pct": 7.3629,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 47.1,
+       "preview": "scenes/nebraska/nebraska_20190215t002130/preview.webp",
+       "mask": "scenes/nebraska/nebraska_20190215t002130/mask.png",
+       "label": "scenes/nebraska/nebraska_20190215t002130/label.png",
+       "risk_score": 29.249326442859815,
+       "risk_level": "normal"
+      },
+      {
+       "id": 16,
+       "scene_id": "nebraska_20190227t002145",
+       "site_id": "nebraska",
+       "index": 2,
+       "acquired_at": "2019-02-27 00:21:45.000000",
+       "split": "train",
+       "width": 384,
+       "height": 384,
+       "water_pct": 11.5553,
+       "label_water_pct": 10.8446,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 73.7,
+       "preview": "scenes/nebraska/nebraska_20190227t002145/preview.webp",
+       "mask": "scenes/nebraska/nebraska_20190227t002145/mask.png",
+       "label": "scenes/nebraska/nebraska_20190227t002145/label.png",
+       "risk_score": 55.42427903747029,
+       "risk_level": "warning"
+      },
+      {
+       "id": 17,
+       "scene_id": "nebraska_20190311t002033",
+       "site_id": "nebraska",
+       "index": 3,
+       "acquired_at": "2019-03-11 00:20:33.000000",
+       "split": "train",
+       "width": 384,
+       "height": 384,
+       "water_pct": 15.1818,
+       "label_water_pct": 15.3205,
+       "valid_pct": 94.3827,
+       "rain_mm_7d": 131.1,
+       "preview": "scenes/nebraska/nebraska_20190311t002033/preview.webp",
+       "mask": "scenes/nebraska/nebraska_20190311t002033/mask.png",
+       "label": "scenes/nebraska/nebraska_20190311t002033/label.png",
+       "risk_score": 73.54611172315253,
+       "risk_level": "warning"
+      },
+      {
+       "id": 18,
+       "scene_id": "nebraska_20190323t002036",
+       "site_id": "nebraska",
+       "index": 4,
+       "acquired_at": "2019-03-23 00:20:36.000000",
+       "split": "train",
+       "width": 384,
+       "height": 384,
+       "water_pct": 17.4832,
+       "label_water_pct": 18.4618,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 141.8,
+       "preview": "scenes/nebraska/nebraska_20190323t002036/preview.webp",
+       "mask": "scenes/nebraska/nebraska_20190323t002036/mask.png",
+       "label": "scenes/nebraska/nebraska_20190323t002036/label.png",
+       "risk_score": 78.31447553614828,
+       "risk_level": "danger"
+      },
+      {
+       "id": 19,
+       "scene_id": "nebraska_20190404t002145",
+       "site_id": "nebraska",
+       "index": 5,
+       "acquired_at": "2019-04-04 00:21:45.000000",
+       "split": "train",
+       "width": 384,
+       "height": 384,
+       "water_pct": 15.9675,
+       "label_water_pct": 16.7345,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 112.3,
+       "preview": "scenes/nebraska/nebraska_20190404t002145/preview.webp",
+       "mask": "scenes/nebraska/nebraska_20190404t002145/mask.png",
+       "label": "scenes/nebraska/nebraska_20190404t002145/label.png",
+       "risk_score": 59.70327938466469,
+       "risk_level": "warning"
+      },
+      {
+       "id": 20,
+       "scene_id": "nebraska_20190416t002146",
+       "site_id": "nebraska",
+       "index": 6,
+       "acquired_at": "2019-04-16 00:21:46.000000",
+       "split": "train",
+       "width": 384,
+       "height": 384,
+       "water_pct": 11.3288,
+       "label_water_pct": 11.4963,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 102.9,
+       "preview": "scenes/nebraska/nebraska_20190416t002146/preview.webp",
+       "mask": "scenes/nebraska/nebraska_20190416t002146/mask.png",
+       "label": "scenes/nebraska/nebraska_20190416t002146/label.png",
+       "risk_score": 40.18023315439468,
+       "risk_level": "watch"
+      },
+      {
+       "id": 21,
+       "scene_id": "nebraska_20190428t002039",
+       "site_id": "nebraska",
+       "index": 7,
+       "acquired_at": "2019-04-28 00:20:39.000000",
+       "split": "train",
+       "width": 384,
+       "height": 384,
+       "water_pct": 7.3283,
+       "label_water_pct": 6.8577,
+       "valid_pct": 94.3827,
+       "rain_mm_7d": 75.6,
+       "preview": "scenes/nebraska/nebraska_20190428t002039/preview.webp",
+       "mask": "scenes/nebraska/nebraska_20190428t002039/mask.png",
+       "label": "scenes/nebraska/nebraska_20190428t002039/label.png",
+       "risk_score": 21.423873087092378,
+       "risk_level": "normal"
+      },
+      {
+       "id": 22,
+       "scene_id": "nebraska_20190510t002032",
+       "site_id": "nebraska",
+       "index": 8,
+       "acquired_at": "2019-05-10 00:20:32.000000",
+       "split": "train",
+       "width": 384,
+       "height": 384,
+       "water_pct": 5.1371,
+       "label_water_pct": 4.9045,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 36.5,
+       "preview": "scenes/nebraska/nebraska_20190510t002032/preview.webp",
+       "mask": "scenes/nebraska/nebraska_20190510t002032/mask.png",
+       "label": "scenes/nebraska/nebraska_20190510t002032/label.png",
+       "risk_score": 8.73573031007131,
+       "risk_level": "normal"
+      },
+      {
+       "id": 23,
+       "scene_id": "nebraska_20190522t002035",
+       "site_id": "nebraska",
+       "index": 9,
+       "acquired_at": "2019-05-22 00:20:35.000000",
+       "split": "train",
+       "width": 384,
+       "height": 384,
+       "water_pct": 4.2162,
+       "label_water_pct": 4.1511,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 22.2,
+       "preview": "scenes/nebraska/nebraska_20190522t002035/preview.webp",
+       "mask": "scenes/nebraska/nebraska_20190522t002035/mask.png",
+       "label": "scenes/nebraska/nebraska_20190522t002035/label.png",
+       "risk_score": 3.6165227145260785,
+       "risk_level": "normal"
+      },
+      {
+       "id": 24,
+       "scene_id": "nebraska_20190603t002104",
+       "site_id": "nebraska",
+       "index": 10,
+       "acquired_at": "2019-06-03 00:21:04.000000",
+       "split": "train",
+       "width": 384,
+       "height": 384,
+       "water_pct": 3.8676,
+       "label_water_pct": 3.8628,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 23.6,
+       "preview": "scenes/nebraska/nebraska_20190603t002104/preview.webp",
+       "mask": "scenes/nebraska/nebraska_20190603t002104/mask.png",
+       "label": "scenes/nebraska/nebraska_20190603t002104/label.png",
+       "risk_score": 2.3600000000000003,
+       "risk_level": "normal"
+      },
+      {
+       "id": 25,
+       "scene_id": "northal_20190107t234721",
+       "site_id": "northal",
+       "index": 0,
+       "acquired_at": "2019-01-07 23:47:21.000000",
+       "split": "train",
+       "width": 384,
+       "height": 384,
+       "water_pct": 4.9866,
+       "label_water_pct": 4.4542,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 17.6,
+       "preview": "scenes/northal/northal_20190107t234721/preview.webp",
+       "mask": "scenes/northal/northal_20190107t234721/mask.png",
+       "label": "scenes/northal/northal_20190107t234721/label.png",
+       "risk_score": 6.926793382650824,
+       "risk_level": "normal"
+      },
+      {
+       "id": 26,
+       "scene_id": "northal_20190119t234724",
+       "site_id": "northal",
+       "index": 1,
+       "acquired_at": "2019-01-19 23:47:24.000000",
+       "split": "train",
+       "width": 384,
+       "height": 384,
+       "water_pct": 6.5606,
+       "label_water_pct": 6.233,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 38.1,
+       "preview": "scenes/northal/northal_20190119t234724/preview.webp",
+       "mask": "scenes/northal/northal_20190119t234724/mask.png",
+       "label": "scenes/northal/northal_20190119t234724/label.png",
+       "risk_score": 20.776173815483027,
+       "risk_level": "normal"
+      },
+      {
+       "id": 27,
+       "scene_id": "northal_20190131t234632",
+       "site_id": "northal",
+       "index": 2,
+       "acquired_at": "2019-01-31 23:46:32.000000",
+       "split": "train",
+       "width": 384,
+       "height": 384,
+       "water_pct": 8.1685,
+       "label_water_pct": 7.6558,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 47.0,
+       "preview": "scenes/northal/northal_20190131t234632/preview.webp",
+       "mask": "scenes/northal/northal_20190131t234632/mask.png",
+       "label": "scenes/northal/northal_20190131t234632/label.png",
+       "risk_score": 27.161349883643275,
+       "risk_level": "normal"
+      },
+      {
+       "id": 28,
+       "scene_id": "northal_20190212t234718",
+       "site_id": "northal",
+       "index": 3,
+       "acquired_at": "2019-02-12 23:47:18.000000",
+       "split": "train",
+       "width": 384,
+       "height": 384,
+       "water_pct": 12.2445,
+       "label_water_pct": 12.6871,
+       "valid_pct": 94.3827,
+       "rain_mm_7d": 81.5,
+       "preview": "scenes/northal/northal_20190212t234718/preview.webp",
+       "mask": "scenes/northal/northal_20190212t234718/mask.png",
+       "label": "scenes/northal/northal_20190212t234718/label.png",
+       "risk_score": 54.46721422770769,
+       "risk_level": "watch"
+      },
+      {
+       "id": 29,
+       "scene_id": "northal_20190224t234617",
+       "site_id": "northal",
+       "index": 4,
+       "acquired_at": "2019-02-24 23:46:17.000000",
+       "split": "train",
+       "width": 384,
+       "height": 384,
+       "water_pct": 15.33,
+       "label_water_pct": 15.9661,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 112.6,
+       "preview": "scenes/northal/northal_20190224t234617/preview.webp",
+       "mask": "scenes/northal/northal_20190224t234617/mask.png",
+       "label": "scenes/northal/northal_20190224t234617/label.png",
+       "risk_score": 63.72411490041232,
+       "risk_level": "warning"
+      },
+      {
+       "id": 30,
+       "scene_id": "northal_20190308t234645",
+       "site_id": "northal",
+       "index": 5,
+       "acquired_at": "2019-03-08 23:46:45.000000",
+       "split": "train",
+       "width": 384,
+       "height": 384,
+       "water_pct": 18.8382,
+       "label_water_pct": 19.2403,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 133.0,
+       "preview": "scenes/northal/northal_20190308t234645/preview.webp",
+       "mask": "scenes/northal/northal_20190308t234645/mask.png",
+       "label": "scenes/northal/northal_20190308t234645/label.png",
+       "risk_score": 79.20683976347583,
+       "risk_level": "danger"
+      },
+      {
+       "id": 31,
+       "scene_id": "northal_20190320t234729",
+       "site_id": "northal",
+       "index": 6,
+       "acquired_at": "2019-03-20 23:47:29.000000",
+       "split": "train",
+       "width": 384,
+       "height": 384,
+       "water_pct": 19.8161,
+       "label_water_pct": 19.3515,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 142.0,
+       "preview": "scenes/northal/northal_20190320t234729/preview.webp",
+       "mask": "scenes/northal/northal_20190320t234729/mask.png",
+       "label": "scenes/northal/northal_20190320t234729/label.png",
+       "risk_score": 72.82009841993491,
+       "risk_level": "warning"
+      },
+      {
+       "id": 32,
+       "scene_id": "northal_20190401t234631",
+       "site_id": "northal",
+       "index": 7,
+       "acquired_at": "2019-04-01 23:46:31.000000",
+       "split": "train",
+       "width": 384,
+       "height": 384,
+       "water_pct": 19.6705,
+       "label_water_pct": 20.4609,
+       "valid_pct": 94.3827,
+       "rain_mm_7d": 141.6,
+       "preview": "scenes/northal/northal_20190401t234631/preview.webp",
+       "mask": "scenes/northal/northal_20190401t234631/mask.png",
+       "label": "scenes/northal/northal_20190401t234631/label.png",
+       "risk_score": 68.2207015810825,
+       "risk_level": "warning"
+      },
+      {
+       "id": 33,
+       "scene_id": "northal_20190413t234618",
+       "site_id": "northal",
+       "index": 8,
+       "acquired_at": "2019-04-13 23:46:18.000000",
+       "split": "train",
+       "width": 384,
+       "height": 384,
+       "water_pct": 14.9875,
+       "label_water_pct": 14.603,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 122.2,
+       "preview": "scenes/northal/northal_20190413t234618/preview.webp",
+       "mask": "scenes/northal/northal_20190413t234618/mask.png",
+       "label": "scenes/northal/northal_20190413t234618/label.png",
+       "risk_score": 50.687421042992796,
+       "risk_level": "watch"
+      },
+      {
+       "id": 34,
+       "scene_id": "northal_20190425t234647",
+       "site_id": "northal",
+       "index": 9,
+       "acquired_at": "2019-04-25 23:46:47.000000",
+       "split": "train",
+       "width": 384,
+       "height": 384,
+       "water_pct": 11.6943,
+       "label_water_pct": 11.1396,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 80.8,
+       "preview": "scenes/northal/northal_20190425t234647/preview.webp",
+       "mask": "scenes/northal/northal_20190425t234647/mask.png",
+       "label": "scenes/northal/northal_20190425t234647/label.png",
+       "risk_score": 35.5818452437109,
+       "risk_level": "watch"
+      },
+      {
+       "id": 35,
+       "scene_id": "northal_20190507t234641",
+       "site_id": "northal",
+       "index": 10,
+       "acquired_at": "2019-05-07 23:46:41.000000",
+       "split": "train",
+       "width": 384,
+       "height": 384,
+       "water_pct": 7.4456,
+       "label_water_pct": 6.956,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 45.9,
+       "preview": "scenes/northal/northal_20190507t234641/preview.webp",
+       "mask": "scenes/northal/northal_20190507t234641/mask.png",
+       "label": "scenes/northal/northal_20190507t234641/label.png",
+       "risk_score": 17.94468081446005,
+       "risk_level": "normal"
+      },
+      {
+       "id": 36,
+       "scene_id": "northal_20190519t234635",
+       "site_id": "northal",
+       "index": 11,
+       "acquired_at": "2019-05-19 23:46:35.000000",
+       "split": "train",
+       "width": 384,
+       "height": 384,
+       "water_pct": 6.3827,
+       "label_water_pct": 6.5437,
+       "valid_pct": 94.3827,
+       "rain_mm_7d": 25.4,
+       "preview": "scenes/northal/northal_20190519t234635/preview.webp",
+       "mask": "scenes/northal/northal_20190519t234635/mask.png",
+       "label": "scenes/northal/northal_20190519t234635/label.png",
+       "risk_score": 12.355475628909002,
+       "risk_level": "normal"
+      },
+      {
+       "id": 37,
+       "scene_id": "northal_20190531t234633",
+       "site_id": "northal",
+       "index": 12,
+       "acquired_at": "2019-05-31 23:46:33.000000",
+       "split": "train",
+       "width": 384,
+       "height": 384,
+       "water_pct": 4.5858,
+       "label_water_pct": 4.3287,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 17.4,
+       "preview": "scenes/northal/northal_20190531t234633/preview.webp",
+       "mask": "scenes/northal/northal_20190531t234633/mask.png",
+       "label": "scenes/northal/northal_20190531t234633/label.png",
+       "risk_score": 5.5722243372384055,
+       "risk_level": "normal"
+      },
+      {
+       "id": 38,
+       "scene_id": "northal_20190612t234720",
+       "site_id": "northal",
+       "index": 13,
+       "acquired_at": "2019-06-12 23:47:20.000000",
+       "split": "train",
+       "width": 384,
+       "height": 384,
+       "water_pct": 3.6662,
+       "label_water_pct": 3.3278,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 10.2,
+       "preview": "scenes/northal/northal_20190612t234720/preview.webp",
+       "mask": "scenes/northal/northal_20190612t234720/mask.png",
+       "label": "scenes/northal/northal_20190612t234720/label.png",
+       "risk_score": 1.7901742021055205,
+       "risk_level": "normal"
+      },
+      {
+       "id": 39,
+       "scene_id": "northal_20190624t234703",
+       "site_id": "northal",
+       "index": 14,
+       "acquired_at": "2019-06-24 23:47:03.000000",
+       "split": "train",
+       "width": 384,
+       "height": 384,
+       "water_pct": 3.4349,
+       "label_water_pct": 3.165,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 12.5,
+       "preview": "scenes/northal/northal_20190624t234703/preview.webp",
+       "mask": "scenes/northal/northal_20190624t234703/mask.png",
+       "label": "scenes/northal/northal_20190624t234703/label.png",
+       "risk_score": 1.25,
+       "risk_level": "normal"
+      },
+      {
+       "id": 40,
+       "scene_id": "redrivernorth_20190222t001256",
+       "site_id": "redrivernorth",
+       "index": 0,
+       "acquired_at": "2019-02-22 00:12:56.000000",
+       "split": "test",
+       "width": 384,
+       "height": 384,
+       "water_pct": 4.01,
+       "label_water_pct": 3.6791,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 25.2,
+       "preview": "scenes/redrivernorth/redrivernorth_20190222t001256/preview.webp",
+       "mask": "scenes/redrivernorth/redrivernorth_20190222t001256/mask.png",
+       "label": "scenes/redrivernorth/redrivernorth_20190222t001256/label.png",
+       "risk_score": 5.55817434138464,
+       "risk_level": "normal"
+      },
+      {
+       "id": 41,
+       "scene_id": "redrivernorth_20190306t001203",
+       "site_id": "redrivernorth",
+       "index": 1,
+       "acquired_at": "2019-03-06 00:12:03.000000",
+       "split": "test",
+       "width": 384,
+       "height": 384,
+       "water_pct": 6.0967,
+       "label_water_pct": 5.5325,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 32.2,
+       "preview": "scenes/redrivernorth/redrivernorth_20190306t001203/preview.webp",
+       "mask": "scenes/redrivernorth/redrivernorth_20190306t001203/mask.png",
+       "label": "scenes/redrivernorth/redrivernorth_20190306t001203/label.png",
+       "risk_score": 22.789294631661527,
+       "risk_level": "normal"
+      },
+      {
+       "id": 42,
+       "scene_id": "redrivernorth_20190318t001254",
+       "site_id": "redrivernorth",
+       "index": 2,
+       "acquired_at": "2019-03-18 00:12:54.000000",
+       "split": "test",
+       "width": 384,
+       "height": 384,
+       "water_pct": 9.0746,
+       "label_water_pct": 8.4425,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 60.9,
+       "preview": "scenes/redrivernorth/redrivernorth_20190318t001254/preview.webp",
+       "mask": "scenes/redrivernorth/redrivernorth_20190318t001254/mask.png",
+       "label": "scenes/redrivernorth/redrivernorth_20190318t001254/label.png",
+       "risk_score": 40.55603880703358,
+       "risk_level": "watch"
+      },
+      {
+       "id": 43,
+       "scene_id": "redrivernorth_20190330t001314",
+       "site_id": "redrivernorth",
+       "index": 3,
+       "acquired_at": "2019-03-30 00:13:14.000000",
+       "split": "test",
+       "width": 384,
+       "height": 384,
+       "water_pct": 13.2389,
+       "label_water_pct": 12.5463,
+       "valid_pct": 94.3827,
+       "rain_mm_7d": 100.9,
+       "preview": "scenes/redrivernorth/redrivernorth_20190330t001314/preview.webp",
+       "mask": "scenes/redrivernorth/redrivernorth_20190330t001314/mask.png",
+       "label": "scenes/redrivernorth/redrivernorth_20190330t001314/label.png",
+       "risk_score": 65.13827128724955,
+       "risk_level": "warning"
+      },
+      {
+       "id": 44,
+       "scene_id": "redrivernorth_20190411t001316",
+       "site_id": "redrivernorth",
+       "index": 4,
+       "acquired_at": "2019-04-11 00:13:16.000000",
+       "split": "test",
+       "width": 384,
+       "height": 384,
+       "water_pct": 17.1224,
+       "label_water_pct": 16.4802,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 130.5,
+       "preview": "scenes/redrivernorth/redrivernorth_20190411t001316/preview.webp",
+       "mask": "scenes/redrivernorth/redrivernorth_20190411t001316/mask.png",
+       "label": "scenes/redrivernorth/redrivernorth_20190411t001316/label.png",
+       "risk_score": 81.51263476656632,
+       "risk_level": "danger"
+      },
+      {
+       "id": 45,
+       "scene_id": "redrivernorth_20190423t001246",
+       "site_id": "redrivernorth",
+       "index": 5,
+       "acquired_at": "2019-04-23 00:12:46.000000",
+       "split": "test",
+       "width": 384,
+       "height": 384,
+       "water_pct": 17.7253,
+       "label_water_pct": 16.8898,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 137.9,
+       "preview": "scenes/redrivernorth/redrivernorth_20190423t001246/preview.webp",
+       "mask": "scenes/redrivernorth/redrivernorth_20190423t001246/mask.png",
+       "label": "scenes/redrivernorth/redrivernorth_20190423t001246/label.png",
+       "risk_score": 70.84764030066701,
+       "risk_level": "warning"
+      },
+      {
+       "id": 46,
+       "scene_id": "redrivernorth_20190505t001250",
+       "site_id": "redrivernorth",
+       "index": 6,
+       "acquired_at": "2019-05-05 00:12:50.000000",
+       "split": "test",
+       "width": 384,
+       "height": 384,
+       "water_pct": 16.6002,
+       "label_water_pct": 16.6287,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 124.2,
+       "preview": "scenes/redrivernorth/redrivernorth_20190505t001250/preview.webp",
+       "mask": "scenes/redrivernorth/redrivernorth_20190505t001250/mask.png",
+       "label": "scenes/redrivernorth/redrivernorth_20190505t001250/label.png",
+       "risk_score": 62.74027890615709,
+       "risk_level": "warning"
+      },
+      {
+       "id": 47,
+       "scene_id": "redrivernorth_20190517t001216",
+       "site_id": "redrivernorth",
+       "index": 7,
+       "acquired_at": "2019-05-17 00:12:16.000000",
+       "split": "test",
+       "width": 384,
+       "height": 384,
+       "water_pct": 13.134,
+       "label_water_pct": 12.3472,
+       "valid_pct": 94.3827,
+       "rain_mm_7d": 93.7,
+       "preview": "scenes/redrivernorth/redrivernorth_20190517t001216/preview.webp",
+       "mask": "scenes/redrivernorth/redrivernorth_20190517t001216/mask.png",
+       "label": "scenes/redrivernorth/redrivernorth_20190517t001216/label.png",
+       "risk_score": 46.67307259947298,
+       "risk_level": "watch"
+      },
+      {
+       "id": 48,
+       "scene_id": "redrivernorth_20190529t001200",
+       "site_id": "redrivernorth",
+       "index": 8,
+       "acquired_at": "2019-05-29 00:12:00.000000",
+       "split": "test",
+       "width": 384,
+       "height": 384,
+       "water_pct": 8.7396,
+       "label_water_pct": 8.7958,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 71.8,
+       "preview": "scenes/redrivernorth/redrivernorth_20190529t001200/preview.webp",
+       "mask": "scenes/redrivernorth/redrivernorth_20190529t001200/mask.png",
+       "label": "scenes/redrivernorth/redrivernorth_20190529t001200/label.png",
+       "risk_score": 27.980040058334943,
+       "risk_level": "watch"
+      },
+      {
+       "id": 49,
+       "scene_id": "redrivernorth_20190610t001217",
+       "site_id": "redrivernorth",
+       "index": 9,
+       "acquired_at": "2019-06-10 00:12:17.000000",
+       "split": "test",
+       "width": 384,
+       "height": 384,
+       "water_pct": 5.8797,
+       "label_water_pct": 5.8967,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 55.6,
+       "preview": "scenes/redrivernorth/redrivernorth_20190610t001217/preview.webp",
+       "mask": "scenes/redrivernorth/redrivernorth_20190610t001217/mask.png",
+       "label": "scenes/redrivernorth/redrivernorth_20190610t001217/label.png",
+       "risk_score": 15.619774546683606,
+       "risk_level": "normal"
+      },
+      {
+       "id": 50,
+       "scene_id": "redrivernorth_20190622t001225",
+       "site_id": "redrivernorth",
+       "index": 10,
+       "acquired_at": "2019-06-22 00:12:25.000000",
+       "split": "test",
+       "width": 384,
+       "height": 384,
+       "water_pct": 4.2996,
+       "label_water_pct": 4.286,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 17.2,
+       "preview": "scenes/redrivernorth/redrivernorth_20190622t001225/preview.webp",
+       "mask": "scenes/redrivernorth/redrivernorth_20190622t001225/mask.png",
+       "label": "scenes/redrivernorth/redrivernorth_20190622t001225/label.png",
+       "risk_score": 5.845758135284507,
+       "risk_level": "normal"
+      },
+      {
+       "id": 51,
+       "scene_id": "redrivernorth_20190704t001249",
+       "site_id": "redrivernorth",
+       "index": 11,
+       "acquired_at": "2019-07-04 00:12:49.000000",
+       "split": "test",
+       "width": 384,
+       "height": 384,
+       "water_pct": 4.2214,
+       "label_water_pct": 4.0396,
+       "valid_pct": 94.3827,
+       "rain_mm_7d": 6.9,
+       "preview": "scenes/redrivernorth/redrivernorth_20190704t001249/preview.webp",
+       "mask": "scenes/redrivernorth/redrivernorth_20190704t001249/mask.png",
+       "label": "scenes/redrivernorth/redrivernorth_20190704t001249/label.png",
+       "risk_score": 4.522080467180331,
+       "risk_level": "normal"
+      },
+      {
+       "id": 52,
+       "scene_id": "redrivernorth_20190716t001229",
+       "site_id": "redrivernorth",
+       "index": 12,
+       "acquired_at": "2019-07-16 00:12:29.000000",
+       "split": "test",
+       "width": 384,
+       "height": 384,
+       "water_pct": 3.201,
+       "label_water_pct": 3.2355,
+       "valid_pct": 100.0,
+       "rain_mm_7d": 0.0,
+       "preview": "scenes/redrivernorth/redrivernorth_20190716t001229/preview.webp",
+       "mask": "scenes/redrivernorth/redrivernorth_20190716t001229/mask.png",
+       "label": "scenes/redrivernorth/redrivernorth_20190716t001229/label.png",
+       "risk_score": 0.0,
+       "risk_level": "normal"
+      }
+     ]
+    },
+    {
+     "name": "site_alerts",
+     "columns": [
+      {
+       "name": "id",
+       "type": "INTEGER",
+       "pk": true
+      },
+      {
+       "name": "site_id",
+       "type": "VARCHAR(64)",
+       "pk": false
+      },
+      {
+       "name": "scene_id",
+       "type": "VARCHAR(128)",
+       "pk": false
+      },
+      {
+       "name": "level",
+       "type": "VARCHAR(16)",
+       "pk": false
+      },
+      {
+       "name": "risk_score",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "simulated",
+       "type": "BOOLEAN",
+       "pk": false
+      },
+      {
+       "name": "dry_run",
+       "type": "BOOLEAN",
+       "pk": false
+      },
+      {
+       "name": "message",
+       "type": "TEXT",
+       "pk": false
+      },
+      {
+       "name": "created_at",
+       "type": "DATETIME",
+       "pk": false
+      }
+     ],
+     "count": 6,
+     "rows": [
+      {
+       "id": 1,
+       "site_id": "redrivernorth",
+       "scene_id": "redrivernorth_20190222t001256",
+       "level": "warning",
+       "risk_score": 62.69197010814603,
+       "simulated": 1,
+       "dry_run": 0,
+       "message": "[SIMULATED] Smart River Eye \u2014 Red River of the North\nRisk level: WARNING (score 62.7/100)\nWater extent: 9.9% of valid land area, 7d rain 25.2 mm (satellite p...",
+       "created_at": "2026-11-30 22:25:06.648723"
+      },
+      {
+       "id": 2,
+       "site_id": "redrivernorth",
+       "scene_id": "redrivernorth_20190222t001256",
+       "level": "warning",
+       "risk_score": 62.69197010814603,
+       "simulated": 1,
+       "dry_run": 0,
+       "message": "[SIMULATED] Smart River Eye \u2014 Red River of the North\nRisk level: WARNING (score 62.7/100)\nWater extent: 9.9% of valid land area, 7d rain 25.2 mm (satellite p...",
+       "created_at": "2026-11-30 22:32:08.220641"
+      },
+      {
+       "id": 3,
+       "site_id": "redrivernorth",
+       "scene_id": "redrivernorth_20190222t001256",
+       "level": "warning",
+       "risk_score": 62.69197010814603,
+       "simulated": 1,
+       "dry_run": 0,
+       "message": "[SIMULATED] Smart River Eye \u2014 Red River of the North\nRisk level: WARNING (score 62.7/100)\nWater extent: 9.9% of valid land area, 7d rain 25.2 mm (satellite p...",
+       "created_at": "2026-11-30 22:32:54.448010"
+      },
+      {
+       "id": 4,
+       "site_id": "redrivernorth",
+       "scene_id": "redrivernorth_20190222t001256",
+       "level": "warning",
+       "risk_score": 62.69197010814603,
+       "simulated": 1,
+       "dry_run": 0,
+       "message": "[SIMULATED] Smart River Eye \u2014 Red River of the North\nRisk level: WARNING (score 62.7/100)\nWater extent: 9.9% of valid land area, 7d rain 25.2 mm (satellite p...",
+       "created_at": "2026-11-30 22:33:31.052393"
+      },
+      {
+       "id": 5,
+       "site_id": "redrivernorth",
+       "scene_id": "redrivernorth_20190222t001256",
+       "level": "warning",
+       "risk_score": 62.69197010814603,
+       "simulated": 1,
+       "dry_run": 0,
+       "message": "[SIMULATED] Smart River Eye \u2014 Red River of the North\nRisk level: WARNING (score 62.7/100)\nWater extent: 9.9% of valid land area, 7d rain 25.2 mm (satellite p...",
+       "created_at": "2026-11-30 22:34:04.199963"
+      },
+      {
+       "id": 6,
+       "site_id": "redrivernorth",
+       "scene_id": null,
+       "level": "watch",
+       "risk_score": 0.0,
+       "simulated": 1,
+       "dry_run": 0,
+       "message": "[TEST ALERT] Smart River Eye WhatsApp channel check for Demo Test Recipient (Red River of the North). No flood emergency \u2014 presenter verification message only.",
+       "created_at": "2026-11-30 23:16:55.641136"
+      }
+     ]
+    },
+    {
+     "name": "site_forecasts",
+     "columns": [
+      {
+       "name": "id",
+       "type": "INTEGER",
+       "pk": true
+      },
+      {
+       "name": "site_id",
+       "type": "VARCHAR(64)",
+       "pk": false
+      },
+      {
+       "name": "after_scene_id",
+       "type": "VARCHAR(128)",
+       "pk": false
+      },
+      {
+       "name": "horizon_days",
+       "type": "INTEGER",
+       "pk": false
+      },
+      {
+       "name": "pred_pct",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "lower_pct",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "upper_pct",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "method",
+       "type": "VARCHAR(64)",
+       "pk": false
+      }
+     ],
+     "count": 52,
+     "rows": [
+      {
+       "id": 1,
+       "site_id": "bangladesh",
+       "after_scene_id": "bangladesh_20170314t115644",
+       "horizon_days": 12,
+       "pred_pct": 9.6307,
+       "lower_pct": 8.1307,
+       "upper_pct": 11.1307,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 2,
+       "site_id": "bangladesh",
+       "after_scene_id": "bangladesh_20170326t115619",
+       "horizon_days": 12,
+       "pred_pct": 20.6993,
+       "lower_pct": 16.2477,
+       "upper_pct": 25.151,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 3,
+       "site_id": "bangladesh",
+       "after_scene_id": "bangladesh_20170407t115639",
+       "horizon_days": 12,
+       "pred_pct": 5.8008,
+       "lower_pct": 1.3117,
+       "upper_pct": 10.2898,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 4,
+       "site_id": "florence",
+       "after_scene_id": "florence_20180820t231006",
+       "horizon_days": 12,
+       "pred_pct": 7.451,
+       "lower_pct": 5.951,
+       "upper_pct": 8.951,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 5,
+       "site_id": "florence",
+       "after_scene_id": "florence_20180901t231002",
+       "horizon_days": 12,
+       "pred_pct": 11.8202,
+       "lower_pct": 9.1551,
+       "upper_pct": 14.4853,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 6,
+       "site_id": "florence",
+       "after_scene_id": "florence_20180913t230931",
+       "horizon_days": 12,
+       "pred_pct": 19.1161,
+       "lower_pct": 15.2822,
+       "upper_pct": 22.9501,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 7,
+       "site_id": "florence",
+       "after_scene_id": "florence_20180925t230948",
+       "horizon_days": 12,
+       "pred_pct": 21.6833,
+       "lower_pct": 18.7207,
+       "upper_pct": 24.6459,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 8,
+       "site_id": "florence",
+       "after_scene_id": "florence_20181007t230959",
+       "horizon_days": 12,
+       "pred_pct": 13.2649,
+       "lower_pct": 10.0075,
+       "upper_pct": 16.5222,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 9,
+       "site_id": "florence",
+       "after_scene_id": "florence_20181019t231022",
+       "horizon_days": 12,
+       "pred_pct": 8.0925,
+       "lower_pct": 4.6275,
+       "upper_pct": 11.5576,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 10,
+       "site_id": "florence",
+       "after_scene_id": "florence_20181031t231035",
+       "horizon_days": 12,
+       "pred_pct": 3.6204,
+       "lower_pct": 0.2728,
+       "upper_pct": 6.968,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 11,
+       "site_id": "florence",
+       "after_scene_id": "florence_20181112t230942",
+       "horizon_days": 12,
+       "pred_pct": 4.475,
+       "lower_pct": 2.5871,
+       "upper_pct": 6.363,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 12,
+       "site_id": "florence",
+       "after_scene_id": "florence_20181124t230948",
+       "horizon_days": 12,
+       "pred_pct": 2.8423,
+       "lower_pct": 0.7776,
+       "upper_pct": 4.907,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 13,
+       "site_id": "florence",
+       "after_scene_id": "florence_20181206t231003",
+       "horizon_days": 12,
+       "pred_pct": 3.3325,
+       "lower_pct": 1.775,
+       "upper_pct": 4.89,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 14,
+       "site_id": "nebraska",
+       "after_scene_id": "nebraska_20190203t002148",
+       "horizon_days": 12,
+       "pred_pct": 4.9337,
+       "lower_pct": 3.4337,
+       "upper_pct": 6.4337,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 15,
+       "site_id": "nebraska",
+       "after_scene_id": "nebraska_20190215t002130",
+       "horizon_days": 12,
+       "pred_pct": 8.6537,
+       "lower_pct": 6.1617,
+       "upper_pct": 11.1457,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 16,
+       "site_id": "nebraska",
+       "after_scene_id": "nebraska_20190227t002145",
+       "horizon_days": 12,
+       "pred_pct": 13.6261,
+       "lower_pct": 10.4695,
+       "upper_pct": 16.7827,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 17,
+       "site_id": "nebraska",
+       "after_scene_id": "nebraska_20190311t002033",
+       "horizon_days": 12,
+       "pred_pct": 16.995,
+       "lower_pct": 14.0444,
+       "upper_pct": 19.9457,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 18,
+       "site_id": "nebraska",
+       "after_scene_id": "nebraska_20190323t002036",
+       "horizon_days": 12,
+       "pred_pct": 18.6339,
+       "lower_pct": 16.2133,
+       "upper_pct": 21.0545,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 19,
+       "site_id": "nebraska",
+       "after_scene_id": "nebraska_20190404t002145",
+       "horizon_days": 12,
+       "pred_pct": 15.2096,
+       "lower_pct": 13.1034,
+       "upper_pct": 17.3159,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 20,
+       "site_id": "nebraska",
+       "after_scene_id": "nebraska_20190416t002146",
+       "horizon_days": 12,
+       "pred_pct": 9.0094,
+       "lower_pct": 5.654,
+       "upper_pct": 12.3649,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 21,
+       "site_id": "nebraska",
+       "after_scene_id": "nebraska_20190428t002039",
+       "horizon_days": 12,
+       "pred_pct": 5.328,
+       "lower_pct": 2.2278,
+       "upper_pct": 8.4282,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 22,
+       "site_id": "nebraska",
+       "after_scene_id": "nebraska_20190510t002032",
+       "horizon_days": 12,
+       "pred_pct": 4.0415,
+       "lower_pct": 1.665,
+       "upper_pct": 6.418,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 23,
+       "site_id": "nebraska",
+       "after_scene_id": "nebraska_20190522t002035",
+       "horizon_days": 12,
+       "pred_pct": 3.7557,
+       "lower_pct": 1.8874,
+       "upper_pct": 5.6241,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 24,
+       "site_id": "nebraska",
+       "after_scene_id": "nebraska_20190603t002104",
+       "horizon_days": 12,
+       "pred_pct": 3.6933,
+       "lower_pct": 2.0539,
+       "upper_pct": 5.3327,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 25,
+       "site_id": "northal",
+       "after_scene_id": "northal_20190107t234721",
+       "horizon_days": 12,
+       "pred_pct": 4.9866,
+       "lower_pct": 3.4866,
+       "upper_pct": 6.4866,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 26,
+       "site_id": "northal",
+       "after_scene_id": "northal_20190119t234724",
+       "horizon_days": 12,
+       "pred_pct": 7.3476,
+       "lower_pct": 5.218,
+       "upper_pct": 9.4772,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 27,
+       "site_id": "northal",
+       "after_scene_id": "northal_20190131t234632",
+       "horizon_days": 12,
+       "pred_pct": 8.9725,
+       "lower_pct": 6.8293,
+       "upper_pct": 11.1156,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 28,
+       "site_id": "northal",
+       "after_scene_id": "northal_20190212t234718",
+       "horizon_days": 12,
+       "pred_pct": 14.2825,
+       "lower_pct": 11.1521,
+       "upper_pct": 17.4129,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 29,
+       "site_id": "northal",
+       "after_scene_id": "northal_20190224t234617",
+       "horizon_days": 12,
+       "pred_pct": 16.8727,
+       "lower_pct": 14.1386,
+       "upper_pct": 19.607,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 30,
+       "site_id": "northal",
+       "after_scene_id": "northal_20190308t234645",
+       "horizon_days": 12,
+       "pred_pct": 20.5923,
+       "lower_pct": 17.689,
+       "upper_pct": 23.4956,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 31,
+       "site_id": "northal",
+       "after_scene_id": "northal_20190320t234729",
+       "horizon_days": 12,
+       "pred_pct": 20.305,
+       "lower_pct": 18.4139,
+       "upper_pct": 22.1962,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 32,
+       "site_id": "northal",
+       "after_scene_id": "northal_20190401t234631",
+       "horizon_days": 12,
+       "pred_pct": 19.5977,
+       "lower_pct": 18.0395,
+       "upper_pct": 21.1559,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 33,
+       "site_id": "northal",
+       "after_scene_id": "northal_20190413t234618",
+       "horizon_days": 12,
+       "pred_pct": 12.646,
+       "lower_pct": 9.2728,
+       "upper_pct": 16.0192,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 34,
+       "site_id": "northal",
+       "after_scene_id": "northal_20190425t234647",
+       "horizon_days": 12,
+       "pred_pct": 10.0477,
+       "lower_pct": 7.2304,
+       "upper_pct": 12.865,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 35,
+       "site_id": "northal",
+       "after_scene_id": "northal_20190507t234641",
+       "horizon_days": 12,
+       "pred_pct": 5.3212,
+       "lower_pct": 2.1218,
+       "upper_pct": 8.5207,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 36,
+       "site_id": "northal",
+       "after_scene_id": "northal_20190519t234635",
+       "horizon_days": 12,
+       "pred_pct": 5.8513,
+       "lower_pct": 3.9261,
+       "upper_pct": 7.7764,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 37,
+       "site_id": "northal",
+       "after_scene_id": "northal_20190531t234633",
+       "horizon_days": 12,
+       "pred_pct": 3.6873,
+       "lower_pct": 1.4686,
+       "upper_pct": 5.9061,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 38,
+       "site_id": "northal",
+       "after_scene_id": "northal_20190612t234720",
+       "horizon_days": 12,
+       "pred_pct": 3.2064,
+       "lower_pct": 1.3386,
+       "upper_pct": 5.0742,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 39,
+       "site_id": "northal",
+       "after_scene_id": "northal_20190624t234703",
+       "horizon_days": 12,
+       "pred_pct": 3.3192,
+       "lower_pct": 1.7267,
+       "upper_pct": 4.9118,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 40,
+       "site_id": "redrivernorth",
+       "after_scene_id": "redrivernorth_20190222t001256",
+       "horizon_days": 12,
+       "pred_pct": 4.01,
+       "lower_pct": 2.51,
+       "upper_pct": 5.51,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 41,
+       "site_id": "redrivernorth",
+       "after_scene_id": "redrivernorth_20190306t001203",
+       "horizon_days": 12,
+       "pred_pct": 7.1401,
+       "lower_pct": 4.8054,
+       "upper_pct": 9.4747,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 42,
+       "site_id": "redrivernorth",
+       "after_scene_id": "redrivernorth_20190318t001254",
+       "horizon_days": 12,
+       "pred_pct": 10.5635,
+       "lower_pct": 7.8724,
+       "upper_pct": 13.2547,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 43,
+       "site_id": "redrivernorth",
+       "after_scene_id": "redrivernorth_20190330t001314",
+       "horizon_days": 12,
+       "pred_pct": 15.321,
+       "lower_pct": 12.1553,
+       "upper_pct": 18.4868,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 44,
+       "site_id": "redrivernorth",
+       "after_scene_id": "redrivernorth_20190411t001316",
+       "horizon_days": 12,
+       "pred_pct": 19.0641,
+       "lower_pct": 16.0107,
+       "upper_pct": 22.1175,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 45,
+       "site_id": "redrivernorth",
+       "after_scene_id": "redrivernorth_20190423t001246",
+       "horizon_days": 12,
+       "pred_pct": 18.0267,
+       "lower_pct": 16.2856,
+       "upper_pct": 19.7679,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 46,
+       "site_id": "redrivernorth",
+       "after_scene_id": "redrivernorth_20190505t001250",
+       "horizon_days": 12,
+       "pred_pct": 16.0376,
+       "lower_pct": 14.0876,
+       "upper_pct": 17.9877,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 47,
+       "site_id": "redrivernorth",
+       "after_scene_id": "redrivernorth_20190517t001216",
+       "horizon_days": 12,
+       "pred_pct": 11.4009,
+       "lower_pct": 8.5144,
+       "upper_pct": 14.2874,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 48,
+       "site_id": "redrivernorth",
+       "after_scene_id": "redrivernorth_20190529t001200",
+       "horizon_days": 12,
+       "pred_pct": 6.5424,
+       "lower_pct": 3.2846,
+       "upper_pct": 9.8002,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 49,
+       "site_id": "redrivernorth",
+       "after_scene_id": "redrivernorth_20190610t001217",
+       "horizon_days": 12,
+       "pred_pct": 4.4497,
+       "lower_pct": 1.8058,
+       "upper_pct": 7.0937,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 50,
+       "site_id": "redrivernorth",
+       "after_scene_id": "redrivernorth_20190622t001225",
+       "horizon_days": 12,
+       "pred_pct": 3.5095,
+       "lower_pct": 1.3775,
+       "upper_pct": 5.6416,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 51,
+       "site_id": "redrivernorth",
+       "after_scene_id": "redrivernorth_20190704t001249",
+       "horizon_days": 12,
+       "pred_pct": 4.1823,
+       "lower_pct": 2.651,
+       "upper_pct": 5.7136,
+       "method": "mock_damped_trend"
+      },
+      {
+       "id": 52,
+       "site_id": "redrivernorth",
+       "after_scene_id": "redrivernorth_20190716t001229",
+       "horizon_days": 12,
+       "pred_pct": 2.6908,
+       "lower_pct": 0.7826,
+       "upper_pct": 4.599,
+       "method": "mock_damped_trend"
+      }
+     ]
+    },
+    {
+     "name": "subscribers",
+     "columns": [
+      {
+       "name": "id",
+       "type": "INTEGER",
+       "pk": true
+      },
+      {
+       "name": "name",
+       "type": "VARCHAR(120)",
+       "pk": false
+      },
+      {
+       "name": "phone",
+       "type": "VARCHAR(20)",
+       "pk": false
+      },
+      {
+       "name": "language",
+       "type": "VARCHAR(4)",
+       "pk": false
+      },
+      {
+       "name": "preferred_channel",
+       "type": "VARCHAR(32)",
+       "pk": false
+      },
+      {
+       "name": "callmebot_apikey",
+       "type": "VARCHAR(64)",
+       "pk": false
+      },
+      {
+       "name": "site_id",
+       "type": "VARCHAR(64)",
+       "pk": false
+      },
+      {
+       "name": "consent_at",
+       "type": "DATETIME",
+       "pk": false
+      },
+      {
+       "name": "active",
+       "type": "BOOLEAN",
+       "pk": false
+      },
+      {
+       "name": "created_at",
+       "type": "DATETIME",
+       "pk": false
+      }
+     ],
+     "count": 1,
+     "rows": [
+      {
+       "id": 1,
+       "name": "Subscriber 1",
+       "phone": "+92300*****67",
+       "language": "ur",
+       "preferred_channel": "meta_whatsapp",
+       "callmebot_apikey": null,
+       "site_id": null,
+       "consent_at": "2026-11-30 23:14:58.691413",
+       "active": 1,
+       "created_at": "2026-11-30 23:14:58.716002"
+      }
+     ]
+    },
+    {
+     "name": "users",
+     "columns": [
+      {
+       "name": "id",
+       "type": "INTEGER",
+       "pk": true
+      },
+      {
+       "name": "name",
+       "type": "VARCHAR(120)",
+       "pk": false
+      },
+      {
+       "name": "phone",
+       "type": "VARCHAR(32)",
+       "pk": false
+      },
+      {
+       "name": "email",
+       "type": "VARCHAR(255)",
+       "pk": false
+      },
+      {
+       "name": "is_admin",
+       "type": "BOOLEAN",
+       "pk": false
+      },
+      {
+       "name": "subscribed",
+       "type": "BOOLEAN",
+       "pk": false
+      }
+     ],
+     "count": 0,
+     "rows": []
+    }
+   ]
+  },
+  {
+   "file": "legacy_snapshot.db",
+   "source": "backend/data/smart_river_eye.db",
+   "description": "Early prototype database (readings, forecasts, alerts)",
+   "size_kb": 24.0,
+   "tables": [
+    {
+     "name": "alerts",
+     "columns": [
+      {
+       "name": "id",
+       "type": "INTEGER",
+       "pk": true
+      },
+      {
+       "name": "created_at",
+       "type": "DATETIME",
+       "pk": false
+      },
+      {
+       "name": "severity",
+       "type": "VARCHAR(32)",
+       "pk": false
+      },
+      {
+       "name": "message",
+       "type": "TEXT",
+       "pk": false
+      },
+      {
+       "name": "status",
+       "type": "VARCHAR(32)",
+       "pk": false
+      },
+      {
+       "name": "channel",
+       "type": "VARCHAR(32)",
+       "pk": false
+      },
+      {
+       "name": "delivery_status",
+       "type": "VARCHAR(32)",
+       "pk": false
+      },
+      {
+       "name": "recipient",
+       "type": "VARCHAR(255)",
+       "pk": false
+      },
+      {
+       "name": "resolved_at",
+       "type": "DATETIME",
+       "pk": false
+      }
+     ],
+     "count": 2,
+     "rows": [
+      {
+       "id": 1,
+       "created_at": "2026-09-27 22:15:36.086349",
+       "severity": "severe",
+       "message": "Smart River Eye severe: flood extent is 42.0% of valid pixels. Forecast mean 5.9%, upper bound 11.2%. Move away from low ground and follow NDMA and local aut...",
+       "status": "open",
+       "channel": "sms",
+       "delivery_status": "dry_run",
+       "recipient": "no-subscriber",
+       "resolved_at": null
+      },
+      {
+       "id": 2,
+       "created_at": "2026-09-27 23:08:27.065274",
+       "severity": "watch",
+       "message": "Smart River Eye test alert. No action needed. This channel is the local messaging gateway.",
+       "status": "open",
+       "channel": "sms",
+       "delivery_status": "dry_run",
+       "recipient": "03334****24",
+       "resolved_at": null
+      }
+     ]
+    },
+    {
+     "name": "forecasts",
+     "columns": [
+      {
+       "name": "id",
+       "type": "INTEGER",
+       "pk": true
+      },
+      {
+       "name": "created_at",
+       "type": "DATETIME",
+       "pk": false
+      },
+      {
+       "name": "horizon_step",
+       "type": "INTEGER",
+       "pk": false
+      },
+      {
+       "name": "flood_extent_percentage",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "lower_bound",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "upper_bound",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "method",
+       "type": "VARCHAR(64)",
+       "pk": false
+      }
+     ],
+     "count": 3,
+     "rows": [
+      {
+       "id": 1,
+       "created_at": "2026-09-27 22:15:36.034342",
+       "horizon_step": 1,
+       "flood_extent_percentage": 5.852269381284714,
+       "lower_bound": 0.4622014622113344,
+       "upper_bound": 11.242337300358093,
+       "method": "lstm_onnx"
+      },
+      {
+       "id": 2,
+       "created_at": "2026-09-27 23:12:32.150498",
+       "horizon_step": 1,
+       "flood_extent_percentage": 3.822566568851471,
+       "lower_bound": 0.0,
+       "upper_bound": 10.823409747566497,
+       "method": "lstm_onnx"
+      },
+      {
+       "id": 3,
+       "created_at": "2026-09-28 21:28:02.307840",
+       "horizon_step": 1,
+       "flood_extent_percentage": 5.127057433128357,
+       "lower_bound": 0.0,
+       "upper_bound": 12.127900611843383,
+       "method": "lstm_onnx"
+      }
+     ]
+    },
+    {
+     "name": "push_subscriptions",
+     "columns": [
+      {
+       "name": "id",
+       "type": "INTEGER",
+       "pk": true
+      },
+      {
+       "name": "endpoint",
+       "type": "TEXT",
+       "pk": false
+      },
+      {
+       "name": "p256dh",
+       "type": "TEXT",
+       "pk": false
+      },
+      {
+       "name": "auth",
+       "type": "TEXT",
+       "pk": false
+      },
+      {
+       "name": "created_at",
+       "type": "DATETIME",
+       "pk": false
+      }
+     ],
+     "count": 0,
+     "rows": []
+    },
+    {
+     "name": "readings",
+     "columns": [
+      {
+       "name": "id",
+       "type": "INTEGER",
+       "pk": true
+      },
+      {
+       "name": "timestamp",
+       "type": "DATETIME",
+       "pk": false
+      },
+      {
+       "name": "flood_extent_percentage",
+       "type": "FLOAT",
+       "pk": false
+      },
+      {
+       "name": "source_type",
+       "type": "VARCHAR(32)",
+       "pk": false
+      },
+      {
+       "name": "source_id",
+       "type": "VARCHAR(255)",
+       "pk": false
+      },
+      {
+       "name": "event_id",
+       "type": "VARCHAR(128)",
+       "pk": false
+      },
+      {
+       "name": "created_at",
+       "type": "DATETIME",
+       "pk": false
+      },
+      {
+       "name": "preview_path",
+       "type": "VARCHAR(512)",
+       "pk": false
+      }
+     ],
+     "count": 31,
+     "rows": [
+      {
+       "id": 1,
+       "timestamp": "2026-09-27 22:15:35.675086",
+       "flood_extent_percentage": 0.4,
+       "source_type": "scenario",
+       "source_id": "scenario-calm-0",
+       "event_id": "calm",
+       "created_at": "2026-09-27 22:15:35.700539",
+       "preview_path": null
+      },
+      {
+       "id": 2,
+       "timestamp": "2026-09-27 22:16:35.675086",
+       "flood_extent_percentage": 0.5,
+       "source_type": "scenario",
+       "source_id": "scenario-calm-1",
+       "event_id": "calm",
+       "created_at": "2026-09-27 22:15:35.731735",
+       "preview_path": null
+      },
+      {
+       "id": 3,
+       "timestamp": "2026-09-27 22:17:35.675086",
+       "flood_extent_percentage": 0.3,
+       "source_type": "scenario",
+       "source_id": "scenario-calm-2",
+       "event_id": "calm",
+       "created_at": "2026-09-27 22:15:35.747737",
+       "preview_path": null
+      },
+      {
+       "id": 4,
+       "timestamp": "2026-09-27 22:18:35.675086",
+       "flood_extent_percentage": 0.6,
+       "source_type": "scenario",
+       "source_id": "scenario-calm-3",
+       "event_id": "calm",
+       "created_at": "2026-09-27 22:15:35.764737",
+       "preview_path": null
+      },
+      {
+       "id": 5,
+       "timestamp": "2026-09-27 22:15:35.796743",
+       "flood_extent_percentage": 2.0,
+       "source_type": "scenario",
+       "source_id": "scenario-rising-0",
+       "event_id": "rising",
+       "created_at": "2026-09-27 22:15:35.797742",
+       "preview_path": null
+      },
+      {
+       "id": 6,
+       "timestamp": "2026-09-27 22:16:35.796743",
+       "flood_extent_percentage": 6.0,
+       "source_type": "scenario",
+       "source_id": "scenario-rising-1",
+       "event_id": "rising",
+       "created_at": "2026-09-27 22:15:35.812741",
+       "preview_path": null
+      },
+      {
+       "id": 7,
+       "timestamp": "2026-09-27 22:17:35.796743",
+       "flood_extent_percentage": 12.0,
+       "source_type": "scenario",
+       "source_id": "scenario-rising-2",
+       "event_id": "rising",
+       "created_at": "2026-09-27 22:15:35.827747",
+       "preview_path": null
+      },
+      {
+       "id": 8,
+       "timestamp": "2026-09-27 22:18:35.796743",
+       "flood_extent_percentage": 18.0,
+       "source_type": "scenario",
+       "source_id": "scenario-rising-3",
+       "event_id": "rising",
+       "created_at": "2026-09-27 22:15:35.841197",
+       "preview_path": null
+      },
+      {
+       "id": 9,
+       "timestamp": "2026-09-27 22:15:35.865718",
+       "flood_extent_percentage": 1.0,
+       "source_type": "scenario",
+       "source_id": "scenario-rapid_onset-0",
+       "event_id": "rapid_onset",
+       "created_at": "2026-09-27 22:15:35.865718",
+       "preview_path": null
+      },
+      {
+       "id": 10,
+       "timestamp": "2026-09-27 22:16:35.865718",
+       "flood_extent_percentage": 8.0,
+       "source_type": "scenario",
+       "source_id": "scenario-rapid_onset-1",
+       "event_id": "rapid_onset",
+       "created_at": "2026-09-27 22:15:35.880601",
+       "preview_path": null
+      },
+      {
+       "id": 11,
+       "timestamp": "2026-09-27 22:17:35.865718",
+       "flood_extent_percentage": 25.0,
+       "source_type": "scenario",
+       "source_id": "scenario-rapid_onset-2",
+       "event_id": "rapid_onset",
+       "created_at": "2026-09-27 22:15:35.894353",
+       "preview_path": null
+      },
+      {
+       "id": 12,
+       "timestamp": "2026-09-27 22:18:35.865718",
+       "flood_extent_percentage": 42.0,
+       "source_type": "scenario",
+       "source_id": "scenario-rapid_onset-3",
+       "event_id": "rapid_onset",
+       "created_at": "2026-09-27 22:15:35.907356",
+       "preview_path": null
+      },
+      {
+       "id": 13,
+       "timestamp": "2017-03-14 11:56:09.000000",
+       "flood_extent_percentage": 46.7529296875,
+       "source_type": "replay",
+       "source_id": "bangladesh_20170314t115609",
+       "event_id": "bangladesh",
+       "created_at": "2026-09-27 22:15:36.758288",
+       "preview_path": "F:\\smartRiverEye\\backend\\data\\previews\\13.png"
+      },
+      {
+       "id": 14,
+       "timestamp": "2017-07-12 11:56:15.000000",
+       "flood_extent_percentage": 91.009521484375,
+       "source_type": "replay",
+       "source_id": "bangladesh_20170712t115615",
+       "event_id": "bangladesh",
+       "created_at": "2026-09-27 22:15:36.946573",
+       "preview_path": "F:\\smartRiverEye\\backend\\data\\previews\\14.png"
+      },
+      {
+       "id": 15,
+       "timestamp": "2017-03-14 11:56:09.000000",
+       "flood_extent_percentage": 96.807861328125,
+       "source_type": "replay",
+       "source_id": "bangladesh_20170314t115609",
+       "event_id": "bangladesh",
+       "created_at": "2026-09-27 23:07:38.507373",
+       "preview_path": "F:\\smartRiverEye\\backend\\data\\previews\\15.png"
+      },
+      {
+       "id": 16,
+       "timestamp": "2017-03-14 11:56:09.000000",
+       "flood_extent_percentage": 96.807861328125,
+       "source_type": "replay",
+       "source_id": "bangladesh_20170314t115609",
+       "event_id": "bangladesh",
+       "created_at": "2026-09-27 23:07:44.375653",
+       "preview_path": "F:\\smartRiverEye\\backend\\data\\previews\\16.png"
+      },
+      {
+       "id": 17,
+       "timestamp": "2017-07-12 11:56:15.000000",
+       "flood_extent_percentage": 99.54833984375,
+       "source_type": "replay",
+       "source_id": "bangladesh_20170712t115615",
+       "event_id": "bangladesh",
+       "created_at": "2026-09-27 23:07:48.493340",
+       "preview_path": "F:\\smartRiverEye\\backend\\data\\previews\\17.png"
+      },
+      {
+       "id": 18,
+       "timestamp": "2017-07-12 11:56:15.000000",
+       "flood_extent_percentage": 99.54833984375,
+       "source_type": "replay",
+       "source_id": "bangladesh_20170712t115615",
+       "event_id": "bangladesh",
+       "created_at": "2026-09-27 23:07:53.698587",
+       "preview_path": "F:\\smartRiverEye\\backend\\data\\previews\\18.png"
+      },
+      {
+       "id": 19,
+       "timestamp": "2017-03-14 11:56:09.000000",
+       "flood_extent_percentage": 96.807861328125,
+       "source_type": "replay",
+       "source_id": "bangladesh_20170314t115609",
+       "event_id": "bangladesh",
+       "created_at": "2026-09-27 23:07:55.748568",
+       "preview_path": "F:\\smartRiverEye\\backend\\data\\previews\\19.png"
+      },
+      {
+       "id": 20,
+       "timestamp": "2026-09-27 23:12:30.817097",
+       "flood_extent_percentage": 2.0,
+       "source_type": "scenario",
+       "source_id": "scenario-rising-0",
+       "event_id": "rising",
+       "created_at": "2026-09-27 23:12:30.819098",
+       "preview_path": null
+      },
+      {
+       "id": 21,
+       "timestamp": "2026-09-27 23:13:30.817097",
+       "flood_extent_percentage": 6.0,
+       "source_type": "scenario",
+       "source_id": "scenario-rising-1",
+       "event_id": "rising",
+       "created_at": "2026-09-27 23:12:30.838098",
+       "preview_path": null
+      },
+      {
+       "id": 22,
+       "timestamp": "2026-09-27 23:14:30.817097",
+       "flood_extent_percentage": 12.0,
+       "source_type": "scenario",
+       "source_id": "scenario-rising-2",
+       "event_id": "rising",
+       "created_at": "2026-09-27 23:12:30.863104",
+       "preview_path": null
+      },
+      {
+       "id": 23,
+       "timestamp": "2026-09-27 23:15:30.817097",
+       "flood_extent_percentage": 18.0,
+       "source_type": "scenario",
+       "source_id": "scenario-rising-3",
+       "event_id": "rising",
+       "created_at": "2026-09-27 23:12:30.880105",
+       "preview_path": null
+      },
+      {
+       "id": 24,
+       "timestamp": "2017-03-14 11:56:09.000000",
+       "flood_extent_percentage": 96.844482421875,
+       "source_type": "replay",
+       "source_id": "bangladesh_20170314t115609",
+       "event_id": "bangladesh",
+       "created_at": "2026-09-28 21:03:26.609914",
+       "preview_path": "F:\\smartRiverEye\\backend\\data\\previews\\24.png"
+      },
+      {
+       "id": 25,
+       "timestamp": "2017-07-12 11:56:15.000000",
+       "flood_extent_percentage": 99.54833984375,
+       "source_type": "replay",
+       "source_id": "bangladesh_20170712t115615",
+       "event_id": "bangladesh",
+       "created_at": "2026-09-28 21:03:31.001672",
+       "preview_path": "F:\\smartRiverEye\\backend\\data\\previews\\25.png"
+      },
+      {
+       "id": 26,
+       "timestamp": "2017-03-14 11:56:09.000000",
+       "flood_extent_percentage": 96.844482421875,
+       "source_type": "replay",
+       "source_id": "bangladesh_20170314t115609",
+       "event_id": "bangladesh",
+       "created_at": "2026-09-28 21:03:39.071979",
+       "preview_path": "F:\\smartRiverEye\\backend\\data\\previews\\26.png"
+      },
+      {
+       "id": 27,
+       "timestamp": "2017-07-12 11:56:15.000000",
+       "flood_extent_percentage": 99.54833984375,
+       "source_type": "replay",
+       "source_id": "bangladesh_20170712t115615",
+       "event_id": "bangladesh",
+       "created_at": "2026-09-28 21:03:42.784019",
+       "preview_path": "F:\\smartRiverEye\\backend\\data\\previews\\27.png"
+      },
+      {
+       "id": 28,
+       "timestamp": "2026-09-28 21:28:02.197995",
+       "flood_extent_percentage": 1.0,
+       "source_type": "scenario",
+       "source_id": "scenario-rapid_onset-0",
+       "event_id": "rapid_onset",
+       "created_at": "2026-09-28 21:28:02.197995",
+       "preview_path": null
+      },
+      {
+       "id": 29,
+       "timestamp": "2026-09-28 21:29:02.197995",
+       "flood_extent_percentage": 8.0,
+       "source_type": "scenario",
+       "source_id": "scenario-rapid_onset-1",
+       "event_id": "rapid_onset",
+       "created_at": "2026-09-28 21:28:02.208458",
+       "preview_path": null
+      },
+      {
+       "id": 30,
+       "timestamp": "2026-09-28 21:30:02.197995",
+       "flood_extent_percentage": 25.0,
+       "source_type": "scenario",
+       "source_id": "scenario-rapid_onset-2",
+       "event_id": "rapid_onset",
+       "created_at": "2026-09-28 21:28:02.216644",
+       "preview_path": null
+      },
+      {
+       "id": 31,
+       "timestamp": "2026-09-28 21:31:02.197995",
+       "flood_extent_percentage": 42.0,
+       "source_type": "scenario",
+       "source_id": "scenario-rapid_onset-3",
+       "event_id": "rapid_onset",
+       "created_at": "2026-09-28 21:28:02.225143",
+       "preview_path": null
+      }
+     ]
+    },
+    {
+     "name": "users",
+     "columns": [
+      {
+       "name": "id",
+       "type": "INTEGER",
+       "pk": true
+      },
+      {
+       "name": "name",
+       "type": "VARCHAR(120)",
+       "pk": false
+      },
+      {
+       "name": "phone",
+       "type": "VARCHAR(32)",
+       "pk": false
+      },
+      {
+       "name": "email",
+       "type": "VARCHAR(255)",
+       "pk": false
+      },
+      {
+       "name": "is_admin",
+       "type": "BOOLEAN",
+       "pk": false
+      },
+      {
+       "name": "subscribed",
+       "type": "BOOLEAN",
+       "pk": false
+      }
+     ],
+     "count": 0,
+     "rows": []
+    }
+   ]
+  }
+ ]
+}

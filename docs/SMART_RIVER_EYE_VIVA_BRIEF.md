@@ -6,6 +6,7 @@
 
 - **Live system:** https://smart-river-eye.vercel.app
 - **Source code:** https://github.com/basilriaz36-netizen/Smart-River-Eye
+- **Code & database page (for reviewers):** https://smart-river-eye.vercel.app/system — GitHub links to every backend, ML and web file, plus a browsable, downloadable copy of the SQLite database (phone numbers and keys masked)
 - **Type:** Final-year project, team of two
 - **Audience:** NGOs, district authorities (PDMAs / district control rooms) and communities in Pakistan
 
@@ -44,7 +45,7 @@ Every screen is labelled **LIVE**, **AI**, **SIMULATED** or **REPLAY**, so nobod
 |---|---|---|
 | `/` Home | LIVE | Real satellite view of the Indus basin with live river stations and a cycling LIVE chip. Feature overview, "How it works" and a QR code so visitors can open the site on their phones. |
 | `/monitor` Live River Monitor | LIVE / REPLAY | Live discharge and rainfall for 6 Pakistani stations (plus Bangladesh and USA reference stations). Satellite risk map, plain-language insights, sparklines, 24-hour trends, a flood-headroom bar, a 60-day + 30-day forecast chart and hourly rain. **Historical replays** of the 2010, 2014 and 2022 floods. Track any coordinates on Earth. |
-| `/analyze` Analyze Your Image | AI | Upload a satellite image and get water %, flood risk, confidence and an overlay. Includes **20 downloadable held-out test images** and a **live accuracy benchmark** computed in the browser. |
+| `/analyze` Analyze Your Image | AI | Upload a satellite image and get water %, flood risk, confidence and an overlay. Includes **50 downloadable test images sorted into High / Slight / No risk** (with 12-day before/after pairs) and a **live accuracy benchmark** computed in the browser. |
 | `/simulate` Flood Simulator | SIMULATED | You control rainfall, drainage and starting water level. Watch the risk score, an illustrative river-gauge drawing and **English + Urdu voice alerts** react hour by hour. Scenario presets include Cloudburst. |
 | `/bulletin` Official Bulletin | LIVE / REPLAY | One-page English + Urdu flood bulletin with recommended actions, printable to PDF. |
 | `/live` Radar Replay | REPLAY | Steps through real Sentinel-1 passes (Red River of the North, USA) with AI water masks, before/after comparison and a "what-if storm" swell. |
@@ -101,7 +102,7 @@ smartRiverEye/
 │   ├── components/      UI per page (monitor/, analyze/, simulate/, landing/, ui/live-logo.tsx …)
 │   ├── lib/             flood-ai.ts (in-browser AI), hydro.ts (live river data),
 │   │                    risk.ts (risk formula), assistant-kb.ts (chatbot knowledge)
-│   └── public/          models/ (ONNX model + metrics), samples/ (20 test images + zip),
+│   └── public/          models/ (ONNX model + metrics), samples/ (50 test images + manifest + zip), db/ (sanitized database snapshot),
 │                        export/ (radar replay data), ort/ (ONNX Runtime files)
 ├── ml/                  training scripts (train_lightunet.py, calibrate_v2.py), models/, data/
 ├── backend/             FastAPI + SQLite (local development only)
@@ -203,7 +204,20 @@ IoU (Intersection over Union) is the overlap between predicted and true water. 1
    - **SAR composite** (R = VV, G = VH, B ≈ 0) or **grey VV-only** radar → the LightUNet model runs (with 4 flips averaged).
    - **Optical photo** (e.g. phone or Google Maps) → a **labelled heuristic**: a visible-band water index plus an automatic Otsu threshold. This is clearly marked as not the AI model.
 3. Output: water %, overlay, confidence, uncertainty, an out-of-distribution warning if the image doesn't look like training data, and a risk score using site calibration, rain and the previous extent.
-4. For the 20 samples, the ground truth is shown, so pixel IoU can be checked live.
+4. For the 50 samples, the ground truth is shown, so pixel IoU can be checked live. Clicking a sample also fills in its region calibration and the previous-pass water %, so the risk uses the 12-day trend.
+
+### The 50 test images (on `/analyze`)
+
+| Range | Source | What it is |
+|---|---|---|
+| #01–20 | Bangladesh 2017 | Zero-shot test region: never used for training or for choosing the threshold. |
+| #21–36 | Hurricane Florence, USA (2018) | **8 before/after pairs 12 days apart** where the expert-labelled water rose and the risk is WARNING after. Pairs #21→22, #23→24 and #25→26 **escalate from WATCH to WARNING within 12 days**. |
+| #37–43 | Florence | **Slight risk** tiles (score 10–50). |
+| #44–50 | Florence | **No risk** tiles (almost no water). |
+
+Florence is the **validation** region: used only to stop training early, never to fit the weights. The colour tag (High ≥ 55, Slight ≥ 10, None < 10) is the risk computed from the **expert label** with the published formula (rain set to 0 because rain is not in the dataset), not from the model, so the panel can compare the model against it. Totals: 27 high, 12 slight, 11 no-risk.
+
+Honest caveat: the expert labels change little between passes (the largest 12-day rise in the whole region is about 3–4 percentage points), so real escalations are few; we show the three that exist rather than inventing more. The model also under-detects some Florence flood water (e.g. #22: 2.9 % predicted vs 16.5 % labelled), which is the same "not radar-dark" limitation discussed below.
 
 ---
 
@@ -383,7 +397,7 @@ Uploaded images are processed on the user's own device and never uploaded. No ac
 Vercel free tier for the website plus serverless routes. Live data APIs are free. Running cost is zero.
 
 **Q22. What is the backend and database?**
-The original FastAPI + SQLAlchemy + SQLite backend (`backend/`) provides the API, alert dispatch and scheduler for local or institutional deployment. The public demo uses static data plus live APIs, so it needs no server.
+The original FastAPI + SQLAlchemy + SQLite backend (`backend/`) provides the API, alert dispatch and scheduler for local or institutional deployment. The public demo uses static data plus live APIs, so it needs no server. Reviewers can open **/system** on the live site: it links straight to `backend/main.py`, `backend/routers/`, `backend/services/risk.py`, `backend/models/tables.py` (the schema) and the ML scripts on GitHub, and shows a browsable copy of the database (`sre.db`: 5 regions, 52 scenes, 52 forecasts, alerts and deliveries) with phone numbers and keys masked. The `.db` file can be downloaded and opened in DB Browser for SQLite.
 
 **Q23. How does the chatbot work? Does it hallucinate?**
 It first answers from live data and our own metric files, then from a curated knowledge base (with Urdu safety guidance). It calls a large language model only if a key is configured, under a grounded system prompt.
@@ -449,7 +463,7 @@ Saturated radar pixels (value 255) were being treated as valid data. That made t
 | Live refresh / server cache | 10 min / 15 min |
 | Pakistani stations | 6 (Sukkur, Kotri, Attock, Nowshera, Mangla, Marala) |
 | Replays | 2010, 2014, 2022 |
-| Downloadable test images | 20 (Bangladesh, held out) |
+| Downloadable test images | 50 (20 Bangladesh zero-shot + 30 Florence; 27 high, 12 slight, 11 no-risk; 8 twelve-day pairs) |
 | Hosting cost | Free (Vercel + free APIs) |
 
 ---
